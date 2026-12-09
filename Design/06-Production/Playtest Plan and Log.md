@@ -1,0 +1,40 @@
+---
+type: production
+status: draft
+stage: prototype
+solo-essential: false
+tags: [gdd/production, gdd/playtest]
+created:
+---
+
+# Playtest Plan and Log
+
+## Goals
+What do we need to learn at this stage? (clarity, fun, difficulty, retention, bugs)
+
+## Recruiting
+Who qualifies? Where to find them? See [[Game Projects/Railroad Game/01-Concept/Player Personas|Player Personas]].
+
+## Method
+Observed silent play, think-aloud, survey, telemetry, remote build.
+
+## Standard questions
+- What did you think the goal was?
+- What was most fun / least fun?
+- When did you feel lost?
+- Would you play again? Why?
+
+## Session log
+Create entries with the [[Game Projects/Railroad Game/Templates/Playtest Session|Playtest Session]] template.
+
+| Date | Tester | Build | Top finding | Link |
+|---|---|---|---|---|
+
+## Pattern summary
+Issues seen by 2+ testers, ranked.
+
+## Actions
+| Issue | Fix | Owner | Status |
+|---|---|---|---|
+
+Related: [[Game Projects/Railroad Game/02-Design/Balance Notes|Balance Notes]], [[Game Projects/Railroad Game/06-Production/QA Test Plan|QA Test Plan]]
