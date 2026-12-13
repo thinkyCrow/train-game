@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # General Vallejo (Sonoma Valley Railroad No. 3)
 
 Found 2026-12-05 (Engines and tenders chat). Web listings only; no builder's specification found.

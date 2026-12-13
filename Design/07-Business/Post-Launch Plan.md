@@ -4,10 +4,12 @@ status: draft
 stage: live
 solo-essential: false
 tags: [gdd/business, gdd/postlaunch]
-created:
+created: 2026-11-26
 ---
 
 # Post-Launch Plan
+
+> **Not started** (marked 2026-12-09; Audit, T-05). The headings and prompts below are the vault's stock template and have not been filled in for this game.
 
 ## First 2 weeks
 Hotfix cadence, review monitoring, community response.
@@ -17,7 +19,7 @@ Hotfix cadence, review monitoring, community response.
 |---|---|---|---|
 
 ## Live operations (if applicable)
-Events, seasons, server maintenance. See [[Game Projects/Railroad Game/02-Design/Multiplayer and Social Design|Multiplayer and Social Design]].
+Events, seasons, server maintenance. See [[02-Design/Multiplayer and Social Design|Multiplayer and Social Design]].
 
 ## Support
 Bug triage, feedback channels, refund handling.

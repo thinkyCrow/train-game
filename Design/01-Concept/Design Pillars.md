@@ -33,7 +33,7 @@ Pillars are decision tools. A good pillar lets you say no to a feature.
 - **Test question:** "What does this feature do on cozy, and what does it do on punishing? Are both fun?"
 
 ## Pillar 4: Every haul grows the railroad
-- **What it means:** Money and XP come from deliveries (and passenger fares). Money buys engines, cars and depots; levels unlock the right to buy better ones. Track is free, so the limit on growth is what you can run, not what you can build. Growing the network should always create new and more interesting runs to drive.
+- **What it means:** Money and XP come from deliveries (and passenger fares). Money buys engines, cars and engine houses; levels unlock the right to buy better ones. Track is free, so the limit on growth is what you can run, not what you can build. Growing the network should always create new and more interesting runs to drive.
 - **Feels like in play:** "One more lumber haul and I hit level 5, and then I can buy an engine that'll make it up the grade to the mining town."
 - **We will:** Tie each unlock to a new driving situation: new terrain, heavier loads, new cargo, new towns.
 - **We will NOT:** Add income that doesn't come from driving (passive income, idle earnings, automated revenue).
@@ -53,11 +53,11 @@ When two pillars collide, which wins?
 | Key-to-enter shortcut driving | ✓ | – | ✓ | – | **keep** |
 | Leave a train running unattended | ✓ | – | ✓ | ✓ | **keep** |
 | Derailments + cargo damage (both can be turned off) | ✓ | ✓ | ✓ | – | **keep** |
-| Re-railing: rerailer tool, wrecking crew, wrecking train | ✓ | – | ✓ | – | **keep** |
+| Re-railing: rerailer tool, wrecking crew, wrecking train | ✓ | – | ✓ | – | **keep** (the wrecking train after 1.0, decided 2026-12-09) |
 | Track maintenance (special engines/stock) | ✓ | ✓ | – | – | **later** (advanced) |
 | Diesel-steam engines | – | – | – | ✓ | **later** (end game / DLC) |
 | Economic disasters (panics, closures, washouts) | – | – | ✓ | ✓ | **later** (scenario/career mode) |
-| Terraforming | – | ✗ | – | – | **cut** (lets players cheese terrain) |
+| Terraforming (players sculpting terrain freely) | – | ✗ | – | – | **cut** (lets players cheese terrain); cuts, fills and tunnels made by the track itself are a separate stretch goal after 1.0 (2026-12-09) |
 | Loans / debt | – | – | ✗ | – | **cut** |
 | Online co-op (player-hosted) | – | – | – | – | **keep** (first release) |
 | Mod support (engines, stock, systems) | – | – | – | – | **keep** |
@@ -67,4 +67,4 @@ When two pillars collide, which wins?
 | Scenarios / career mode | – | – | – | ✓ | **later** (separate mode) |
 | Editable saves (creative / full sandbox) | – | – | ✓ | – | **keep** |
 
-Related: [[Game Projects/Railroad Game/01-Concept/One-Pager|One-Pager]], [[Game Projects/Railroad Game/06-Production/Scope and Roadmap|Scope and Roadmap]], [[Game Projects/Railroad Game/06-Production/Decision Log|Decision Log]]
+Related: [[01-Concept/One-Pager|One-Pager]], [[06-Production/Scope and Roadmap|Scope and Roadmap]], [[06-Production/Decision Log|Decision Log]]

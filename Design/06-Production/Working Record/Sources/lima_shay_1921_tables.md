@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-02
+---
+
 # Lima Locomotive Works, "Shay Geared Locomotives for Industrial Service", Catalogue No. S-3, copyright 1921 (HathiTrust chi.103537667) – first half supplied by the user 2026-12-02 (scan pages 3, 5-20). TRANSCRIPTION ONLY – user does not want values considered until all sources are in.
 Text: classes run from Class 10 (~13 tons) to Class 90 (~95 tons); girder frame and cast-steel trucks standard on 60-2, 70-2, 90-2; Elesco superheater optional; hauling capacities based on 8 lb per ton rolling friction and mean effective pressure 75% of boiler pressure.
 

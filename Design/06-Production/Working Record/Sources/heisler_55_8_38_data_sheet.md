@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Heisler 55-ton data sheet (class 55-8-38, 1923)
 
 Found 2026-12-05 by the Engines and tenders chat (web search; the page link was not kept). A Heisler Locomotive Works data sheet for a standard-gauge two-truck Heisler, class 55-8-38, code word "Artful". The code word matches the class table from Heisler's 1923 catalogue (reproduced on gearedsteam.com/heisler/heisler.htm), so the figures look like Heisler's own. The engine is taken to be Campbell Limestone No. 9 (Heisler c/n 1479, 1923; now at the Southeastern Railway Museum, Duluth, Georgia; american-rails.com Heisler roster).

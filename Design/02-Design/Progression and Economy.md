@@ -11,13 +11,13 @@ created: 2026-11-26
 
 ## Progression types
 - [x] **XP / level:** unlocks the right to **buy** better locomotives and rolling stock. XP affects buying only; players can haul with any suitable engine or car, so a higher-level player can share stock with a player who hasn't unlocked it.
-- [x] **Money:** buys engines, rolling stock, depots, water towers and fueling stations. Fuel and water are free by default.
+- [x] **Money:** buys engines, rolling stock, engine houses, water towers, coaling towers and woodsheds. Fuel and water are free by default.
 - [x] **Delivering materials:** industries are only locked by their input requirements. An industry only accepts the inputs it needs (e.g. cut lumber, not logs), so raw materials must go through processing industries first. Delivering keeps the chain producing.
 - [x] **Town and industry growth is indirect (decided 2026-12-06, Your idea ✓):** players grow settlements and industries only through their deliveries; they never place buildings or choose what gets built. Players grow towns, they don't build them. The growth rules (sizes, steps, what each takes) are being worked out in the Economy and growth chat.
-- **Unlocks carry between games** through the player profile; trains, rolling stock and cash don't (see [[Game Projects/Railroad Game/02-Design/Multiplayer and Social Design|Multiplayer and Social Design]]).
+- **Unlocks carry between games** through the player profile; trains, rolling stock and cash don't (see [[02-Design/Multiplayer and Social Design|Multiplayer and Social Design]]).
 
 ## Starting kit
-The player starts with a **free engine and $2,000 starter cash**, and **no free cars** (decided 2026-11-29), so they pick their own path. **Starter choice (decided 2026-12-02):** any level 1 engine priced from 25% below the level 1 median up to the median ($4,988–6,650): **Bell's Gap No. 1** (coal), ***Eureka*** (wood), ***Bully Boy*** (wood) or ***San Juan*** (coal). The Porter 0-4-0ST, *Glenbrook* and *Mountaineer* are buyable from level 1; *Mountaineer* is the premium model of the period. Prices are in [[Game Projects/Railroad Game/03-Content/Purchase Prices|Purchase Prices]].
+The player starts with a **free engine and $2,000 starter cash**, and **no free cars** (decided 2026-11-29), so they pick their own path. **Starter choice (decided 2026-12-02):** any level 1 engine priced from 25% below the level 1 median up to the median ($4,988–6,650): **Bell's Gap No. 1** (coal), ***Eureka*** (wood), ***Bully Boy*** (wood) or ***San Juan*** (coal). The Porter 0-4-0ST, *Glenbrook* and *Mountaineer* are buyable from level 1; *Mountaineer* is the premium model of the period. If engine prices change, recheck the band edges (Bell's Gap is $12 inside; *Bully Boy* and *San Juan* sit on the median). Replaces the two-starter choice of 2026-11-28 (Porter 8-ton or Bell's Gap No. 1). Prices are in [[03-Content/Purchase Prices|Purchase Prices]].
 - **Clearing tools from the start (decided 2026-11-28):** an axe or saw (trees, brush, bushes) and a pick axe (rocks), free to get and use, for clearing large debris from track paths.
 
 ## Time
@@ -25,7 +25,7 @@ No in-game clock. A **day/night cycle** exists for immersion only.
 - **Day/night cycle (decided 2026-11-30):** one cycle per 15-minute season, independent of the calendar: about **9 min day, 1 min dusk, 4 min night, 1 min dawn**. Settings: turn it off, or lock a constant time of day. Frequency may be revisited.
 
 ## Industry loading upgrades (decided 2026-11-30; path and yardstick revised 2026-12-02 and 2026-12-03)
-- Platform cranes upgrade **globally**: one **industry level** shared by every industry on the map, independent of player level, with **industry points: 1 point per unit delivered to any industry** (only player deliveries count: goods supplied from off the map never earn industry points, decided 2026-12-06) (Passengers and Mail count). When the industry level rises, every industry moves up a tier at once. In multiplayer, 1 industry point is earned per N individual points (N = players in the game); when a player joins or leaves, the remainder is lost and the count restarts.
+- Platform cranes upgrade **globally**: one **industry level** shared by every industry on the map, independent of player level, with **industry points: 1 point per unit delivered to any industry** (only player deliveries count: goods supplied from off the map never earn industry points, decided 2026-12-06) (Passengers and Mail count). When the industry level rises, every industry moves up a tier at once. In multiplayer, 1 industry point is earned per N individual points (N = players in the game); when a player joins or leaves, the progress toward the next point is scaled, keeping the same fraction (3 of 4 with four players becomes 2.25 of 3 with three; decided 2026-12-09, Your idea ✓).
 - **Path (revised 2026-12-05; was arrangement E):** five tiers; each makes the cranes stronger (a higher maximum lift) or adds a crane: 2 × 1 t, 2 × 2 t, 3 × 2 t, 4 × 2 t, 4 × 3 t; never more than four cranes on a platform. Tiers are placed by the **strongest engine available at each level**, not by engine size class.
 
 | Tier | Platform | Throughput, hand / steam | Industry points | Arrives about |
@@ -50,38 +50,38 @@ No in-game clock. A **day/night cycle** exists for immersion only.
 | 28 | K-36 (522 t) | 365 t | 227 t | H4 | 6.8 min | 5.9 min |
 | 29–30 | Uintah Nos. 50/51 (643 t) | 450 t | 279 t | H5 | 5.8 min | 5.1 min |
 
-Fills (five tiers and the re-anchored crane times, 2026-12-05) use full lifts at each tier's maximum and the recalculated benchmarks (full boiler output; geared engines at 75% of boiler pressure from 2026-12-05, which lowered the level 12–17 fill from 7.3 min and made the K-36 the strongest engine at level 28 in place of the Lima Shay 70-3). Steam needs the first-coal unlock, expected around levels 8–10. The level 1–2 buyable engines above the starters take about 8.3–8.5 minutes until H2 arrives at 30 points.
+Fills (five tiers and the re-anchored crane times, 2026-12-05) use full lifts at each tier's maximum and the recalculated benchmarks (full boiler output; geared engines at 75% of boiler pressure from 2026-12-05, which lowered the level 12–17 fill from 7.3 min and made the K-36 the strongest engine at level 28 in place of the Lima Shay 70-3). Steam needs the first-coal unlock, expected around levels 8–10. The level 1–2 buyable engines above the starters take about 8.3–8.5 minutes until H2 arrives at 30 points: **accepted (decided 2026-12-11)**, since they are stronger engines pulling longer trains within the starter class; the 30-point H2 threshold stays.
 
 ## The map
-- **16 km² minimum**, large enough to make several towns or cities relevant. Stay close to 16 km² for now.
+- **Map sizes (decided 2026-12-12):** square, 4, 16 or 32 km a side, picked by a setting; 16 km in 1.0, 32 km a stretch goal; ground roughness is a setting of its own ([[03-Content/Level and Content Design|Level and Content Design]], "Map sizes and terrain"). The smallest keeps the **16 km² minimum**, large enough to make several towns or cities relevant.
 - **Map direction (user, 2026-12-01):** rolling hills with a mix of grades; bigger maps with wide open stretches for flat-out running; a few pre-generated, somewhat curated maps plus a map generator. A map session is needed: the level curve's trip times (15–20 min starter, 30–60 min mountain) may not fit 16 km².
 - **Industry variety should scale down by default**, with players opting in to the full variety, so new players aren't overwhelmed and industries don't feel crowded or too close together. Method: **presets** (e.g. starter / standard / full).
 - **Every chain must be completable:** no missing prerequisites for higher-tier products.
-- Concern is **town density**: towns shouldn't sit too close together. **3–4 towns** on the map.
+- Concern is **town density**: towns shouldn't sit too close together. **3–4 towns** on the map (the 4 km map; 6–8 on 16 km and 10–12 on 32 km, decided 2026-12-12: [[03-Content/Level and Content Design|Level and Content Design]], "Map generator").
 - **Minimum spacing rules** for map generation: town to town, producer to consumer, and between any two industries. Presets change how many industries appear, not the spacing. Exact distances TBD.
-- Some water towers and fueling stations are generated, only at major train yards, major production hubs and remote passing loops. Coaling stations are initially only at the starting train yards. Fueling stations start with some fuel (wood stations much more than coal). Water towers start full, visibly drop when used and refill over time.
+- Some water towers, coaling towers and woodsheds are generated, only at major train yards, major production hubs and remote passing loops. Coaling towers are initially only at the starting train yards. Coaling towers and woodsheds start with some fuel (woodsheds much more than coaling towers). Water towers start full, visibly drop when used and refill over time.
 
 ## Resources
 | Resource | Earned / obtained from | Spent on |
 |---|---|---|
-| **Money** | Starter cash; cargo deliveries; passenger fares on arrival; selling trains and rolling stock | Engines, rolling stock, depots, placeable buildings, repairs (if on) |
+| **Money** | Starter cash; cargo deliveries; passenger fares on arrival; selling trains and rolling stock | Engines, rolling stock, engine houses, placeable buildings, repairs (if on) |
 | **XP** | Deliveries (alongside the cash payment); a small amount from refueling and watering, secondary to deliveries | Unlocks buying rights |
 | **Cargo** | Industry output stores (free to pick up) | Delivered to industries for money |
-| **Fuel** | Cordwood (Logging Camp, delivered to the Woodshed) and Coal (Coal Mine, delivered to coaling stations, which fill tenders only); both deliveries pay (Cordwood $10/t, Coal $21/t); free to take by default | Firebox |
+| **Fuel** | Cordwood (Logging Camp, delivered to the Woodshed) and Coal (Coal Mine, delivered to coaling towers, which fill tenders only); both deliveries pay (Cordwood $10/t, Coal $21/t); free to take by default | Firebox |
 | **Water** | Pumping Station, delivered to water towers; free to take by default | Boiler |
 | **Track** | Free | – |
 
 ## Payment
 ```
-payment = units delivered × cargo value per unit
+payment = amount delivered × price × (1 − penalties)
 ```
-- **Value per unit:** set per price tier (see [[Game Projects/Railroad Game/03-Content/Cargo Values|Cargo Values]]). A unit is defined per good: 1 log (2 t), 1 t of ore, a 0.75 t case lot, 1 coach, and so on. How many units fit on each car is in the loading table.
-- **Freight House:** accepts any goods. End-of-chain products sell at full value; goods that another industry uses as inputs sell for 10% less than delivering them to that industry.
+- **Price (decided 2026-12-07):** set from the good's inputs ([[03-Content/Cargo Values#Prices from inputs (decided 2026-12-07; values for playtesting)|Cargo Values, "Prices from inputs"]]) and quoted per tonne; a lot pays the price × its weight, and bulk goods, logs, rails, beams and pipes are paid by the ton (2026-12-05). Stagecoach and Automobile are priced each, passengers by the head ($20 base fare) and mail by the sack ($6). Replaces the price tiers of 2026-11-28. How much fits on each car is in Rolling Stock.
+- **Freight House:** what it accepts and what it pays is in [[03-Content/Goods and Production|Goods and Production]], "Freight House pricing".
 - **Distance** costs the player through fuel and water use, not through the payment. **Pay by distance weighed and dropped (2026-12-06, Your idea ✓):** a 16 km² map gives straight-line hauls of only about 0.3–3.5 mi, too short for a mileage rate to carry the pay without inflating it; goods are paid by their own prices alone. Fuel and water cost nothing to take; fuel deliveries pay the fuel's own market price (Cordwood $10/t, Coal $21/t; 2026-12-07).
 - Damaged or lost cargo reduces payment (if cargo damage is on).
 - **Mishandling penalties (decided 2026-12-06, Your idea ✓):** goods that need a roof but ride in an open car (flat or gondola) pay **20% less** (weather); perishables (Fruit, Eggs, Milk, Cheese, Beer) carried in anything but a reefer pay **20% less** (spoilage). The two **add**, so the most a load can lose is 40%: Fruit on a flat pays 60% of its price. The waybill shows each penalty. Which goods need a roof and which cars carry what: Rolling Stock, "Car types and what they carry".
 - **Passengers** pay on arrival, the same as cargo. No time limit.
-- **Open observation car (decided 2026-12-06, Your idea ✓):** its passengers pay **nothing unless the train passes through at least one scenic area** between boarding and arrival; the fare is the base fare **×1.5 after one area, ×2 after two and ×2.5 after three** (three is the most that counts; decided 2026-12-06, Your idea ✓: the car comes mid to late game and the detours have to be planned, so a full tour is the best-paying passenger trip, about 1.25× a big parlor per trip, while the parlors stay in range; ×1.5 / ×2.25 / ×3 was chosen first the same evening and reversed). Every map has at least three scenic areas. Each area counts once per trip (no double dipping), and the ride may end back at the station it left from. The bonus applies only to the observation car's own passengers. Which areas count, and how many a map gets, are picked at map generation (Map and world design). Replaces the scenery bonus on a mileage rate.
+- **Open observation car (decided 2026-12-06, Your idea ✓):** its passengers pay **nothing unless the train passes through at least one scenic area** between boarding and arrival; the fare is the base fare **×1.5 after one area, ×2.25 after two and ×3 after three** (three is the most that counts; Your idea ✓: the car comes mid to late game and the detours have to be planned, so a full tour is the best-paying passenger trip. **Steps set 2026-12-09** (vault audit, decision 16): ×1.5 / ×2.25 / ×3 was chosen first on 2026-12-06, then lowered to ×1.5 / ×2 / ×2.5 the same evening; after parlors went to ×2.5 on 2026-12-07 the lower steps only tied a big parlor, so the first steps were restored: a full tour of 48 seats pays $2,880 against $2,400 for a big parlor, about 1.2×). Every map has at least three scenic areas. Each area counts once per trip (no double dipping), and the ride may end back at the station it left from. The bonus applies only to the observation car's own passengers. Which areas count, and how many a map gets, are picked at map generation (Map and world design). Replaces the scenery bonus on a mileage rate.
 
 ## Industry and settlement growth (Economy and growth chat, 2026-12-06)
 
@@ -133,10 +133,8 @@ Parked for the scenario/career mode: changes to prices and industry supply.
 Easy doubles industry outputs, Normal is the current spec, Hard doubles industry inputs.
 
 ## Open questions
-- Resolved since this list was written (updated 2026-12-01): level thresholds (K = 170 for 30 levels, see XP system), per-engine prices and starter cash ([[Game Projects/Railroad Game/03-Content/Purchase Prices|Purchase Prices]]), empty car weights (working values in [[Game Projects/Railroad Game/03-Content/Rolling Stock|Rolling Stock]]), production times and store sizes ([[Game Projects/Railroad Game/03-Content/Goods and Production|Goods and Production]]). Unlocks per level are in [[Game Projects/Railroad Game/03-Content/Unlocks by Level|Unlocks by Level]].
+- Resolved since this list was written (updated 2026-12-01): level thresholds (K = 170 for 30 levels, see XP system), per-engine prices and starter cash ([[03-Content/Purchase Prices|Purchase Prices]]), empty car weights (working values in [[03-Content/Rolling Stock|Rolling Stock]]), production times and store sizes ([[03-Content/Goods and Production|Goods and Production]]). Unlocks per level are in [[03-Content/Unlocks by Level|Unlocks by Level]].
 - Still open: map size, spacing and route lengths; unloading times.
-
-Related: [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]], [[Game Projects/Railroad Game/02-Design/Mechanics|Mechanics]], [[Game Projects/Railroad Game/02-Design/Core Loop|Core Loop]]
 
 ## XP system (decided 2026-11-28)
 - **Level curve: square root.** Level = c × √XP, so the XP to reach level L = K × (L − 1)², with K = 1 ÷ c². Each level costs a fixed amount more than the last, so the end game doesn't turn into a grind. **K = 170** (decided 2026-12-02 for 30 levels; was 210 for 27 levels; to be checked in playtesting): aimed at about **40 hours to complete the base game** (level 30 at about 143,000 XP), assuming one-way trips growing from 15–20 minutes on starter routes to 30–60 minutes on mountain runs, about 10 minutes of loading per round trip, and trains growing from 3 to 20 cars. Level 5 then lands around 6 hours (scaled from the 7–8 hours worked out at K = 210).
@@ -155,7 +153,7 @@ Related: [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]],
 
 Stagecoach and Automobile are cash goods: few fit per car, so they give little XP per car (50–100). The XP rate stays fairly even across goods, so XP per car doesn't balloon late in the game.
 - **Cash vs XP trade-off (observed, not a rule or a design expectation):** it fell out of the values that because cash is per tonne and XP is per unit, **heavy lots pay more cash per load but give less XP per car**, while **light lots give more XP per car but take more loads** for about the same car value. A later-game version of the early Farm vs Logging choice.
-- **Passengers and Mail: 3 XP per passenger or sack** (decided 2026-11-28). Coach and combination cars then earn about the same XP as a car of raw freight of the same size (e.g. a large coach at 44–52 passengers, 132–156, against a 25-ton drop-bottom of Coal or Iron Ore at 130–180).
+- **Passengers and Mail: 3 XP per passenger or sack** (decided 2026-11-28). Coach and combination cars then earn about the same XP as a car of raw freight of the same size (e.g. a large coach at 46–48 passengers, 138–144, against a 25-ton drop-bottom of Coal or Iron Ore at 130–180).
 - **XP slider (decided 2026-11-28):** a difficulty setting for XP. Easier settings give more XP per delivery; harder settings give less, for a longer marathon game.
 - **Refuelling and watering XP:** a full refill is worth **10 XP for water and 10 XP for fuel**, and the player gets the fraction they actually refill (half a tank of water = 5 XP). Stops short drives with tiny top-ups from farming XP.
 
@@ -163,7 +161,7 @@ Stagecoach and Automobile are cash goods: few fit per car, so they give little X
 
 ## Level scheme (decided)
 - **30 levels (decided 2026-12-02):** each year in which an engine was introduced is a level (27 years), plus **three levels that unlock only cars (1900, 1905, 1910)**. The year on an engine or car is the year of the source its values come from.
-- **Unlocks by level** are listed in [[Game Projects/Railroad Game/03-Content/Unlocks by Level|Unlocks by Level]]. After every good has a car (level 7), the remaining cars follow the car unlock rule below; **smaller cars of a type unlock before larger ones** where the years allow.
+- **Unlocks by level** are listed in [[03-Content/Unlocks by Level|Unlocks by Level]]. After every good has a car (level 7), the remaining cars follow the car unlock rule below; **smaller cars of a type unlock before larger ones** where the years allow.
 
 ## Car unlocks (decided)
 - **Car sizes S / M / L are retired (decided 2026-12-02):** every car is a named car of a type at a **ton class** (5 / 8 / 10 / 15 / 20 / 25 / 35). Players start with the 5-ton cars and the two small East Broad Top cars; bigger cars follow from level 2.
@@ -172,3 +170,5 @@ Stagecoach and Automobile are cash goods: few fit per car, so they give little X
 - **Coverage rule (decided):** each later level unlocks a car for a good that no unlocked car can carry yet, taking the **lowest chain depth** first. Goods already carried by an unlocked car are skipped (e.g. Steel Billet on the Flat 5). This continues until every good has at least one car; after that, the remaining cars (bigger cars and cabooses) are spread over the later levels.
 - **Inputs condition (decided):** a good only counts as next once its own inputs can be hauled (e.g. Crude Oil waits until Tools can be hauled, since the Oil Field needs them).
 - **Tie-break (decided):** among goods at the same depth, prefer the car that carries **inputs to other industries**, as long as that good's own inputs are already haulable.
+
+Related: [[03-Content/Content Lists|Content Lists]], [[02-Design/Mechanics|Mechanics]], [[02-Design/Core Loop|Core Loop]]

@@ -9,10 +9,12 @@ created: 2026-12-04
 
 # Market Analysis
 
-Researched 2026-12-04. Detail and sources: [[Game Projects/Railroad Game/01-Concept/Competitive Analysis|Competitive Analysis]]. Shared copy: [Train Game – Competitive Market Research](https://claude.ai/artifact/SUmRDBgJKwEwUyQgg6focw).
+> **Dated research (decided 2026-12-09):** the rival findings in this note are as researched on 2026-12-04 and are not kept current. Our side ("Target market" and "Differentiation") is kept current (last updated 2026-12-09); the plan itself lives in the [[01-Concept/One-Pager|One-Pager]], [[06-Production/Scope and Roadmap|Scope and Roadmap]] and the design notes.
+
+Researched 2026-12-04. Detail and sources: [[01-Concept/Competitive Analysis|Competitive Analysis]]. Shared copy: [Train Game – Competitive Market Research](https://claude.ai/artifact/SUmRDBgJKwEwUyQgg6focw).
 
 ## Target market
-PC players of first-person train games who want to build a railroad and run steam, plus train fans put off by full simulators. See [[Game Projects/Railroad Game/01-Concept/Player Personas|Player Personas]]. The niche is small but loyal: the main games sell in the hundreds of thousands and keep players for years, mostly through co-op.
+Players of first-person train games on Windows, Mac, Linux and Steam Deck who want to build a railroad and run steam, plus train fans put off by full simulators. See [[01-Concept/Player Personas|Player Personas]]. The niche is small but loyal: the main games sell in the hundreds of thousands and keep players for years, mostly through co-op.
 
 ## Market evidence
 | Signal | Source | Takeaway |
@@ -20,7 +22,7 @@ PC players of first-person train games who want to build a railroad and run stea
 | Railroads Online: about 443,000 copies (model estimate); 75% positive, recent 60% | Vaporlens; Steam | Demand for build-and-drive steam exists; quality problems cap it |
 | Railroader: 97% of 3,151 reviews; June 2026 average 514 players | Steam; Steambase | Depth and polish earn top reviews in a small audience |
 | Derail Valley: 96% of 6,549 reviews; players ask for multiplayer and use mods | Steam; Steam forums | Co-op is a repeated, unmet request |
-| Century of Steam: Patreon-backed, bi-monthly vlogs, train-show demos since 2023 | Steam news | The narrow-gauge audience is organised and waiting |
+| Century of Steam: Patreon-backed, bi-monthly vlogs, train-show demos since 2023 | Steam news | The narrow-gauge audience is organized and waiting |
 | Transport Fever 3: No. 1 Steam bestseller before its Sep 29, 2026 launch | Paradox | Tycoon audience is large; the competition for attention is high |
 | New builder-drivers in 2026–27 (Railwright, Locomotive Works, Iron Trails, Rail Ops) | Steam | The niche is getting crowded fast |
 
@@ -33,7 +35,7 @@ Why a player would pick us (suggestions, not decisions):
 | Reason | Rival gap it answers |
 |---|---|
 | One game from cozy to punishing: cozy auto-cutoff and assists up to full cutoff skill | Every rival is full-sim only |
-| 59 real engines with as-built, catalogue-sourced performance, geared families included | Rivals model looks or let you invent engines |
+| 55 real engines with as-built, catalogue-sourced performance, geared families included | Rivals model looks or let you invent engines |
 | Loading cranes, chutes and racks as something you upgrade | No rival makes loading gameplay |
 | A tabletop diorama with god mode, where you are both builder and engineer (no automation) | Rivals are 1:1 open worlds; Railroader automates with AI engineers |
 | A 30-level path through real years | Open sandbox (Railroads Online) or one fixed route (Railroader) |
@@ -50,7 +52,7 @@ Examples the user gave (2026-12-04):
 | Century of Steam's deeper mechanics and systems | Railroads Online's shallower ones | Depth wanted in how things work, such as boiler explosions |
 | Knuckle couplers everywhere | Century of Steam's coupler variety | Simplicity |
 
-Suggestion: For train fans who want to build a railroad and run real steam with friends, [GAME] is a narrow-gauge railroad builder that makes historic engines easy to drive and hard to master. Unlike Railroads Online and Century of Steam, we pair accessible controls with engines whose performance comes straight from the builders' catalogues, and co-op that works.
+Suggestion: For train fans who want to build a railroad and run real steam with friends, Railroad Game (working title) is a narrow-gauge railroad builder that makes historic engines easy to drive and hard to master. Unlike Railroads Online and Century of Steam, we pair accessible controls with engines whose performance comes straight from the builders' catalogues, and co-op that works.
 
 ## Price points (checked 2026-12-04)
 US Steam list prices, before sales.
@@ -79,7 +81,7 @@ The build-and-drive core sits at $30–40; tycoons at $50; small entrants at $14
 | VR | Derail Valley, Rolling Line |
 | Train shows and creators | Century of Steam demos at the National Narrow Gauge Convention and Amherst; its studio is led by a train-sim YouTuber |
 
-Platform choice is open; see the open items in [[Game Projects/Railroad Game/01-Concept/Competitive Analysis|Competitive Analysis]].
+Platform choice is open; see the open items in [[01-Concept/Competitive Analysis|Competitive Analysis]].
 
 ## Risks
 | Risk | Why it matters |

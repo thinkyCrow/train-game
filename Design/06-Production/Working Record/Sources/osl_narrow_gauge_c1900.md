@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-06
+---
+
 # Oregon Short Line narrow gauge, c. 1900 (Sources/OSL-narrow-gauge_circa-1900.pdf)
 
 Read 2026-12-06 (Freight cars chat). Two scanned pages, no car figures.

@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Climax Class A truck and frame drawings (RYPN, 2020)
 
 PDFs saved by the user on 2026-12-05 in the vault's Sources folder. Posted by WESIII on Railway Preservation News, thread "Class A Climax locomotive info sought" (https://www.rypn.org/forums/viewtopic.php?p=303232 and p=303740). Redrawn from Climax drawings and tables; the side-frame sizes are a secondary source (Carl Wassink, Corry RAILS).

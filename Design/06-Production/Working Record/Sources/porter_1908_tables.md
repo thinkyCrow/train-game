@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # H.K. Porter Company – Light Locomotives, Tenth Edition [1908]
 Source: user's PDF from HathiTrust (uc2.ark:/13960/t73t9fn9k), 233 PDF pages, page images readable. Each engine class = a photo page followed by a spec table page (rotated). Only the light back-truck table has been transcribed so far.
 Porter's tractive force matches the vault formula (0.85 x P x d^2 x s / D): 7x12, 24 in, 160 lb -> 3,332 vs printed 3,330.

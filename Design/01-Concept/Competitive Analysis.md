@@ -9,6 +9,8 @@ created: 2026-12-04
 
 # Competitive Analysis
 
+> **Dated research (decided 2026-12-09):** the rival findings in this note are as researched on 2026-12-04 and are not kept current. The "In our design already" column of "Gap we fill" is kept current (last updated 2026-12-09); the plan itself lives in the [[01-Concept/One-Pager|One-Pager]], [[06-Production/Scope and Roadmap|Scope and Roadmap]] and the design notes.
+
 Researched 2026-12-04 from Steam store pages, developer news and press. Review scores and player counts are a snapshot. Shared, editable copy with a market map: [Train Game – Competitive Market Research](https://claude.ai/artifact/SUmRDBgJKwEwUyQgg6focw).
 
 **Summary.** Only one shipped game builds track and drives steam for money: Railroads Online, and its players are unhappy with bugs and unreliable co-op. The closest future rival is Century of Steam (unreleased), aimed at the same narrow-gauge niche with many of the same engines. Nobody yet offers accessible steam controls, sourced engine performance and reliable co-op together.
@@ -64,17 +66,17 @@ Only Railroader and Transport Fever 3 ship on Windows, Mac and Linux. Every othe
 
 | Game | Approach | What players and reviewers say |
 |---|---|---|
-| Century of Steam | Whistle synthesised from steam pressure and cord pull (patent applied for); each engine its own whistle | Its brand |
+| Century of Steam | Whistle synthesized from steam pressure and cord pull (patent applied for); each engine its own whistle | Its brand |
 | Railroads Online | Not published | Reviewers call the audio a highlight (hiss, chugging, whistles, ambient birds) |
 | Railroader | Recorded chuff, reworked May 2024 to four chuffs per wheel turn | Split: "helicopter" complaints about chuffs speeding up too soon; others praised it |
 | Derail Valley | Not published; sound mods popular | Praised as the best steam sound, but unnatural above 30 km/h and the exhaust fades 1–2 cars away |
 | Train Sim World | Field recordings of real engines | Muffled cab chuffs, missing brake sounds, AI steam trains that never chuff, reused recordings |
 
-No steam train game was found that markets fully procedural audio. The common failures (wrong chuff rate or transitions, silent distant and AI trains, missing small sounds, reused recordings, muffled cab) are the bar for "better than most" (user's stated aim). Details: project doc `claude/Market Research - Brainstorm Handoff.md`, request 9.
+No steam train game was found that markets fully procedural audio. The common failures (wrong chuff rate or transitions, silent distant and AI trains, missing small sounds, reused recordings, muffled cab) are the bar for "better than most" (user's stated aim). Details: [[06-Production/Working Record/Handoffs/Handoff - Market research and brainstorm mailbox|Handoff - Market research and brainstorm mailbox]], request 9.
 
 ## Payment models and track laying
 
-How tycoon games pay by distance and time, and how each rival lays track, are in [[Game Projects/Railroad Game/01-Concept/Payment and Track Laying Research|Payment and Track Laying Research]] (2026-12-05).
+How tycoon games pay by distance and time, and how each rival lays track, are in [[01-Concept/Payment and Track Laying Research|Payment and Track Laying Research]] (2026-12-05).
 
 ## Positioning
 
@@ -130,23 +132,23 @@ Suggestions, not decisions:
 | Opportunity | Why it's open | In our design already | What to add or stress |
 | --- | --- | --- | --- |
 | Accessible steam driving | Rivals are full-sim only; learning curve is a top complaint | Simplified controls | Already planned: cozy auto-cutoff, a cutoff assist and an automatic injector; lead the store page with it |
-| Performance you can trust | Rivals model looks; new entrants let you invent engines | 59 as-built engines on catalogue figures; hauling benchmarks | In-game engine card with builder, year and source; a tonnage preview for the next grade |
+| Performance you can trust | Rivals model looks; new entrants let you invent engines | 55 as-built engines on catalogue figures; hauling benchmarks | In-game engine card with builder, year and source; a tonnage preview for the next grade |
 | Geared logging and mining engines | Century of Steam has shown a Shay; no rival is known to build around Shay, Climax and Heisler families | Geared speed rules; steep-grade benchmarks | Maps built around 4–6% grades where geared engines are the right answer |
-| Loading as a progression layer | No rival describes loading as gameplay | Crane tiers H1–H4, chutes, racks, steam crane and pumps | Make the platform a place players watch and upgrade |
+| Loading as a progression layer | No rival describes loading as gameplay | Platform crane tiers H1–H5, chutes, tipples, racks, steam cranes and pumps; mixed loads | Make the platform a place players watch and upgrade |
 | A guided path through history | Railroads Online is an open sandbox; Railroader is one fixed route | 30 levels, unlocks by real year | Frame levels as eras with a short goal each |
-| Co-op that works | Railroads Online's is unreliable; Derail Valley, Railwright and Locomotive Works have none | Shared industry progress; multiplayer required for 1.0 (user, 2026-12-04) | Sync of switches, cars and refuelling as a release gate; small groups first |
-| Less tedium, denser maps | Railroader's chores and empty world | Auto-load | Keep each chore one action that can be switched off; the compact 16 km² diorama; consider time acceleration on empty runs |
+| Co-op that works | Railroads Online's is unreliable; Derail Valley, Railwright and Locomotive Works have none | Shared industry progress; multiplayer required for 1.0 with dedicated servers from day 1 (user, 2026-12-04) | Sync of switches, cars and refuelling as a release gate; small groups first |
+| Less tedium, denser maps | Railroader's chores and empty world | One-click platform cranes; hold-to-load from the cab | Keep each chore one action that can be switched off; the compact 16 km² diorama; consider time acceleration on empty runs |
 
-**Threats:** Century of Steam overlaps our gauge, railroads (D&RGW, East Broad Top, White Pass) and engines (C-19, K-37). Railroads Online sells the Bell's Gap 0-6-0 (one of our starters) as DLC. Railwright and Locomotive Works make inventing engines the hook. Iron Trails and Rail Ops copy Railroader's operations depth; Pillar 1 rules out AI drivers and automated signalling, so we compete on hands-on driving, building and the difficulty dial.
+**Threats:** Century of Steam overlaps our gauge, railroads (D&RGW, East Broad Top, White Pass) and engines (C-19, K-37). Railroads Online sells the Bell's Gap 0-6-0 (one of our starters) as DLC. Railwright and Locomotive Works make inventing engines the hook. Iron Trails and Rail Ops copy Railroader's operations depth; Pillar 1 rules out AI drivers and automated signaling, so we compete on hands-on driving, building and the difficulty dial.
 
 ## Open research items
 
-- [ ] Compare our 59 engines with the Railroads Online and Century of Steam rosters.
+- [ ] Compare our 55 engines with the Railroads Online and Century of Steam rosters.
 - [ ] Notes or video from Century of Steam's Amherst demo (Jan 30–31, 2027).
 - [ ] Hands-on hour in Railroads Online and Railroader: loading and car handling.
 - [ ] Track launches: Century of Steam, Railwright reviews, Iron Trails, Locomotive Works, Derail Valley B100.
 - [ ] Player-count history from SteamDB.
-- [ ] Pick which rival features to pull: see [[Game Projects/Railroad Game/01-Concept/Feature Comparison|Feature Comparison]].
+- [ ] Pick which rival features to pull: see [[01-Concept/Feature Comparison|Feature Comparison]].
 
 ## Sources
 
@@ -156,4 +158,4 @@ Suggestions, not decisions:
 - [Derail Valley on Steam](https://store.steampowered.com/app/588030/Derail_Valley/); [future plans](https://derailvalley.com/future)
 - Store pages linked in the tables above for the remaining games.
 
-Related: [[Game Projects/Railroad Game/01-Concept/Feature Comparison|Feature Comparison]], [[Game Projects/Railroad Game/07-Business/Market Analysis|Market Analysis]], [[Game Projects/Railroad Game/01-Concept/One-Pager|One-Pager]]
+Related: [[01-Concept/Feature Comparison|Feature Comparison]], [[07-Business/Market Analysis|Market Analysis]], [[01-Concept/One-Pager|One-Pager]]

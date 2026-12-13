@@ -58,7 +58,7 @@ E=[ # level, name, type, old vault row (1%,2%,4%,6%) or None, data
 (27,'Climax B 40-ton','geared',(375,207,97,56),dict(W=80000,Wd=80000,TE=21874,stroke=12,D=30,ratio=2.33,fuel='W',boiler=(72,698,1.75,9.83))),
 (27,'Climax B 45-ton','geared',(411,226,106,61),dict(W=90000,Wd=90000,TE=23367,stroke=14,D=33,ratio=2.25,fuel='W',boiler=(78,787,1.75,10.25))),
 (28,'K-36','rod',(971,520,227,116),dict(W=187100,Wd=143800,TE=36164,stroke=24,D=44,idle=2,fuel='C',boiler=(145,1973,2.0,16.0),tender=100000)),
-(28,'West Side Lumber Shay 70-3','geared',(644,352,162,90),dict(W=158200,Wd=158200,TE=34397,stroke=15,D=36,ratio=2.25,fuel='W',boiler=(116.8,1379.1,2.0,13.0))),
+(28,'West Side Lumber Shay 70-3','geared',(644,352,162,90),dict(W=158200,Wd=158200,TE=34425,stroke=15,D=36,ratio=2.25,fuel='W',boiler=(116.8,1379.1,2.0,13.0))),
 (29,'Uintah Nos. 50/51','rod',(916,496,223,119),dict(W=246000,Wd=194000,TE=42075,stroke=22,D=42,idle=2,fuel='C',boiler=(125,1975,2.0,18.0))),
 (30,'K-37','rod',(1000,535,233,118),dict(W=187250,Wd=148250,TE=37091,stroke=24,D=44,idle=2,fuel='C',boiler=(249,1853,2.0,15.0),tender=114000)),
 ]

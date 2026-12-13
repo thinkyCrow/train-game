@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Official Railway Equipment Register, June 1917 (Vol. XXXIII) – user's PDF (archive.org bub_gb_1A3WAAAAMAAJ, 853 pages, page pictures readable). A second copy, July 1917 (HathiTrust mdp.39015021321065, 855 pages), also arrived and is usable.
 Ratings are as carried in 1917, NOT as built (older cars had been re-rated upward). Build dates are not given.
 PDF page numbers of interest (June issue): D&RG narrow-gauge freight p. 628 (printed 782); D&RG narrow-gauge passenger list p. 629; Uintah p. 526; Colorado & Southern narrow gauge about pp. 637-646; Rio Grande Southern near p. 629-632; East Broad Top, ET&WNC, Sumpter Valley listed in the index (pp. 20-36) – main entries not yet located. NOT YET READ: everything except the D&RG freight page.

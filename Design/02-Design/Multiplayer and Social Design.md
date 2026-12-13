@@ -50,7 +50,7 @@ Each player can drive their own train. While a player has **entered** an engine 
 - **Showing ownership:** a small plate on the engine or car, or a label when looking at it: "[Stock name] / Owner: [Player name]".
 
 ## Joining and leaving (decided 2026-12-06, user)
-- **New players** joining a game for the first time get the same start as a new game: **a free starter engine (pick one of the four) and $2,000** (see Progression and Economy).
+- **New players** joining a game for the first time get the same start as a new game ([[02-Design/Progression and Economy|Progression and Economy]], "Starting kit").
 - **Dropping out while driving:** the train **keeps running** on whatever settings it had, as a **ghost train**, until someone takes it over. (It no longer counts as entered, so the free-use rule lets anyone climb in.) What it shows, and what happens when its driver comes back, are open (Pending log, "Multiplayer").
 - **Open:** what a returning player gets back and where they appear; whether a dedicated server keeps the world running while nobody is on.
 
@@ -102,17 +102,16 @@ The game should be **mod friendly**: players can add their own **engines**, **ro
 | Switch races: two players throwing the same switch at once; parked trains on the points | Open |
 | Host permission list (draft in the Pending log); which settings change mid-game | Open |
 | Text and voice chat, and moderation | Open |
-| Industry points without losing the remainder when players join or leave (user: scale instead of reset) | Open |
+| Industry points without losing the remainder when players join or leave (user: scale instead of reset) | Decided 2026-12-09: scaled (Shared industry progress) |
 | Calendar tied to the host rather than the highest level on the server (user leaning) | Open |
 | Local profiles: trust on player-run servers (user: may need rethinking) | Open |
 
 Details: Pending Decisions Log, "Multiplayer".
 
-Related: [[Game Projects/Railroad Game/02-Design/Progression and Economy|Progression and Economy]], [[Game Projects/Railroad Game/05-Technical/Networking|Networking]]
-
 ## Shared industry progress (cross-reference, added 2026-12-03)
-Decided in [[Game Projects/Railroad Game/02-Design/Mechanics|Mechanics]] (E2b) and [[Game Projects/Railroad Game/02-Design/Progression and Economy|Progression and Economy]]; repeated here because it is shared by everyone in a session:
-- **Platform crane tiers are global:** one industry level for every industry on the map, earned with industry points (1 per unit delivered). In multiplayer, 1 industry point is earned per N individual points (N = players in the game); when a player joins or leaves, the remainder is lost and the count restarts.
-- **Steam is unlocked for everyone** when the first unit of Coal is produced by any player (decided 2026-12-02). After that, Coal delivered to any industry speeds up its cranes or its pump.
-- **Oil-rack spouts follow the crane tiers** (2 / 2 / 3 / 4), so a group can reach oil before all four spouts are open.
+Shared by everyone in a session, and decided elsewhere; linked here, not repeated:
+- **Platform crane tiers are global,** with the multiplayer rule for industry points: [[02-Design/Progression and Economy|Progression and Economy]], "Industry loading upgrades".
+- **Steam is unlocked for everyone** by the first unit of Coal: the same section.
+- **Oil-rack spouts follow the crane tiers:** [[02-Design/Mechanics|Mechanics]], E2b ("Oil racks").
 
+Related: [[02-Design/Progression and Economy|Progression and Economy]], [[05-Technical/Networking|Networking]]

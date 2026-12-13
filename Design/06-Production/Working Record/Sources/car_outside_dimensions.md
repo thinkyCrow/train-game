@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Car outside sizes against inside sizes (1917 Official Railway Equipment Register)
 
 Read from the page pictures on 2026-12-05: July 1917 issue (HathiTrust mdp.39015021321065), D&RG narrow gauge printed p. 782, Colorado & Southern narrow gauge printed p. 799; the June 1917 issue (archive.org bub_gb_1A3WAAAAMAAJ) agrees for the D&RG page. The Sumpter Valley page (printed p. 613) leaves every outside column blank. Rules built from these pairs are in 03-Content/Car Prototypes.md ("Outside sizes and wheelbases").

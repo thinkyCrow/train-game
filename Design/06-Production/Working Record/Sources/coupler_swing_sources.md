@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Coupler swing between cars: sources (2026-12-05, Operation and physics)
 
 For the possible second curve check (Mechanics D1): whether two coupled cars can get round a curve without their couplers binding. Nothing decided.

@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-04
+---
+
 # Brakes: sources checked 2026-12-04 (Operation and physics chat)
 
 ## Schmidt, E. C. and Schrader, H. J., "The Friction of Railway Brake Shoes, Its Variation with Speed, Shoe Pressure, and Wheel Material", University of Illinois Engineering Experiment Station Bulletin No. 257 (June 1933)

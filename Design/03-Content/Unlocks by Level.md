@@ -9,7 +9,7 @@ created: 2026-12-01
 
 # Unlocks by Level
 
-Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (split out 2026-12-01). Sections marked **decided** are settled; *suggestion*, *option*, *candidate* or *research* are not.
+Part of [[03-Content/Content Lists|Content Lists]] (split out 2026-12-01). Sections marked **decided** are settled; *suggestion*, *option*, *candidate* or *research* are not.
 
 ## Unlocks by level (decided 2026-12-02; written 2026-12-03)
 **30 levels:** one per year in which an engine was introduced (27 years; the year on an engine is the year of the source its values come from), plus three levels that unlock only cars (1900, 1905, 1910). Every level unlocks an engine, a car or both. Named tenders unlock with their engine.
@@ -18,7 +18,7 @@ Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (
 
 | Level | Year | Engines | Cars |
 |---|---|---|---|
-| 1 | Start (1870s) | **Starter (free, pick one):** Bell's Gap No. 1, *Eureka*, *Bully Boy* or *San Juan*. Buyable: Porter 0-4-0ST 6-ton, *Glenbrook*, *Mountaineer* | Flat 5 (and staked), Box 5, Water tank 1,000 gal, Gondola low 5, East Broad Top high gondola 7, East Broad Top drop-bottom 7.5 |
+| 1 | Start (1870s) | **Starter (free, pick one; the rule is in [[02-Design/Progression and Economy\|Progression and Economy]], "Starting kit"):** Bell's Gap No. 1, *Eureka*, *Bully Boy* or *San Juan*. Buyable: Porter 0-4-0ST 6-ton, *Glenbrook*, *Mountaineer* | Flat 5 (and staked), Box 5, Water tank 1,000 gal, Gondola low 5, East Broad Top high gondola 7, East Broad Top drop-bottom 7.5 |
 | 2 | 1880 | DSP&P No. 51, C&C *Candelaria*, *Watauga* | Combination (#23/#25; Passengers, Mail), Gondola medium 5, Gondola low 8, Gondola low 10 (D&RG 300–500), Flat 8 |
 | 3 | 1881 | C-19, Brooks U&N 2-6-0 | Box 10, Box 8, Flat 10, Gondola medium 10 |
 | 4 | 1882 | C-16, *Unaka*, Dunkirk 7-ton | Oil tank 2,000 gal, Coach (ex-AT&SF), Box 10 (St. Charles), Gondola high 10 |
@@ -43,7 +43,7 @@ Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (
 | 23 | 1917 | Tweetsie No. 12 | SV lumber 30 ft 20 t, Coach (Pullman), SV box 15 (29 ft 7 in) |
 | 24 | 1920 | SV No. 19 | Oil tank 6,000 gal (steel frame) |
 | 25 | 1921 | Shay B 50-ton | Water tank 6,000 gal (steel frame) |
-| 26 | 1923 | K-28 | Gondola high 32 ⚠, Caboose L (rebuilt) |
+| 26 | 1923 | K-28 | Gondola high 25 (rebuilt), Caboose L (rebuilt) |
 | 27 | 1924 | Climax A 18 / 22-ton, Climax B 35 / 40 / 45-ton | – |
 | 28 | 1925 | K-36, Lima Shay 70-3 (West Side Lumber) | Log 35 (East Broad Top) |
 | 29 | 1926 | Uintah Nos. 50/51 | – |
@@ -54,11 +54,11 @@ SV = Sumpter Valley (cars from the 1917 register, with inferred year ranges). En
 **Notes and flags**
 - **SV cars re-dated 2026-12-05** from the Poor's Manual fleet counts and the U&N origin (Rolling Stock); box No. 1350 (home-built c. 1917) moved from level 20 to 23; the two 26 ft 9 in log cars dropped. Display names: Car Prototypes, "Display names".
 - **Passenger and express cars revised 2026-12-05:** sourced prototypes dated by build year (parlors by conversion year, the 1904 folio as a no-later-than date); the small coach now comes first (level 4) and the large coach at level 5; variants of each type spread over the later levels; Parlor (Ouray) at 16, Parlor (Durango) at 17, Secure express L moved from 30 to 22, Open observation (Royal Gorge) at 30. Car names wait for the naming discussion.
-- ⚠ **Gondola high 32 (level 26):** its capacity was decided as the historical 25 short tons (875 cu ft); the name and class still need settling.
+- **Gondola high 25 (rebuilt) (level 26):** the level 16 Gondola high 25 after its 1923 rebuild: 25 short tons (decided 2026-12-03), 875 cu ft against 710; named 2026-12-09.
 - ***General Vallejo*** is at level 7 (1885), the year of the catalogue figures it uses (decided 2026-12-05). It was at level 9 (1890) by the old rule that placed a year range at its later year (its roster range was 1877–90), and kept there on 2026-12-02 so the starter band would not change. It was really built in 1881 (Sonoma Valley Railroad No. 3).
 - **Shay A 10-ton and 18-ton** are dated 1883 with figures from Lima's 1911 listing (decided).
-- **Train cranes and loaders are not placed:** train cranes are on pause (2026-12-02). The earlier placements (Barnhart 8, light wrecking crane 12, Lidgerwood 16, Model C 17, Universal 21, Derrick OZ 24) belonged to the 27-level list and are not carried over.
-- **Platform crane tiers are not level unlocks:** they follow global industry points and are expected at about levels 3, 12 and 18 (see [[Game Projects/Railroad Game/02-Design/Progression and Economy|Progression and Economy]]).
+- **Train cranes and loaders are not placed:** train cranes are on pause (2026-12-02), and all crane cars, wrecking cranes included, come after 1.0 (2026-12-05 and 2026-12-09). The earlier placements (Barnhart 8, light wrecking crane 12, Lidgerwood 16, Model C 17, Universal 21, Derrick OZ 24) belonged to the 27-level list and are not carried over.
+- **Platform crane tiers are not level unlocks:** they follow global industry points and are expected at about levels 3, 12, 18 and 29 (H2 to H5; see [[02-Design/Progression and Economy|Progression and Economy]]).
 - **Coverage check (2026-12-03):** levels 1–7 respect the type gates; Passengers and Mail get the Combination at level 2, Crude Oil the oil tank at 4 (Oil tank 2,000 gal; the tank lineup of 2026-12-05 keeps the gates), Cattle the stock car at 5, the reefer goods at 6 and gold at 7.
 - **Deferred, not in 1.0:** the 25-ton reefer (C&S 1120–1125), the Sumpter Valley horse car, the three small passenger-line cars (Express S, Coach S, Secure express S).
 

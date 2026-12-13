@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Caboose sources (narrow gauge, D&RG)
 
 Collected 2026-12-05 (Freight cars chat). Sources only; decisions are in Car Prototypes and the Decision Log.

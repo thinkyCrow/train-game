@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Sumpter Valley No. 18 (Baldwin 2-8-2, c/n 42815, January 1916)
 
 Found 2026-12-05 (Engines and tenders chat). Locobase 12507 (steamlocomotive.com, Sumpter Valley 2-8-2s), data from Baldwin's Specification for Engines, DeGolyer Library, Vol. 51 p. 360 (the class of Nos. 16-18; Nos. 16-17 c/n 42073-42074 of May 1915).

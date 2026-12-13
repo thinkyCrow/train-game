@@ -25,12 +25,12 @@ Action (drive) → feedback (speed, sound, gauge readings, a clean or rough stop
 ## Mid loop (a session)
 The player sets a goal like "connect the lumber camp", "reach level 5 for the bigger engine", "get the sawmill producing" or "start a passenger run between two towns", then:
 1. Hauls loads to earn money and XP.
-2. Switches to building: lays the new line (free), builds a depot, buys stock they've unlocked.
+2. Switches to building: lays the new line (free), builds an engine house, buys stock they've unlocked.
 3. Drives the first run on the new line, which is a test of their own engineering. Was that grade too steep?
 4. Optionally juggles trains: sets one running unattended on a long straight while tending to another.
 
 ## Long loop (days / weeks / whole save)
-The network grows across the whole table, linking production chains and towns. The player levels up, unlocking a roster of engines and cars suited to different cargo and terrain, reaches harder areas (mountains, rivers, far corners), and masters driving heavier trains. See [[Game Projects/Railroad Game/02-Design/Progression and Economy|Progression and Economy]].
+The network grows across the whole table, linking production chains and towns. The player levels up, unlocking a roster of engines and cars suited to different cargo and terrain, reaches harder areas (mountains, rivers, far corners), and masters driving heavier trains. See [[02-Design/Progression and Economy|Progression and Economy]].
 
 ## Diagram
 ```mermaid
@@ -40,7 +40,7 @@ flowchart LR
     B --> C[Deliver & get paid]
   end
   subgraph Build["Building (over the table)"]
-    D[Lay track - free / build depots]
+    D[Lay track - free / build engine houses]
     E[Buy unlocked engines & cars]
   end
   C -->|XP: unlocks| E
@@ -59,22 +59,22 @@ flowchart LR
 | Long | Watching the layout grow; a roster of engines with distinct personalities | Nothing new to buy or reach; network gets too big to drive alone |
 
 > [!warning] Design risk: "too big to drive alone"
-> With no automation (Pillar 1), a large network could feel empty or tedious. Things to explore: keeping the economy rewarding *quality over volume* (longer, harder, better-paid hauls instead of many small ones), and making the unattended "set it and step away" tool useful for long runs. Log in [[Game Projects/Railroad Game/06-Production/Risk Register|Risk Register]].
+> With no automation (Pillar 1), a large network could feel empty or tedious. Things to explore: keeping the economy rewarding *quality over volume* (longer, harder, better-paid hauls instead of many small ones), and making the unattended "set it and step away" tool useful for long runs. Log in [[06-Production/Risk Register|Risk Register]].
 
 ## Tension and release
 - **Tension:** cresting a grade with a heavy load and the pressure needle falling; the water glass creeping down between towers; braking distance on a downhill into a station; a train left running unattended while you're elsewhere.
 - **Release:** the train settling at the platform; the payment chime; pulling the camera up to see the finished line across the table.
 
 ## Fail state and recovery
-Scales with difficulty (see [[Game Projects/Railroad Game/01-Concept/Design Pillars|Design Pillars]], Pillar 3):
+Scales with difficulty (see [[01-Concept/Design Pillars|Design Pillars]], Pillar 3):
 | Difficulty | What going wrong looks like | Recovery |
 |---|---|---|
 | Cozy | Stalling, overshooting the loading spot, running low on water. | Back up and try again. |
-| Normal | Wear; damaged cargo pays less; derailments. | Re-rail with the rerailer tool, the wrecking crew or a wrecking crane; take another load. |
+| Normal | Wear; damaged cargo pays less; derailments. | Re-rail with the rerailer tool or the wrecking crew (wrecking cranes after 1.0); take another load. |
 | Punishing | Boiler explosions, component failures, derailments, total cargo loss, repair costs on (could lose everything). | No loans or debt. |
 
 
 ## Prototype status
-Not started. This is the **tech prototype**. The first prototype should be **one engine on one loop of track**: cab levers, train physics, and stopping at a platform. See [[Game Projects/Railroad Game/06-Production/Prototype Log|Prototype Log]]. **Scope labels (decided 2026-12-01; wording may be revisited):** three stages: the **tech prototype** (Core Loop), the **first playtest** (Road to Playtest) and the **MVP** (One-Pager).
+Not started. This is **Prototype 1** ([[06-Production/Prototype 1 Scope|Prototype 1 Scope]]): **one engine on a prelaid oval**: cab levers, train physics, and stopping at a platform. See [[06-Production/Prototype Log|Prototype Log]]. **Stage names:** [[06-Production/Scope and Roadmap|Scope and Roadmap]], "Release plan".
 
-Related: [[Game Projects/Railroad Game/02-Design/Mechanics|Mechanics]], [[Game Projects/Railroad Game/01-Concept/Design Pillars|Design Pillars]]
+Related: [[02-Design/Mechanics|Mechanics]], [[01-Concept/Design Pillars|Design Pillars]]

@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-02
+---
+
 # Heisler (and one Climax) trade-press descriptions – user's screenshots from gearedsteam.com, 2026-12-02
 - Railroad Gazette, 25 Nov 1892, "Heisler's Geared Tramway Locomotive": 15-18 ton engines with two single cylinders at 45 degrees; a 60-ton three-truck design proposed. No dimensions.
 - Locomotive Engineering, Jan 1898, p. 41, "Heisler Mountain Locomotive" (Glen Union Lumber Co. No. 2 pictured): description only, no dimensions on the page sent.

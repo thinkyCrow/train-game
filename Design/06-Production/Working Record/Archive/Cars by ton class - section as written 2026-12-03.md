@@ -1,3 +1,12 @@
+---
+type: archive
+status: superseded
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record, gdd/archive]
+created: 2026-12-03
+---
+
 ## Cars by ton class (decided 2026-12-02; written 2026-12-03)
 
 **This section is the authority for car classes, unlock levels, weights, load counts and prices.** The S / M / L sections further down are the 2026-12-01 state, kept for the unit rules, the goods-to-car mapping and the per-car detail that has not been rewritten yet. Source log: `06-Production/Working Record/Pending Decisions Log.md` and `Load Counts Draft.md`; register and roster transcriptions are in `Working Record/Sources/`.

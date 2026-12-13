@@ -4,7 +4,7 @@ status: draft
 stage: pre-production
 solo-essential: false
 tags: [gdd/presentation, gdd/ui]
-created:
+created: 2026-11-26
 ---
 
 # UI / UX Design
@@ -19,7 +19,6 @@ What should the interface feel like? (invisible, diegetic, dense and informative
 | Main menu | | | | |
 | HUD | | | | |
 | Pause | | | | |
-| Inventory | | | | |
 | Settings | | | | |
 
 ## Flow diagram
@@ -45,4 +44,4 @@ How are success, failure, damage, pickup, and error communicated?
 ## Platform adaptations
 PC, controller, mobile, resolution and aspect ratios.
 
-Related: [[Game Projects/Railroad Game/02-Design/Controls and Input|Controls and Input]], [[Game Projects/Railroad Game/04-Presentation/Art Bible|Art Bible]], [[Game Projects/Railroad Game/02-Design/Accessibility|Accessibility]]
+Related: [[02-Design/Controls and Input|Controls and Input]], [[04-Presentation/Art Bible|Art Bible]], [[02-Design/Accessibility|Accessibility]]

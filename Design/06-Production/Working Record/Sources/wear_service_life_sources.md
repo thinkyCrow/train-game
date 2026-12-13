@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-06
+---
+
 # Service lives and yearly mileage (Wear and damage chat, 2026-12-06)
 
 Figures gathered for the base wear interval and brake shoe life. Period sources where found; weak sources are marked.

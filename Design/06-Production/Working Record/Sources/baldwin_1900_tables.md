@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-02
+---
+
 # Baldwin Locomotive Works – Illustrated Catalogue of Narrow-Gauge Locomotives, 1900
 Burnham, Williams & Co., Philadelphia; press of George H. Buchanan, 1900. Title page: "Adapted especially to gauges of 3 feet 6 inches or one metre."
 Source: user's Word file (450 page images). NOTE: this edition is for 3 ft 6 in / metre gauge, NOT 3 ft. All tables: "weight and capacity based on 160 pounds boiler pressure"; fuel bituminous coal or wood; tender water in 8⅓-lb (US) gallons.

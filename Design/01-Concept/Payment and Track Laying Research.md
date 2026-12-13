@@ -9,7 +9,7 @@ created: 2026-12-05
 
 # Payment and Track Laying Research
 
-Market research, 2026-12-05, answering the brainstorm chat's requests 3 and 8. Nothing here is decided. Related: [[Game Projects/Railroad Game/01-Concept/Competitive Analysis|Competitive Analysis]], [[Game Projects/Railroad Game/01-Concept/Feature Comparison|Feature Comparison]].
+Market research, 2026-12-05, answering the brainstorm chat's requests 3 and 8. Nothing here is decided. Related: [[01-Concept/Competitive Analysis|Competitive Analysis]], [[01-Concept/Feature Comparison|Feature Comparison]].
 
 ## How tycoon games pay by distance and delivery time
 
@@ -17,7 +17,7 @@ Market research, 2026-12-05, answering the brainstorm chat's requests 3 and 8. N
 |---|---|---|---|
 | OpenTTD | Manhattan distance between pick-up and delivery stations | Each cargo has two day thresholds (fast / medium / slow); slower delivery pays less | Payment = rate × amount × distance × time factor. On very long routes the time decay wins (about 600 tiles at 100 km/h for passengers). Transfers pay on the final A-to-C distance, not the route taken |
 | Transport Fever 2 | Straight line between loading and unloading stations, small bonus for climbing | The vehicle's top-speed rating, not the speed achieved | Paid per leg, so unloading and reloading along a zig-zag pays each leg (a known exploit) |
-| Transport Fever 3 | Straight line, plus 8 m for every metre climbed | Each cargo has a delivery window | A long detour doesn't raise pay, only adds time and upkeep. Transfer legs earn nothing until final delivery, then the payment is split. Reviewers say the economy is much tighter than TF2's |
+| Transport Fever 3 | Straight line, plus 8 m for every meter climbed | Each cargo has a delivery window | A long detour doesn't raise pay, only adds time and upkeep. Transfer legs earn nothing until final delivery, then the payment is split. Reviewers say the economy is much tighter than TF2's |
 | Railway Empire 2 | Freight: none, a flat 2,000 per wagon | Freight: none | Passengers and mail pay by distance and time. Players explain the flat freight rate: distance pay would reward shipping corn across the country instead of to the nearest town |
 
 Lessons (market research suggestions, not decided):

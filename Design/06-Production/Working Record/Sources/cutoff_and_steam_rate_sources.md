@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Full-gear cutoff and steam rates: sources checked 2026-12-05 (Operation and physics chat)
 
 ## Full-gear cutoff

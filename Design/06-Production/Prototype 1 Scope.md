@@ -9,10 +9,10 @@ created: 2026-12-06
 
 # Prototype 1 Scope
 
-Written 2026-12-06 by the Roadmap chat. **Decided** items are the user's choices (Decision Log, 2026-12-06); **suggested** items are the Roadmap chat's and still open. Release plan and wider context: [[Game Projects/Railroad Game/06-Production/Scope and Roadmap|Scope and Roadmap]] and the claude.ai project doc *Roadmap – Planning Record*.
+Written 2026-12-06 by the Roadmap chat. **Decided** items are the user's choices (Decision Log, 2026-12-06); **suggested** items are the Roadmap chat's and still open. Release plan and wider context: [[06-Production/Scope and Roadmap|Scope and Roadmap]] and [[06-Production/Working Record/Roadmap - Planning Record|Roadmap – Planning Record]].
 
 ## What it has to answer
-Write the question before building ([[Game Projects/Railroad Game/06-Production/Prototype Log|Prototype Log]] rules).
+Write the question before building ([[06-Production/Prototype Log|Prototype Log]] rules).
 
 | Checkpoint | Question | Passes when (suggested) |
 |---|---|---|
@@ -58,12 +58,12 @@ Write the question before building ([[Game Projects/Railroad Game/06-Production/
 
 **1b. One haul**
 - One loading platform with an **endless supply** of one good (suggested; no recipes until prototype 2)
-- H1 platform loading (two hand cranes, one-click) from *Loading and Unloading – How It Plays*
+- H1 platform loading (two hand cranes, one-click) from Mechanics E2c (*Loading and Unloading – How It Plays*)
 - One drop-off that **unloads by button**, paying when goods land in the zone
 - A cash counter
 
 ## Out of scope for prototype 1
-Switches and sidings; track laying; the shop; XP, levels and unlocks; crane tiers above H1 and steam cranes; production and recipes; fuel logistics (Coal deliveries, coaling stations as industries); wear and damage; derailment wrecks beyond stopping the train; other engines and starters; passengers and mail; the map; final models (greybox at real dimensions is enough).
+Switches and sidings; track laying; the shop; XP, levels and unlocks; crane tiers above H1 and steam cranes; production and recipes; fuel logistics (Coal deliveries, coaling towers as industries); wear and damage; derailment wrecks beyond stopping the train; other engines and starters; passengers and mail; the map; final models (graybox at real dimensions is enough).
 
 ## Suggested, not decided
 
@@ -71,14 +71,14 @@ Switches and sidings; track laying; the shop; XP, levels and unlocks; crane tier
 |---|---|
 | Two checkpoints | Build 1a first, then 1b on top: networked train physics is the riskiest part |
 | Good | One crane-loaded countable good on the Flat 5 cars (to choose with Loading equipment and Freight cars and loads) |
-| Models | Greybox shapes built to the real dimensions above |
+| Models | Graybox shapes built to the real dimensions above |
 | Test setup | Run the Linux server build on your own PC (WSL2, Docker or a virtual machine). The online hooks don't host the server, and relaying to dedicated servers is limited, so a home-hosted server still needs one port forward or a private virtual network (e.g. Tailscale or ZeroTier). Zipped builds for invited testers; Steam Playtest once there is a store page |
 | Time | Roughly 2–3 months at about 20 h a week, mostly in 1a (rough estimate) |
 
 ## Inputs (where to look)
-- Driving: [[Game Projects/Railroad Game/02-Design/Mechanics|Mechanics]] (force model, brakes, curves, sanding); [[Game Projects/Railroad Game/03-Content/Engine Data|Engine Data]]; [[Game Projects/Railroad Game/03-Content/Hauling Benchmarks|Hauling Benchmarks]]
-- Loading and unloading: Mechanics E2c (also in the claude.ai project as *Loading and Unloading – How It Plays*)
-- Networking: [[Game Projects/Railroad Game/05-Technical/Networking|Networking]] (authority model, replication)
+- Driving: [[02-Design/Mechanics|Mechanics]] (force model, brakes, curves, sanding); [[03-Content/Engine Data|Engine Data]]; [[03-Content/Hauling Benchmarks|Hauling Benchmarks]]
+- Loading and unloading: [[02-Design/Mechanics|Mechanics]] E2c (*Loading and Unloading – How It Plays*)
+- Networking: [[05-Technical/Networking|Networking]] (authority model, replication)
 - Not yet designed and needed for 1a: the Technical design chat's architecture, data pipeline and track data model; the cab control layout (Accessibility, UI and controls)
 
-Related: [[Game Projects/Railroad Game/06-Production/Road to Playtest|Road to Playtest]] (written 2026-12-01; being reconciled with the decisions above), [[Game Projects/Railroad Game/02-Design/Core Loop|Core Loop]]
+Related: [[06-Production/Road to Playtest|Road to Playtest]] (written 2026-12-01; being reconciled with the decisions above), [[02-Design/Core Loop|Core Loop]]

@@ -1,3 +1,12 @@
+---
+type: archive
+status: superseded
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record, gdd/archive]
+created: 2026-12-01
+---
+
 # Pending vault updates (held at user's request, 2026-11-30 03:37) — write to vault when user says
 Decided, not yet written:
 - Decker tops off Log L cars (7th log) after they roll out the far side; replaces the "6 of 7 logs" rule in Mechanics + Decision Log row.

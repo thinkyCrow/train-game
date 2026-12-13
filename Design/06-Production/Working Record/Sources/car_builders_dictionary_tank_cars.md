@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-04
+---
+
 # Car-Builder's Dictionary: tank cars (transcribed 2026-12-04)
 
 Files: `Railroad Game/Sources/carbuildersdicti00mast.pdf` (1879 first edition, Railroad Gazette) and `Railroad Game/Sources/cu31924032183513.pdf` (1895 edition, Railroad Gazette; a compiler was C. A. Smith, Master Car Builder, Union Tank Line). Both show **standard-gauge** cars; no narrow-gauge tank or water car appears in either.

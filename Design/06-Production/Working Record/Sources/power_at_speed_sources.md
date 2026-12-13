@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-03
+---
+
 # Power at speed: sources checked 2026-12-03 (Operation and physics chat)
 
 ## Diamond, E. L., "The Development of Locomotive Power at Speed", Proc. IMechE vol. 156 (1947), p. 404 ff. (vault Sources folder)

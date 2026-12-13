@@ -2,7 +2,8 @@
 Rule (a), the two-axle rule: practicable = 3.8 x rigid wheelbase (a four-wheel car's wheelbase, or the truck
 wheelbase of a car on trucks); advised = 1.25 x practicable (the rod-engine ratio). Rigid wheelbases are read
 from Car Prototypes (main table). Rounded to the nearest foot. Coupler swing between cars is a separate check (open)."""
-import re, os
+import re, os, math
+hu=lambda x:int(math.floor(round(x,6)+0.5))   # exact halves round up (decided 2026-12-09)
 FREIGHT=2.8; PASSENGER=1.85
 PASS=('Coach','Combination','Mail','Parlor','Secure express','Open observation')
 F=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../03-Content/Car Prototypes.md")
@@ -37,6 +38,6 @@ if __name__=='__main__':
     print("| Car | Over couplers | Coupler type | Wheelbase limit (adv. / pract.) | Coupler limit (adv. / pract.) |\n|---|---|---|---|---|")
     for nm,tot,rig,four in rows():
         p=3.8*rig; a=1.25*p; lc=LC.get(nm) or next((v for k,v in LC.items() if k.startswith(nm+' (')),None)
-        if lc is None: print(f"| {nm} | – | – | {round(a)} / {round(p)} ft | – (length to find) |"); continue
+        if lc is None: print(f"| {nm} | – | – | {hu(a)} / {hu(p)} ft | – (length to find) |"); continue
         ca,cp,ty=coupler(nm,lc)
-        i=round(lc*12); print(f"| {nm} | {i//12}' {i%12}\" | {ty} | {round(a)} / {round(p)} ft | **{round(ca)} / {round(cp)} ft** |")
+        i=round(lc*12); print(f"| {nm} | {i//12}' {i%12}\" | {ty} | {hu(a)} / {hu(p)} ft | **{hu(ca)} / {hu(cp)} ft** |")

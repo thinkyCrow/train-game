@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-04
+---
+
 # Slack, couplers and draft gear: sources checked 2026-12-04 (Operation and physics chat)
 
 ## Locomotive Dictionary (1909; vault Sources folder, bub_gb_jCJMAAAAMAAJ.pdf), p. 27 (PDF page 35), "Draft Spring"

@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Sand: capacities and domes – checked 2026-12-05 (Engines and tenders chat)
 
 ## Capacities

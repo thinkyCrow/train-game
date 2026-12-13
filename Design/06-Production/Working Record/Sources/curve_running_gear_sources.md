@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Running gear for curves: blind drivers, trucks, tread widths – gathered 2026-12-05 (Engines and tenders chat)
 
 ## Baldwin, Illustrated Catalogue of Narrow-Gauge Locomotives (3rd ed., 1885) – read from the page images of Sources/illustratednarro00baldrich.pdf (the OCR text file is clipped at the left margin)

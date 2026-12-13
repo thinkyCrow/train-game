@@ -29,7 +29,7 @@ Century of Steam is a **first-person, simulation-first narrow-gauge railroad** w
 |---|---|---|
 | Setting | 3 ft American narrow gauge, 1869 to 1969; maps Ponderosa and San Juan; smaller operations rather than Railroader-sized networks | Same gauge; we stop in the late 1920s and are steam only |
 | Equipment | Steam (Lima Shays, K-37, C-19 No. 346, EBT Mikados, NCO and SP Ten-Wheelers, Mason bogies, a Baldwin steam motor) and diesels (ALCo DL535E, GE 50-ton, GE shovel-nose); models change detail by year | Heavy overlap on D&RGW, EBT and White Pass; our year rule is the same idea |
-| Driving and steam | Simulated valve events; coal, wood and oil firing; water simulation; injectors; boiler explosions; a whistle synthesised from steam pressure and how the cord is pulled | We match the force model and firing; their whistle and firing fidelity are their brand |
+| Driving and steam | Simulated valve events; coal, wood and oil firing; water simulation; injectors; boiler explosions; a whistle synthesized from steam pressure and how the cord is pulled | We match the force model and firing; their whistle and firing fidelity are their brand |
 | Train handling | Knuckle, bent-link and split-knuckle couplers; Westinghouse and automatic air brakes; poling; railroad torpedoes | We chose knuckle couplers only, for simplicity |
 | Building | Real-time track and infrastructure building is "a core feature"; bridges, cuts, tunnels, plowing; turntables and a modular roundhouse; track tools still unfinished in Aug 2025, with "new track items" in the works; not in the 2023 demo. Reported by players, unverified: a mid-2026 Patreon video showed an overhead map of player-placed track, bridges, switches and water towers, but not the laying itself; a hint about a diamond crossing at any angle | We forbid cuts and fills |
 | Signals | Working automatic block signals | Pillar 1 rules out signals as automation; occupancy-only signals are a separate question |
@@ -37,7 +37,7 @@ Century of Steam is a **first-person, simulation-first narrow-gauge railroad** w
 | Weather | Snowdrifts that stop strong engines; plows; weather-reactive engines and scenery | We plan weather, a snow plow attachment and snow on track |
 | Customization | Paint, plows, lettering, weathering, murals, heralds and emblems: "trillions" of combinations per engine | Far ahead of our company branding |
 | Multiplayer | Single and multiplayer, both needing an internet connection for Steam; co-op splits jobs (driver, coupler, switch tender); multiplayer unfinished in Aug 2025 | Ours is required for 1.0 and has companies, ownership and permissions designed |
-| Interface | Throw switches from inside the cab; teleport back to the cab; HUD mode; colourblind options; keybinds; map UI; a recent "Simple Controls and Straight Air Brakes" dev vlog | We have auto-load from the cab, nothing on switches from the cab; Accessibility note still a blank checklist |
+| Interface | Throw switches from inside the cab; teleport back to the cab; HUD mode; colorblind options; keybinds; map UI; a recent "Simple Controls and Straight Air Brakes" dev vlog | We have auto-load from the cab, nothing on switches from the cab; Accessibility note still a blank checklist |
 | Progression | Not shown; a player's "career mode?" question is unanswered | Our 30 levels, carried unlocks and difficulty dial have no stated counterpart |
 
 ## What it hasn't shown
@@ -56,4 +56,4 @@ Century of Steam is a **first-person, simulation-first narrow-gauge railroad** w
 | Watch | The Amherst demo (Jan 30–31, 2027): track tools, industries, difficulty; whether its industries stay "complicated" |
 | Avoid | Competing on fidelity alone, where a museum-backed team with a head start will win |
 
-Related: [[Game Projects/Railroad Game/01-Concept/Competitive Analysis|Competitive Analysis]], [[Game Projects/Railroad Game/01-Concept/Feature Comparison|Feature Comparison]]
+Related: [[01-Concept/Competitive Analysis|Competitive Analysis]], [[01-Concept/Feature Comparison|Feature Comparison]]

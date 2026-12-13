@@ -9,10 +9,10 @@ created: 2026-12-01
 
 # Hauling Benchmarks
 
-Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (split out 2026-12-01). Sections marked **decided** are settled; *suggestion*, *option*, *candidate* or *research* are not.
+Part of [[03-Content/Content Lists|Content Lists]] (split out 2026-12-01). Sections marked **decided** are settled; *suggestion*, *option*, *candidate* or *research* are not.
 
 ## Hauling and speed benchmarks (shop; decided 2026-11-29; recalculated 2026-12-03)
-Tonnes behind the engine that it can keep moving at a constant **5 mph** (all engines) on each grade. **Start (flat)** is a hidden value: kept for physics, not shown in the shop. The table covers the 59-engine as-built roster; rows are in unlock order.
+Tonnes behind the engine that it can keep moving at a constant **5 mph** (all engines) on each grade. **Start (flat)** is a hidden value: kept for physics, not shown in the shop. The table covers the 55-engine as-built roster; rows are in unlock order.
 
 **How the figures are worked out (recalculated 2026-12-03):**
 - **Geared engines rated at 75% of boiler pressure (decided 2026-12-05; recalculated the same day, Scripts/geared75.py):** Lima's rule, which accounts for gear losses; rod engines stay at 85%. Shays fell 13–14% (cylinder-limited), Climax B 5–11%, the Climax C three-truck 9%, the Climax A 22-ton 14%; the Heislers, Climax A 15-ton and Dunkirk / Gilbert 15-ton are limited by adhesion and did not change.
@@ -20,7 +20,7 @@ Tonnes behind the engine that it can keep moving at a constant **5 mph** (all en
 - **Drawbar pull** = pull − 25 lb per short ton of weight on drivers (machine friction) − Davis rolling resistance of the engine's undriven wheels and its fully loaded tender − 20 lb per short ton per 1% of grade on engine and loaded tender.
 - **Tonnage** = drawbar pull ÷ (20 × grade % + 8.89 lb per short ton). The 8.89 is the standard rolling resistance (Davis, plain bearings, 5 mph). **Capacity is measured in tonnes; no average car is assumed** (decided 2026-12-03).
 - **Start figure** = (lesser of tractive effort and 25% of weight on drivers − 20 lb per short ton on engine and loaded tender) ÷ 20 lb per short ton.
-- **Loading yardstick (decided 2026-12-02):** an engine's yardstick train is **70% of its 2% figure**, and its goods are 62% of that. Crane tiers are placed against the strongest engine available at each level.
+- **Loading yardstick (decided 2026-12-02):** built on the 2% figure in this table. The rule and the crane tiers placed against it are in [[02-Design/Progression and Economy|Progression and Economy]], "Industry loading upgrades".
 - **Air drag (decided 2026-12-03)** is left out of the benchmarks: at 5 mph it adds only a few pounds (about 6 lb for a leading engine, under 1 lb per car), so the figures stand.
 - **Gearing options (decided 2026-12-05):** the Shay A rows are on the standard gear and the Climax A and Gilbert Class A rows on low gear (7.5:1, Climax's 1926 archive specs). Shay A special gear and Climax A / Gilbert Class A high gear benchmarks and speeds are in Engine Data, "Gearing options" (shown in the store alongside these).
 - **Speeds (decided 2026-12-03):** practical top speed = the speed at **1,100 ft/min** piston speed; integrity speed = **1,600 ft/min**, a reference point on the overspeed-wear curve. This is the rod-engine rule. **Geared engines (decided 2026-12-03, evening):** practical = the builder's speed limit, from Lima's per-class Shay figures as an engine-shaft speed (about 280–380 rpm; other geared builders by size, S 283 / M 340 / L 371 rpm; Climax A on its published 6 mph), integrity = practical × 1.45 (placeholder); see Mechanics. These are mechanical limits, the same light or loaded; with a train on a grade an engine runs out of power well before it reaches them. Running above the practical speed multiplies drivetrain wear, more steeply the faster it goes and without limit (see Mechanics, Durability Units).
@@ -81,6 +81,6 @@ Tonnes behind the engine that it can keep moving at a constant **5 mph** (all en
 | Climax B, 40-ton | M | Geared | 543 | 306 | 152 | 94 | 839 | 13 mph | 19 mph |
 | Climax B, 45-ton | M | Geared | 573 | 322 | 159 | 97 | 894 | 15 mph | 22 mph |
 | D&RGW K-36 2-8-2 | XL | Rod | 974 | 522 | 228 | 117 | 1,500 | 36 mph | 52 mph |
-| Lima Shay 70-3 (West Side Lumber Nos. 8–10) | XL | Geared | 830 | 461 | 221 | 130 | 1,305 | 18 mph | 26 mph |
+| Lima Shay 70-3 (West Side Lumber Nos. 8–10) | XL | Geared | 831 | 461 | 222 | 130 | 1,306 | 18 mph | 26 mph |
 | Uintah Nos. 50/51 2-6-6-2T | XL | Rod | 1,165 | 643 | 303 | 175 | 1,797 | 37 mph | 55 mph |
 | D&RGW K-37 2-8-2 | XL | Rod | 1,002 | 536 | 233 | 119 | 1,544 | 36 mph | 52 mph |

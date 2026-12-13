@@ -4,12 +4,14 @@ status: draft
 stage: concept
 solo-essential: false
 tags: [gdd/concept]
-created:
+created: 2026-11-26
 ---
 
 # Game Concept Document
 
-3-5 pages. Expands the [[Game Projects/Railroad Game/01-Concept/One-Pager|One-Pager]]. Written to convince yourself, a collaborator, or a publisher.
+> **Not started** (marked 2026-12-09; Audit, T-05). The headings and prompts below are the vault's stock template and have not been filled in for this game.
+
+3-5 pages. Expands the [[01-Concept/One-Pager|One-Pager]]. Written to convince yourself, a collaborator, or a publisher.
 
 ## Title and working subtitle
 
@@ -20,12 +22,12 @@ created:
 Describe a typical 30-minute session as a short story.
 
 ## Setting and tone (brief)
-Details go in [[Game Projects/Railroad Game/03-Content/World Bible|World Bible]].
+Details go in [[03-Content/World Bible|World Bible]].
 
 ## Gameplay overview
-- Core loop: [[Game Projects/Railroad Game/02-Design/Core Loop|Core Loop]]
-- Key mechanics: [[Game Projects/Railroad Game/02-Design/Mechanics|Mechanics]]
-- Progression: [[Game Projects/Railroad Game/02-Design/Progression and Economy|Progression and Economy]]
+- Core loop: [[02-Design/Core Loop|Core Loop]]
+- Key mechanics: [[02-Design/Mechanics|Mechanics]]
+- Progression: [[02-Design/Progression and Economy|Progression and Economy]]
 
 ## Features list
 | Feature | Priority (must/should/could) | Pillar served |
@@ -37,13 +39,13 @@ Details go in [[Game Projects/Railroad Game/03-Content/World Bible|World Bible]]
 3.
 
 ## Comparable titles
-What we take from each, what we do differently. See [[Game Projects/Railroad Game/01-Concept/Competitive Analysis|Competitive Analysis]].
+What we take from each, what we do differently. See [[01-Concept/Competitive Analysis|Competitive Analysis]].
 
 ## Audience
-[[Game Projects/Railroad Game/01-Concept/Player Personas|Player Personas]]
+[[01-Concept/Player Personas|Player Personas]]
 
 ## Rough scope and timeline
-[[Game Projects/Railroad Game/06-Production/Scope and Roadmap|Scope and Roadmap]]
+[[06-Production/Scope and Roadmap|Scope and Roadmap]]
 
 ## Risks and open questions
-[[Game Projects/Railroad Game/06-Production/Risk Register|Risk Register]]
+[[06-Production/Risk Register|Risk Register]]

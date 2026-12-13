@@ -4,39 +4,25 @@ status: draft
 stage: pre-production
 solo-essential: false
 tags: [gdd/content, gdd/world]
-created:
+created: 2026-11-26
 ---
 
 # World Bible
 
-## Premise and tone
-Three adjectives for the feel of this world:
+Owned by the [[06-Production/Working Record/Topics/Map and world design|Map and world design]] topic (repurposed 2026-12-09, Working Record/Decisions.md, decision 6). Setting and places, not story. **Not started.**
 
 ## Setting
-Time period, geography, technology level, rules of reality (magic, physics, social norms).
+The American frontier from 1871 to the late 1920s, on a tabletop diorama ([[01-Concept/One-Pager|One-Pager]]).
 
-## History / timeline
-| Era | Event | Why it matters to gameplay |
-|---|---|---|
+## Regions and climate
 
-## Locations
-| Place | Description | Gameplay role | Linked level |
+## Places
+| Place | Kind (town, industry, scenic area, transfer station) | Gameplay role | Map |
 |---|---|---|---|
 
-## Factions and groups
-| Faction | Goals | Allies / enemies | Player relationship |
-|---|---|---|---|
+## Scenic areas
 
-## Culture and language
-Dialects, naming conventions, taboos, religion, economy.
+## Period consistency rules
+Facts that must never be contradicted (build years and the year rule: Working Rules).
 
-## Themes
-What is this world *about*?
-
-## Lore delivery
-How does the player learn it (dialogue, items, environment, codex)? Keep lore optional unless it gates play.
-
-## Consistency rules
-Facts that must never be contradicted.
-
-Related: [[Game Projects/Railroad Game/03-Content/Narrative Outline|Narrative Outline]], [[Game Projects/Railroad Game/03-Content/Characters Index|Characters Index]], [[Game Projects/Railroad Game/04-Presentation/Art Bible|Art Bible]]
+Related: [[03-Content/Level and Content Design|Level and Content Design]], [[04-Presentation/Art Bible|Art Bible]]

@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # ASCE standard rail sections (1893): railhead width by weight – gathered 2026-12-05 (Engines and tenders chat)
 The American Society of Civil Engineers' standard sections were adopted in August 1893 (Final Report of the Committee on Standard Rail Sections). Figures below are the current suppliers' tables of the same ASCE sections (the 1924 Illinois Steel shape book on aisc.org has the table but its OCR is unreadable).
 

@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # Poor's Manual of Railroads – Utah & Northern and Sumpter Valley entries
 
 Transcribed 2026-12-05 (Legal chat) from the user's PDFs in `Sources/`. Poor's gives rolling stock counts by broad type only (no series, no build dates). Small roads may report reefers under "box"; some entries repeat stale figures (the 1903 SV entry says "Operations not reported; see MANUAL for 1900").

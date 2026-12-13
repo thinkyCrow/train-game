@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-02
+---
+
 # Baldwin 1885 narrow-gauge catalogue (3rd ed.) – tables transcribed from page images supplied by the user, 2026-12-02
 Gauge 3 ft or wider. Weights in working order, lb (total / on drivers). Tank = separate tender, 8⅓-lb gallons, unless noted. No fuel capacities are given anywhere.
 Class code: second figure = cylinder diameter (8=7 in, 10½=8, 11 and 12=9, 14=10, 16=11, 18 and 18½=12, 20=13, 22=14, 24=15, 26=16, 28=17, 30=18). ¼ = truck at each end; ⅓ = Forney plan (truck behind fire-box). C/D/E/F = 4/6/8/10 coupled.

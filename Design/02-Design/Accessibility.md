@@ -4,7 +4,7 @@ status: draft
 stage: pre-production
 solo-essential: false
 tags: [gdd/design, gdd/accessibility]
-created:
+created: 2026-11-26
 ---
 
 # Accessibility
@@ -23,14 +23,14 @@ Plan it early; it is far cheaper than retrofitting.
 - [ ] Separate volume sliders
 
 ## Motor
-- [ ] Full rebinding ([[Game Projects/Railroad Game/02-Design/Controls and Input|Controls and Input]])
+- [ ] Full rebinding ([[02-Design/Controls and Input|Controls and Input]])
 - [ ] Hold vs toggle options
-- [ ] Adjustable timing / QTE alternatives
+- [ ] Adjustable timing
 - [ ] One-handed options
 
 ## Cognitive
 - [ ] Clear objectives and reminders
-- [ ] Adjustable pacing and difficulty ([[Game Projects/Railroad Game/02-Design/Balance Notes|Balance Notes]])
+- [ ] Adjustable pacing and difficulty ([[02-Design/Balance Notes|Balance Notes]])
 - [ ] Tutorial replay
 - [ ] Pause anywhere
 
@@ -38,4 +38,4 @@ Plan it early; it is far cheaper than retrofitting.
 Store or console certification items.
 
 ## Testing plan
-Who will check this and when? See [[Game Projects/Railroad Game/06-Production/QA Test Plan|QA Test Plan]].
+Who will check this and when? See [[06-Production/QA Test Plan|QA Test Plan]].

@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-06
+---
+
 # C&TS Dispatch, Vol. 18 No. 3, Fall 2005 (Sources/Dispatch-Vol18-No3-Fall-2005.pdf)
 
 Read 2026-12-06 (Freight cars chat). Friends of the Cumbres & Toltec Scenic Railroad newsletter, 18 pages: the 2005 work-session reports. Text layer usable.

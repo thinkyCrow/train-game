@@ -9,14 +9,14 @@ created: 2026-12-01
 
 # Locomotive Roster
 
-Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (split out 2026-12-01). Sections marked **decided** are settled; *suggestion*, *option*, *candidate* or *research* are not.
+Part of [[03-Content/Content Lists|Content Lists]] (split out 2026-12-01). Sections marked **decided** are settled; *suggestion*, *option*, *candidate* or *research* are not.
 
 ## Locomotive roster
-**Period: 1871 to the late 1920s, 3 ft narrow gauge.** Every entry has a source-confirmed fuel and a narrow-gauge prototype, or (geared engines) a model also built in narrow gauge. Unlock levels: see [[Game Projects/Railroad Game/03-Content/Unlocks by Level|Unlocks by Level]].
+**Period: 1871 to the late 1920s, 3 ft narrow gauge.** Every entry has a source-confirmed fuel and a narrow-gauge prototype, or (geared engines) a model also built in narrow gauge. Unlock levels: see [[03-Content/Unlocks by Level|Unlocks by Level]].
 
 
 ### Freight roster (34 + 6 mixed-use = 40, majority wood)
-**Updated 2026-12-03 for the as-built sourcing pass.** Two rows removed for having no narrow-gauge example (Heisler 3-truck; Lima Shay Class C, GC&E No. 1); the row numbers keep their old values, so 25 and 28 are gaps. The year on a row is the year of the source its values come from. Per-engine figures (59 engines, since several rows are families): [[Game Projects/Railroad Game/03-Content/Engine Data|Engine Data]].
+**Updated 2026-12-03 for the as-built sourcing pass.** Two rows removed for having no narrow-gauge example (Heisler 3-truck; Lima Shay Class C, GC&E No. 1); the row numbers keep their old values, so 25 and 28 are gaps. The year on a row is the year of the source its values come from. Per-engine figures (55 engines, since several rows are families): [[03-Content/Engine Data|Engine Data]].
 | #   | Model                                                                | Year    | Size | Wheels          | Drive | Artic. | Fuel | Service | Use                       | Example / notes                                                                                                          |
 | --- | -------------------------------------------------------------------- | ------- | ---- | --------------- | ----- | ------ | ---- | ------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | 1 | Bell's Gap No. 1 (Baldwin 11 D 1) | 1872 | S | 0-6-0 | R |  | C | Freight | Mountain, Mining | Engine figures from Baldwin's 1885 catalogue class 6-16 D (stated year gap); starter |
@@ -44,7 +44,7 @@ Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (
 | 23  | D&RG C-18, Baldwin                                                   | 1895–96 | M    | 2-8-0           | R     |        | C    | Freight | Mountain                  | D&RG 318                                                                                                                 |
 | 24 | Climax, Class C, 50-ton three-truck | 1897 | L | 3-truck Climax | G | ✓ | C | Freight | Mountain, Logging | White Pass & Yukon No. 8 (ex-Colorado & Northwestern No. 2), shop no. 167, Dec 1897: the only narrow-gauge three-truck Climax; coal only |
 | 26  | Brooks 2-8-0 (B-4F)                                                  | 1898    | M    | 2-8-0           | R     |        | C    | Freight | Mountain, Mining          | RGS 74                                                                                                                   |
-| 27 | Baldwin 12-20¼ E / D&RG Class 125 (K-27) | 1903 | L | 2-8-2 | R |  | C | Freight | Mountain | As built 1903: four-cylinder Vauclain compound (the 1907–09 simple rebuild is not modelled) |
+| 27 | Baldwin 12-20¼ E / D&RG Class 125 (K-27) | 1903 | L | 2-8-2 | R |  | C | Freight | Mountain | As built 1903: four-cylinder Vauclain compound (the 1907–09 simple rebuild is not modeled) |
 | 29  | Baldwin 2-8-0, White Pass No. 69                                     | 1908    | L    | 2-8-0           | R     |        | C    | Freight | Mountain, Mining          |                                                                                                                          |
 | 30  | Baldwin 12-28¼ E (EBT Mikado)                                        | 1911    | L    | 2-8-2           | R     |        | C    | Freight | Mining                    | EBT No. 12                                                                                                               |
 | 31  | Baldwin 2-8-2, Sumpter Valley No. 18                                 | 1916    | L    | 2-8-2           | R     |        | W    | Freight | Mountain, Logging         | 36" wood-burning Mikado                                                                                                  |
@@ -80,7 +80,7 @@ Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (
 | M6 | Baldwin 10-26-D (ET&WNC No. 12) | 1917 | M | 4-6-0 | R |  | C | Mixed | Mountain | Carried passengers and freight |
 
 ### Store names (decided 2026-12-05)
-Format **Year Builder WheelArrangement, Nickname / Class / Descriptor** (decided in the Legal chat; Working Record/Handoff - Naming and Sumpter Valley dates.md). The **year shown is the build year**; where the figures come from a later catalogue or source, the gap is recorded here and the level stays as set in Unlocks by Level (an engine may unlock after its build year). **No names of companies operating today** in store names; real railroads stay in these data notes. Builders in period form (H.K. Porter in full; Schenectady / Brooks / Cooke for ALCO-era engines). **No "based on" line** naming the real railroad in the store (an encyclopedia is a later question for a lawyer). 55 store entries.
+Format **Year Builder WheelArrangement, Nickname / Class / Descriptor** (decided in the Legal chat; Working Record/Handoffs/Handoff - Naming and Sumpter Valley dates.md). The **year shown is the build year**; where the figures come from a later catalogue or source, the gap is recorded here and the level stays as set in Unlocks by Level (an engine may unlock after its build year). **No names of companies operating today** in store names; real railroads stay in these data notes. Builders in period form (H.K. Porter in full; Schenectady / Brooks / Cooke for ALCO-era engines). **No "based on" line** naming the real railroad in the store (an encyclopedia is a later question for a lawyer). 55 store entries.
 
 | Row | Store name | Build year | Figures from |
 |---|---|---|---|

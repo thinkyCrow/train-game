@@ -1,3 +1,12 @@
+---
+type: archive
+status: superseded
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record, gdd/archive]
+created: 2026-12-01
+---
+
 # Pending vault updates
 (All held decisions through 2026-12-01 17:59 were written to the vault; archive: pending_decisions_written_2026-12-01.md)
 

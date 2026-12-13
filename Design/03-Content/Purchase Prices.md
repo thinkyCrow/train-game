@@ -9,21 +9,22 @@ created: 2026-12-01
 
 # Purchase Prices
 
-Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (split out 2026-12-01). Sections marked **decided** are settled; *suggestion*, *option*, *candidate* or *research* are not.
+Part of [[03-Content/Content Lists|Content Lists]] (split out 2026-12-01). Sections marked **decided** are settled; *suggestion*, *option*, *candidate* or *research* are not.
 
 ## Purchase prices
-**Decided:**
+
+### Decided
 - **Engines** are priced **per engine by formula** (base from weight, plus modifiers for tractive effort and coal; see Engine prices below). Replaces the five price classes. Era handling is pending.
 - **Cars** use the prices below. The **secure express car** is the most expensive ordinary car; only the cranes and loaders cost more.
 - Early cars take several loads to pay back; later cars pay back in about one load. That's intended: by then, engines are the cost-prohibitive purchases.
-- **Starting kit:** the player starts with a **free engine and $2,000 starter cash**, and **no free cars** (decided 2026-11-29), so they pick their own path. **Starter choice (decided 2026-12-02):** any level 1 engine priced from 25% below the level 1 median up to the median ($4,988–6,650): **Bell's Gap No. 1** ($5,000, coal), ***Eureka*** ($5,250, wood), ***Bully Boy*** ($6,650, wood) or ***San Juan*** ($6,650, coal). The Porter 0-4-0ST, *Glenbrook* and *Mountaineer* are buyable from level 1; *Mountaineer* is the premium model of the period. If engine prices change, recheck the band edges (Bell's Gap is $12 inside; *Bully Boy* and *San Juan* sit on the median). Replaces the two-starter choice of 2026-11-28 (Porter 8-ton or Bell's Gap No. 1).
+- **Starting kit:** what the player starts with and the starter choice are in [[02-Design/Progression and Economy|Progression and Economy]], "Starting kit". The four starters' prices: **Bell's Gap No. 1** $5,000, ***Eureka*** $5,250, ***Bully Boy*** $6,650, ***San Juan*** $6,650.
 - **Tenders:** engines that aren't self-contained (tank engines) need a **tender** attached to run.
   - **Engine prices include the paired tender** (tenders are paired with their matching engines, decided 2026-12-02; they can still be swapped at purchase or bought as spares). At purchase it can be swapped for an **equivalent tender** (same fuel and water capacity) at no change in price. Picking a **larger or smaller** tender raises or lowers the purchase price accordingly. An engine can be bought **without a tender**. Tenders are also sold separately. **Any tender engine can couple any unlocked tender** (decided 2026-11-28): if it can haul it, it can use it, so a small engine can run with a large tender. **A tender only becomes available to buy or swap once its matching engine is unlocked**, which keeps starter engines away from oversized tenders early on.
   - Tenders are **wood tenders** (bigger **flat bunkers**) or **coal tenders** (smaller **sloped bunkers**); the fuel type is **locked**. A **paid conversion** switches an **engine** to the other fuel, where the model offers it (flat fee by engine size: **S $300, M $500, L $800, XL $1,200**; tank engines pay just the fee). **Tenders can't be converted**; buy a tender of the new fuel type. **Same price for the same size**, wood or coal. With physics, coal in a sloped bunker **slides forward** as it's used.
   - **No fuel-only tenders** for tank engines (a more modern concept).
   - Tender capacities are measured **by weight** (fuel and water) and start from **real narrow-gauge tender capacities**. Sizes decided (by water capacity); prices below (Tender prices).
 
-**Tender capacities:** each named tender keeps its real capacity (table below); tender life follows each engine's own consumption (Cole's method with the pace model), and tenders display fuel by weight (see [[Game Projects/Railroad Game/02-Design/Mechanics|Mechanics]]).
+**Tender capacities:** each named tender keeps its real capacity (table below); tender life follows each engine's own consumption (Cole's method with the pace model), and tenders display fuel by weight (see [[02-Design/Mechanics|Mechanics]]).
 
 **Named tenders (decided direction):** each tender engine's historical tender is offered as a named version, and stays swappable. No auxiliary tenders or extra water cars, **except the *Mountaineer*'s auxiliary tender** (below). All others ride on 4 axles (two 4-wheel trucks); brakes are in the engine brakes table. **Fuel variants (decided):** a named tender comes only in its engine's historical fuel: wood-only engines get a wood tender, coal-only engines a coal tender, and wood-or-coal engines one of each. **Size (decided): by the tender's own water capacity**: S up to 1,400 gal, M 1,500–1,800 gal, L 2,500–4,000 gal, XL 5,000 gal and up (bands redrawn 2026-12-02 for the as-built tenders). An engine may come with a tender a size above its own (e.g. 2-8-0s); see Tender prices below. Water and fuel are as built, from the builders' catalogues and records where they exist (Baldwin 1885 and c. 1872, Brooks 1899); the rest are estimates. **Empty weight where there is no source (decided 2026-12-02): 9,500 lb + 6 lb per gallon**; the 1870s Baldwin tenders are anchored on *Glenbrook* (12,900 lb at 1,200 gal). **Length where the tank changed:** 13.3 ft + 1.6 ft per 1,000 gal over couplers, total wheelbase 0.71 × length (fitted to the earlier table). ~ = estimate.
 
@@ -36,15 +37,15 @@ Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (
 | DSP&P No. 51 | C | M | 15' 10" | 7' 4" | 8' 4" | ~22,600 lb (10.3 t) | 11' 3" | 4' 4" | 1,600 gal (6.1 t) | 4.54 t coal (5 short tons) | 1,600 gal from the 1885 catalogue; weight derived from a later record (C&S 191) |
 | C&C *Candelaria* | W | M | 15' 6" | 7' 0" | 7' 10" | ~19,100 lb (8.7 t) | 11' 0" | 4' 2" | 1,600 gal (6.1 t) | 2.5 cords / 3.2 t coal | 1,600 gal confirmed by the 1885 catalogue |
 | ET&WNC *Watauga* | W | M | 15' 8" | 7' 0" | 8' 0" | ~18,500 lb (8.4 t) | 11' 1" | 4' 2" | 1,500 gal (5.7 t) | 2.0 cords | 1885 catalogue (was 1,800 gal) |
-| D&RG C-19 | C | M | 16' 2" | 7' 6" | 8' 10" | ~20,300 lb (9.2 t) | 11' 6" | 4' 6" | 1,800 gal (6.8 t) | 5.0 t coal (estimate) | 1885 catalogue, as built (the later 2,500 gal tender is not modelled) |
+| D&RG C-19 | C | M | 16' 2" | 7' 6" | 8' 10" | ~20,300 lb (9.2 t) | 11' 6" | 4' 6" | 1,800 gal (6.8 t) | 5.0 t coal (estimate) | 1885 catalogue, as built (the later 2,500 gal tender is not modeled) |
 | Brooks U&N 2-6-0 | C | S | 15' 6" | 7' 2" | 8' 0" | ~17,650 lb (8.0 t) | 11' 0" | 4' 2" | 1,358 gal (5.1 t) | 2.7 t coal (3 short tons) | sourced; now a coal engine |
-| D&RG C-16 | C | M | 15' 10" | 7' 6" | 8' 8" | ~19,100 lb (8.7 t) | 11' 3" | 4' 6" | 1,600 gal (6.1 t) | 4.54 t coal (estimate) | 1885 catalogue, as built (the later 2,500 gal tender is not modelled) |
+| D&RG C-16 | C | M | 15' 10" | 7' 6" | 8' 8" | ~19,100 lb (8.7 t) | 11' 3" | 4' 6" | 1,600 gal (6.1 t) | 4.54 t coal (estimate) | 1885 catalogue, as built (the later 2,500 gal tender is not modeled) |
 | C&C *Belleville* | W | M | 15' 6" | 7' 0" | 7' 10" | ~19,100 lb (8.7 t) | 11' 0" | 4' 2" | 1,600 gal (6.1 t) | 2.5 cords / 3.2 t coal |  |
 | ET&WNC *Unaka* | W | M | 15' 8" | 7' 2" | 8' 4" | ~18,500 lb (8.4 t) | 11' 1" | 4' 4" | 1,500 gal (5.7 t) | 2.0 cords | 1885 catalogue (was 2,200 gal) |
 | SV Baldwin 10-26-E | W | M | 16' 2" | 7' 6" | 8' 10" | ~20,300 lb (9.2 t) | 11' 6" | 4' 6" | 1,800 gal (6.8 t) | 2.5 cords / 5.0 t coal | 1885 catalogue (was 2,800 gal) |
 | D&RG C-18 | C | L | 17' 4" | 7' 8" | 9' 0" | ~24,500 lb (11.1 t) | 12' 4" | 4' 6" | 2,500 gal (9.5 t) | 5.4 t coal | estimate |
 | Brooks B-4F | C | L | 18' 3" | 7' 10" | 9' 4" | ~27,200 lb (12.3 t) | 13' 0" | 4' 8" | 3,100 gal (11.7 t) | 6.35 t coal (7 short tons) | Brooks 1899 catalogue p. 111; 67,000 lb loaded |
-| D&RG K-27 | C | L | 18' 11" | 8' 2" | 9' 10" | ~30,500 lb (13.8 t) | 13' 5" | 4' 8" | 3,500 gal (13.2 t) | 7.71 t coal (estimate) | slope-back tender as built 1903; the later 4,100 gal rectangular tender is not modelled |
+| D&RG K-27 | C | L | 18' 11" | 8' 2" | 9' 10" | ~30,500 lb (13.8 t) | 13' 5" | 4' 8" | 3,500 gal (13.2 t) | 7.71 t coal (estimate) | slope-back tender as built 1903; the later 4,100 gal rectangular tender is not modeled |
 | White Pass No. 69 | C | L | 20' 0" | 8' 2" | 9' 8" | ~33,500 lb (15.2 t) | 14' 4" | 4' 8" | 4,000 gal (15.1 t) | 7.5 t coal | coal sourced |
 | EBT No. 12 | C | L | 18' 6" | 8' 0" | 9' 6" | ~27,500 lb (12.5 t) | 13' 4" | 4' 8" | 3,000 gal (11.4 t) | 5.44 t coal (6 short tons) | sourced water and coal |
 | SV No. 18 | W | L | 19' 6" | 8' 0" | 9' 10" (wood racks) | ~23,150 lb (10.5 t) | 14' 0" | 4' 8" | 4,000 gal (15.1 t) | 6.5 cords / 6.8 t coal | empty weight worked back from the 76,000 lb loaded tender in Baldwin's specification (via Locobase 12507) less 4,000 gal and 6.5 cords at 1.36 t (revised 2026-12-05; was the 33,500 lb rule estimate; ~25,400 lb at the old 1.2 t cord, refigured 2026-12-06) |
@@ -95,7 +96,7 @@ Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (
 
 **Tender prices (kept 2026-11-29 after checking against engine prices; 5–11% of an engine):** **S $500, M $900, L $1,100, XL $1,600** (period figures found: S ~$450–700, M ~$700–950, L ~$950–1,250, XL ~$1,250–1,600+). These set the price change when swapping a default tender for a bigger or smaller one at purchase, and the price of a spare tender.
 
-**Onboard bunkers (tank engines):** sized from **real ratios**. Small tank engines carry roughly **1/8–1/4 of an S tender's** fuel and water (e.g. Porter 6-ton saddle tank: 200 gal); large articulated tank engines (e.g. 2-6-6-2T) carry about **L-tender** amounts. Two-truck geared engines (user-sourced): **The engine-by-engine onboard figures are in the brakes and capacity table of [[Game Projects/Railroad Game/03-Content/Engine Data|Engine Data]]** (catalogue values for the Shays, Climaxes, Porters and the Lima 70-3 since 2026-12-03); the ranges below are the earlier class guide.
+**Onboard bunkers (tank engines):** sized from **real ratios**. Small tank engines carry roughly **1/8–1/4 of an S tender's** fuel and water (e.g. Porter 6-ton saddle tank: 200 gal); large articulated tank engines (e.g. 2-6-6-2T) carry about **L-tender** amounts. Two-truck geared engines (user-sourced): **The engine-by-engine onboard figures are in the brakes and capacity table of [[03-Content/Engine Data|Engine Data]]** (catalogue values for the Shays, Climaxes, Porters and the Lima 70-3 since 2026-12-03); the ranges below are the earlier class guide.
 
 | Engine | Weight range | Water | Fuel |
 |---|---|---|---|
@@ -107,9 +108,9 @@ Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (
  Additional tank-engine capacities (user-sourced estimates): **H.K. Porter 0-4-2T** 150–300 gal, 0.25–0.5 t coal or ~0.25–0.5 cord; **Maine 2-ft Forney** 400–800 gal, 0.25–1.5 t coal; **NPC Bully Boy (Mason Bogie)** ~600–800 gal, ~1–1.5 t coal or ~1 cord. **Decided:** use real capacities; consumption follows each engine (Cole's method with the pace model, see Mechanics). Short water range on tank engines (e.g. *Mountaineer* about 0.75 h on coal from its own 960 gal tank and about 1.25 h with its auxiliary tender, both scaled figures; *San Juan* ~2.5 h; Porters under 3 h) is expected gameplay.
   - **Coal is poured in** as 1 t units and **shoveled out in scoops** of up to 10 kg (firewood pieces up to 5 kg); each scoop or piece is one of the engine's heat units (see Mechanics), and tenders and bunkers display fuel by weight.
 
-**Engine prices (decided 2026-11-28; recalculated 2026-12-03 for the 59 as-built engines; working values, era handling pending)**
+### Engine prices (decided 2026-11-28; recalculated 2026-12-03 for the 59 as-built engines; working values, era handling pending)
 
-**Price = base + tractive effort modifier + coal modifier**, rounded to the nearest $50. Additive modifiers, so each can be tuned on its own. Prices use the normal fuel-efficiency setting (fixed data; the slider doesn't change them).
+**Price = base + tractive effort modifier + coal modifier**, rounded to the nearest $50. **Only the price is rounded:** the Base and TE modifier columns show the figures to the dollar (2026-12-09; they were shown to the nearest $50, which left four rows adding to $50 more than their price). Additive modifiers, so each can be tuned on its own. Prices use the normal fuel-efficiency setting (fixed data; the slider doesn't change them).
 - **Base:** engine weight (without tender) × **$0.15/lb**.
 - **Tractive effort modifier:** **$0.25 × (usable tractive effort − expected tractive effort)**, where expected = **0.206 lbf per lb** of engine weight (the roster median of usable tractive effort per lb).
 - **Coal modifier:** equal to the paid fuel conversion fee (**S $300, M $500, L $800, XL $1,200**), so buying an engine fitted for coal costs the same as buying it for wood and converting. Applies to coal-only engines too.
@@ -122,62 +123,62 @@ Part of [[Game Projects/Railroad Game/03-Content/Content Lists|Content Lists]] (
 
 | Size | Engine | Rated TE (lbf) | Usable TE (lbf) | Base | TE modifier | Coal modifier | Wood price | Coal price |
 |---|---|---|---|---|---|---|---|---|
-| S | Porter 0-4-0ST, 6-ton | 2,499 | 2,499 | $1,800 | +$0 | – | $1,800 | – |
-| S | Dunkirk 7-ton | 3,499 | 3,499 | $2,100 | +$150 | +$300 | $2,250 | $2,550 |
-| S | Shay A 10-ton | 3,465 | 3,465 | $3,000 | −$150 | +$300 | $2,850 | $3,150 |
-| S | Porter 0-4-2T (1908) | 3,332 | 3,332 | $3,200 | −$250 | – | $2,950 | – |
-| S | Gilbert Class A 12-ton | 10,238 | 6,000 | $3,600 | +$250 | +$300 | $3,850 | $4,150 |
-| S | Shay A 13-ton | 6,048 | 6,048 | $4,250 | +$50 | +$300 | $4,300 | $4,600 |
-| S | Bell's Gap No. 1 | 5,714 | 5,714 | $4,950 | −$250 | +$300 | – | $5,000 |
-| S | Gilbert Class A 15-ton | 11,873 | 7,500 | $4,500 | +$350 | +$300 | $4,850 | $5,150 |
-| S | Eureka | 5,595 | 5,595 | $5,850 | −$600 | – | $5,250 | – |
-| S | General Vallejo | 5,829 | 5,829 | $5,850 | −$550 | +$300 | $5,300 | $5,600 |
-| S | Maine Forney | 5,566 | 5,566 | $6,000 | −$650 | +$300 | – | $5,650 |
-| S | Climax A 18-ton | 12,265 | 9,000 | $5,400 | +$400 | – | $5,800 | – |
-| S | Shay A 18-ton | 8,331 | 8,331 | $6,200 | −$50 | +$300 | $6,150 | $6,450 |
-| S | San Juan | 8,064 | 8,064 | $6,600 | −$250 | +$300 | – | $6,650 |
-| S | BRB&L 5 | 6,567 | 6,567 | $7,500 | −$950 | +$300 | – | $6,850 |
-| S | Bully Boy | 8,386 | 8,386 | $6,900 | −$250 | – | $6,650 | – |
-| S | C&C 4-4-0s (Candelaria, Belleville) | 9,639 | 8,000 | $7,200 | −$450 | – | $6,750 | – |
-| S | Brooks U&N | 10,240 | 9,625 | $6,850 | +$50 | +$300 | – | $7,200 |
-| S | Glenbrook | 7,288 | 7,288 | $7,800 | −$850 | – | $6,950 | – |
-| S | Climax A 22-ton | 13,125 | 11,000 | $6,600 | +$500 | – | $7,100 | – |
-| S | Watauga | 10,259 | 10,259 | $7,500 | +$0 | – | $7,500 | – |
-| S | T-12 | 10,366 | 10,000 | $7,950 | −$250 | +$300 | – | $8,000 |
-| S | Unaka | 12,157 | 11,000 | $7,800 | +$50 | – | $7,850 | – |
-| S | Cooke 2-6-0 | 10,871 | 10,871 | $8,750 | −$300 | +$300 | – | $8,750 |
-| S | DSP&P 51 | 12,095 | 12,000 | $8,400 | +$100 | +$300 | – | $8,800 |
-| S | Mountaineer | 10,985 | 10,985 | $9,300 | −$450 | +$300 | $8,850 | $9,150 |
-| S | C-16 | 13,439 | 13,000 | $9,000 | +$150 | +$300 | – | $9,450 |
-| M | B&SR 7 | 10,072 | 9,500 | $10,000 | −$1,050 | +$500 | – | $9,450 |
-| M | SV 10-26-E | 17,643 | 15,000 | $10,200 | +$250 | – | $10,450 | – |
-| M | C-19 | 17,055 | 15,000 | $10,200 | +$250 | +$500 | – | $10,950 |
-| M | C-18 | 17,055 | 16,000 | $10,800 | +$300 | +$500 | – | $11,600 |
-| M | Climax B 35-ton | 16,916 | 16,916 | $10,500 | +$600 | – | $11,100 | – |
-| M | Shay B 36-ton | 14,314 | 14,314 | $11,700 | −$450 | – | $11,250 | – |
-| M | Heisler 2-truck 36-ton | 17,989 | 17,989 | $10,800 | +$800 | – | $11,600 | – |
-| M | RGS 20 | 18,651 | 17,250 | $12,750 | −$50 | +$500 | – | $13,200 |
-| M | Climax B 40-ton | 19,301 | 19,301 | $12,000 | +$700 | – | $12,700 | – |
-| M | Shay B 42-ton | 16,886 | 16,886 | $13,050 | −$250 | – | $12,800 | – |
-| M | Heisler 2-truck 42-ton | 20,968 | 20,968 | $12,600 | +$900 | – | $13,500 | – |
-| M | Climax B 45-ton | 20,618 | 20,618 | $13,500 | +$500 | – | $14,000 | – |
-| M | Tweetsie 12 | 19,149 | 19,149 | $14,800 | −$300 | +$500 | – | $15,000 |
-| M | Brooks B-4F | 21,172 | 21,172 | $14,200 | +$450 | +$500 | – | $15,100 |
-| L | Climax C 50-ton three-truck | 23,816 | 23,816 | $15,000 | +$800 | +$800 | – | $16,600 |
-| L | Shay B 50-ton | 22,563 | 22,563 | $15,800 | +$200 | – | $16,000 | – |
+| S | Porter 0-4-0ST, 6-ton | 2,499 | 2,499 | $1,800 | +$7 | – | $1,800 | – |
+| S | Dunkirk 7-ton | 3,499 | 3,499 | $2,100 | +$154 | +$300 | $2,250 | $2,550 |
+| S | Shay A 10-ton | 3,465 | 3,465 | $3,000 | −$164 | +$300 | $2,850 | $3,150 |
+| S | Porter 0-4-2T (1908) | 3,332 | 3,332 | $3,225 | −$274 | – | $2,950 | – |
+| S | Gilbert Class A 12-ton | 10,238 | 6,000 | $3,600 | +$264 | +$300 | $3,850 | $4,150 |
+| S | Shay A 13-ton | 6,048 | 6,048 | $4,230 | +$60 | +$300 | $4,300 | $4,600 |
+| S | Bell's Gap No. 1 | 5,714 | 5,714 | $4,950 | −$271 | +$300 | – | $5,000 |
+| S | Gilbert Class A 15-ton | 11,873 | 7,500 | $4,500 | +$330 | +$300 | $4,850 | $5,150 |
+| S | Eureka | 5,595 | 5,595 | $5,850 | −$610 | – | $5,250 | – |
+| S | General Vallejo | 5,829 | 5,829 | $5,850 | −$551 | +$300 | $5,300 | $5,600 |
+| S | Maine Forney | 5,566 | 5,566 | $6,000 | −$668 | +$300 | – | $5,650 |
+| S | Climax A 18-ton | 12,265 | 9,000 | $5,400 | +$396 | – | $5,800 | – |
+| S | Shay A 18-ton | 8,331 | 8,331 | $6,195 | −$44 | +$300 | $6,150 | $6,450 |
+| S | San Juan | 8,064 | 8,064 | $6,578 | −$242 | +$300 | – | $6,650 |
+| S | BRB&L 5 | 6,567 | 6,567 | $7,500 | −$933 | +$300 | – | $6,850 |
+| S | Bully Boy | 8,386 | 8,386 | $6,900 | −$272 | – | $6,650 | – |
+| S | C&C 4-4-0s (Candelaria, Belleville) | 9,639 | 8,000 | $7,200 | −$472 | – | $6,750 | – |
+| S | Brooks U&N | 10,240 | 9,625 | $6,870 | +$48 | +$300 | – | $7,200 |
+| S | Glenbrook | 7,288 | 7,288 | $7,800 | −$856 | – | $6,950 | – |
+| S | Climax A 22-ton | 13,125 | 11,000 | $6,600 | +$484 | – | $7,100 | – |
+| S | Watauga | 10,259 | 10,259 | $7,500 | −$10 | – | $7,500 | – |
+| S | T-12 | 10,366 | 10,000 | $7,950 | −$229 | +$300 | – | $8,000 |
+| S | Unaka | 12,157 | 11,000 | $7,800 | +$72 | – | $7,850 | – |
+| S | Cooke 2-6-0 | 10,871 | 10,871 | $8,745 | −$285 | +$300 | – | $8,750 |
+| S | DSP&P 51 | 12,095 | 12,000 | $8,400 | +$116 | +$300 | – | $8,800 |
+| S | Mountaineer | 10,985 | 10,985 | $9,300 | −$447 | +$300 | $8,850 | $9,150 |
+| S | C-16 | 13,439 | 13,000 | $9,000 | +$160 | +$300 | – | $9,450 |
+| M | B&SR 7 | 10,072 | 9,500 | $9,975 | −$1,050 | +$500 | – | $9,450 |
+| M | SV 10-26-E | 17,643 | 15,000 | $10,200 | +$248 | – | $10,450 | – |
+| M | C-19 | 17,055 | 15,000 | $10,200 | +$248 | +$500 | – | $10,950 |
+| M | C-18 | 17,055 | 16,000 | $10,800 | +$292 | +$500 | – | $11,600 |
+| M | Climax B 35-ton | 16,916 | 16,916 | $10,500 | +$624 | – | $11,100 | – |
+| M | Shay B 36-ton | 14,315 | 14,315 | $11,700 | −$438 | – | $11,250 | – |
+| M | Heisler 2-truck 36-ton | 17,988 | 17,988 | $10,800 | +$789 | – | $11,600 | – |
+| M | RGS 20 | 18,651 | 17,250 | $12,750 | −$65 | +$500 | – | $13,200 |
+| M | Climax B 40-ton | 19,301 | 19,301 | $12,000 | +$705 | – | $12,700 | – |
+| M | Shay B 42-ton | 16,886 | 16,886 | $13,050 | −$259 | – | $12,800 | – |
+| M | Heisler 2-truck 42-ton | 20,967 | 20,967 | $12,600 | +$916 | – | $13,500 | – |
+| M | Climax B 45-ton | 20,618 | 20,618 | $13,500 | +$520 | – | $14,000 | – |
+| M | Tweetsie 12 | 19,149 | 19,149 | $14,820 | −$301 | +$500 | – | $15,000 |
+| M | Brooks B-4F | 21,172 | 21,172 | $14,175 | +$426 | +$500 | – | $15,100 |
+| L | Climax C 50-ton three-truck | 23,816 | 23,816 | $15,000 | +$804 | +$800 | – | $16,600 |
+| L | Shay B 50-ton | 22,563 | 22,563 | $15,780 | +$223 | – | $16,000 | – |
 | L | Heisler 2-truck 50-ton | 25,007 | 25,000 | $15,000 | +$1,100 | – | $16,100 | – |
-| L | EBT Mikado | 22,108 | 22,000 | $16,800 | −$250 | +$800 | – | $17,350 |
-| L | SV 18 | 23,161 | 23,161 | $18,900 | −$700 | – | $18,200 | – |
-| L | SV 19 | 23,711 | 23,711 | $19,200 | −$650 | – | $18,550 | – |
-| L | K-27 (as built) | 25,703 | 25,000 | $18,800 | −$200 | +$800 | – | $19,400 |
-| L | K-28 | 27,540 | 27,540 | $21,000 | −$300 | +$800 | – | $21,500 |
-| L | White Pass 69 | 31,416 | 31,000 | $20,150 | +$850 | +$800 | – | $21,800 |
-| XL | Lima Shay 70-3 (West Side Lumber) | 30,350 | 30,350 | $23,750 | −$550 | – | $23,150 | – |
-| XL | K-36 | 36,164 | 35,950 | $28,050 | −$650 | +$1,200 | – | $28,600 |
-| XL | K-37 | 37,091 | 37,062 | $28,100 | −$400 | +$1,200 | – | $28,900 |
+| L | EBT Mikado | 22,109 | 22,000 | $16,800 | −$268 | +$800 | – | $17,350 |
+| L | SV 18 | 23,161 | 23,161 | $18,900 | −$699 | – | $18,200 | – |
+| L | SV 19 | 23,711 | 23,711 | $19,200 | −$664 | – | $18,550 | – |
+| L | K-27 (as built) | 25,703 | 25,000 | $18,825 | −$213 | +$800 | – | $19,400 |
+| L | K-28 | 27,540 | 27,540 | $21,000 | −$325 | +$800 | – | $21,500 |
+| L | White Pass 69 | 31,416 | 31,000 | $20,154 | +$830 | +$800 | – | $21,800 |
+| XL | Lima Shay 70-3 (West Side Lumber) | 30,375 | 30,375 | $23,730 | −$554 | – | $23,200 | – |
+| XL | K-36 | 36,164 | 35,950 | $28,065 | −$648 | +$1,200 | – | $28,600 |
+| XL | K-37 | 37,091 | 37,062 | $28,088 | −$378 | +$1,200 | – | $28,900 |
 | XL | Uintah 2-6-6-2T | 42,075 | 42,075 | $36,900 | −$2,150 | +$1,200 | – | $35,950 |
 
-**Car prices (by ton class; decided 2026-12-02, written 2026-12-03)**
+### Car prices (by ton class; decided 2026-12-02, written 2026-12-03)
 
 Car sizes S / M / L are retired: every car is a named car of a type at a **ton class** (5 / 8 / 10 / 15 / 20 / 25 / 35). **Rule (decided):** price = rating in tonnes × the type's old price per tonne (the old M rate up to 15 tons, the old L rate from 20 tons); 5-ton cars keep the old S prices; nearest $5. Level 1 prices are unchanged. Stock cars are priced by head count (floor-limited); the 35-ton log car keeps $550 (logs are capped at 7).
 
@@ -193,7 +194,7 @@ Car sizes S / M / L are retired: every car is a named car of a type at a **ton c
 | Stock | | | $450 (DSP&P) | $490 (Sumpter Valley) | $490 (Sumpter Valley) | | | $775 | |
 | Log | | $180 (Carter) | | $275 (Sumpter Valley) | $320 (Sumpter Valley) | $340 (Sumpter Valley) | | | $550 (East Broad Top) |
 
-⚠ **Gondola high at level 26 (1923):** the unlock list still calls it "Gondola high 32", but its capacity was decided as the historical 25 short tons (875 cu ft). It is priced as a 25-ton high gondola ($910) until the name and class are settled.
+**Gondola high 25 (rebuilt), level 26 (1923):** the level 16 car after its 1923 rebuild, 25 short tons and 875 cu ft; priced as a 25-ton high gondola ($910) (named 2026-12-09).
 
 **Unchanged for now:**
 
@@ -205,7 +206,7 @@ Car sizes S / M / L are retired: every car is a named car of a type at a **ton c
 | Parlor / Open observation | not set | added 2026-12-05; price waits for passenger pacing and the loading discussion |
 | Combination / Mail car | $1,800 / $2,500 | every combination; both mail cars (lineup 2026-12-05) |
 | Caboose, 4-wheel / short / long | $500 / $750 / $1,250 | both long cabooses (1900 and the 1923 rebuilt car) at $1,250 (2026-12-05) |
-| Wrecking cranes: Traveling Derrick (light) / Derrick OZ (70-ton) | $9,000 / $16,000 | train cranes are on pause (2026-12-02) |
+| Wrecking cranes: Traveling Derrick (light) / Derrick OZ (70-ton) | $9,000 / $16,000 | after 1.0, wrecking use included (2026-12-09) |
 | Loader cars: Barnhart / Lidgerwood / Model C / Universal | $4,800 / $8,500 / $7,800 / $10,000 | decided 2026-12-01, working values; train cranes are on pause. The car-top prices include a host flat; the Model C needs a 30 ft flat as host (decided 2026-12-02, hence $7,800). No documented price was found for the Lidgerwood loader or the Model C |
 
 Historical anchors: 1870s narrow-gauge flat ~$350, gondola ~$385, box ~$450; Nevada Northern's 100-ton crane cost $16,015 new (1907). D&RG short cabooses cost $720 each (first 12, 0500 series); the D&RGW long cabooses rebuilt 1920–23 cost $2,100. Passenger and express car prices are estimates.

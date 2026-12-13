@@ -1,0 +1,402 @@
+<h2 class="sr-only">Zoomable map with rough terrain, lakes and rivers, geological zones that decide where producers and mines can sit, settlements drawn at the decided Village, Town and City footprints, and production chains with a check of whether the map can supply every growth step.</h2>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px;margin:0 0 10px}
+.row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary)}
+.row input[type=range]{flex:1;min-width:60px}
+.v{min-width:58px;text-align:right;color:var(--text-primary);font-weight:500}
+.seg button{padding:4px 10px;font-size:13px}
+.seg button.on{background:var(--fill-ghost-selected)}
+.chains{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-secondary);margin:0 0 10px}
+.grp{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.grp .gh{min-width:130px;color:var(--text-primary);font-weight:500}
+.chains label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.m{background:var(--bg-neutral);border-radius:var(--radius);padding:10px 12px}
+.m .l{font-size:12px;color:var(--text-secondary)}
+.m .n{font-size:20px;font-weight:500;color:var(--text-primary)}
+.m .s{font-size:12px;color:var(--text-secondary)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 12px;vertical-align:-1px}
+.sq{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-2px}
+.info{font-size:13px;color:var(--text-primary);min-height:40px;margin-top:8px}
+.list{font-size:12px;color:var(--text-secondary);margin-top:6px;line-height:1.6}
+.cov{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 16px;font-size:13px;margin-top:12px}
+.cov div{display:flex;gap:6px;align-items:baseline}
+.ok{color:var(--text-success)}.no{color:var(--text-danger)}
+.zm{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--text-secondary);margin-bottom:6px}
+.zm button{padding:2px 10px;font-size:13px}
+</style>
+<div class="ctl">
+<div class="row">Map size <span class="seg" id="seg"><button data-s="4" class="on">4 km</button> <button data-s="16">16 km</button> <button data-s="32">32 km</button></span></div>
+<div class="row">Terrain <select id="lvl"><option value="0">Gentle</option><option value="1" selected>Rolling hills</option><option value="2">Mountainous</option></select><span class="v" id="lvlV"></span></div>
+<div class="row">Mountain layout <select id="mlay"><option value="0">One massif</option><option value="1">Ranges at the edges, lowland centre</option><option value="2">Split ranges</option></select></div>
+<div class="row">Height set <select id="hset"><option value="0">As decided (Mountainous 200 / 400 / 600 m)</option><option value="1">Taller mountains (400 / 750 / 1,300 m)</option></select></div>
+<div class="row">Preset <select id="preset"><option value="0">Starter</option><option value="1" selected>Standard</option><option value="2">Full</option><option value="c">Custom</option></select></div>
+<div class="row"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="cover" checked> Cover every growth step</label></div>
+<div class="row">Variety needed <select id="var"><option value="0">As decided: 4 / 4 / 2 / 2, both vehicles</option><option value="1" selected>Less on the 4 km map (your idea)</option></select></div>
+<div class="row">Zones <select id="zs"><option value="0">Off (no zones)</option><option value="4">A: four broad zones</option><option value="6" selected>B: six geological zones</option></select><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="zshow" checked> Show</label></div>
+<div class="row">Starting sizes <select id="mix"><option value="0">All villages</option><option value="1" selected>Villages, every third a town</option><option value="2">One city, then towns and villages</option></select></div>
+<div class="row">Settlement placement <select id="sect"><option value="1" selected>Sectors (your idea)</option><option value="0">Anywhere</option></select></div>
+<div class="row"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="spread" checked> Spread and mix sites (best of 8 spots)</label></div>
+<div class="row">Industries shown at <select id="ist"><option value="0" selected>Small</option><option value="1">Medium</option><option value="2">Large</option></select></div>
+<div class="row">Kept clear for growth <select id="res"><option value="0">Nothing beyond its size</option><option value="1" selected>The next size up the ground allows</option><option value="2">As large as the ground allows</option><option value="3">The City footprint everywhere</option></select></div>
+<div class="row"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="trel" checked> Industries by town: in, at the edge, away</label></div>
+<div class="row">Footprints <select id="fpm"><option value="1" selected>Trimmed (suggestion)</option><option value="0">Whole facility (first figures)</option></select></div>
+<div class="row"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="xs"> First figures: mine size for camps, kilns, pumps, seed houses</label></div>
+<div class="row"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="maxv"> Show settlements at their largest</label></div>
+<div class="row">Settlement footprint <select id="sfp"><option value="1" selected>Core buildings; houses move (your idea)</option><option value="0">Whole circle (decided sizes)</option></select></div>
+<div class="row"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="mbias" checked> Factories gather at the larger settlements</label></div>
+<div class="row"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="iso"> 3D view (still)</label></div>
+</div>
+<div class="chains" id="chains"></div>
+<div class="ctl">
+<div class="row">Height range <input type="range" id="hr" min="20" max="1500" step="10" value="100"><span class="v" id="hrV"></span></div>
+<div class="row">Plains share <input type="range" id="pl" min="0.05" max="0.8" step="0.05" value="0.35"><span class="v" id="plV"></span></div>
+<div class="row">Mountain share <input type="range" id="mt" min="0.05" max="0.6" step="0.05" value="0.2"><span class="v" id="mtV"></span></div>
+<div class="row">Lake size <input type="range" id="lsz" min="0.1" max="1.5" step="0.05" value="0.6"><span class="v" id="lszV"></span></div>
+<div class="row">Settlements <input type="range" id="towns" min="1" max="40" step="1" value="3"><span class="v" id="townsV"></span></div>
+<div class="row">Industry sets <input type="range" id="sets" min="1" max="8" step="1" value="1"><span class="v" id="setsV"></span></div>
+<div class="row">Farm and ranch land <input type="range" id="ff" min="150" max="1500" step="50" value="250"><span class="v" id="ffV"></span></div>
+<div class="row"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fshape"> Shape the ground to fit farms and ranches</label></div>
+<div class="row">Settlement to settlement, centres <input type="range" id="tt" min="0.5" max="6" step="0.1" value="1.5"><span class="v" id="ttV"></span></div>
+<div class="row">Settlement edge to industry <input type="range" id="ti" min="0" max="1500" step="50" value="250"><span class="v" id="tiV"></span></div>
+<div class="row">Industry to industry, edge gap <input type="range" id="ii" min="0" max="1000" step="50" value="150"><span class="v" id="iiV"></span></div>
+<div class="row">Same industry apart <input type="range" id="same" min="0" max="0.5" step="0.05" value="0.25"><span class="v" id="sameV"></span></div>
+<div class="row">Producer band, near <input type="range" id="lo" min="0.05" max="0.6" step="0.05" value="0.3"><span class="v" id="loV"></span></div>
+<div class="row">Producer band, far <input type="range" id="hi" min="0.1" max="1" step="0.05" value="0.6"><span class="v" id="hiV"></span></div>
+<div class="row">Rivers <input type="range" id="riv" min="0" max="6" step="1" value="1"><span class="v" id="rivV"></span></div>
+<div class="row">Lakes <input type="range" id="lak" min="0" max="6" step="1" value="1"><span class="v" id="lakV"></span></div>
+<div class="row"><button id="rmap"><i class="ti ti-mountain" aria-hidden="true"></i> New map</button><button id="rlay"><i class="ti ti-map-pin" aria-hidden="true"></i> New layout</button><button id="rboth"><i class="ti ti-refresh" aria-hidden="true"></i> Both</button></div>
+<div class="row"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="rings"> Spacing rings</label></div>
+</div>
+<div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px"><span class="dot" style="background:#7F77DD;margin-left:0"></span>Settlement (dashed: kept clear)<span class="dot" style="background:#1D9E75"></span>Raw producer or mine<span class="dot" style="background:#BA7517"></span>Farm or ranch<span class="dot" style="background:#D85A30"></span>Works<span class="dot" style="background:#2F6FB5"></span>River or lake<span class="dot" style="background:#96D7F0"></span>Fast water<span class="dot" style="background:#555;border-radius:2px"></span>Transfer station</div>
+<div id="zleg" style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--text-secondary);margin-bottom:6px"></div>
+<div class="zm"><button id="zin" aria-label="Zoom in"><i class="ti ti-plus" aria-hidden="true"></i></button><button id="zout" aria-label="Zoom out"><i class="ti ti-minus" aria-hidden="true"></i></button><button id="zres">Reset view</button><span id="zv"></span><span>Scroll to zoom, drag to move</span></div>
+<div style="position:relative"><canvas id="cv" style="width:100%;aspect-ratio:1/1;display:block;border-radius:var(--radius);cursor:grab;touch-action:none"></canvas><div id="info" style="position:absolute;left:8px;top:8px;max-width:62%;font-size:12px;line-height:1.5;color:#1f1f1f;background:rgba(255,255,255,.9);border-radius:6px;padding:6px 8px;pointer-events:none;display:none"></div><div id="nofit" style="position:absolute;right:8px;bottom:8px;max-width:58%;max-height:70%;overflow:hidden;font-size:11px;line-height:1.45;color:#791F1F;background:rgba(255,255,255,.92);border:1px solid #F09595;border-radius:6px;padding:6px 8px;pointer-events:none;display:none"></div></div>
+<div style="font-size:12px;color:var(--text-secondary);margin-top:4px">Hover for ground, zone and site details; click to move the profile line.</div>
+<div class="zm" style="margin-top:10px">Profile <select id="pdir"><option value="h">West–east</option><option value="v">South–north</option></select> at <input type="range" id="pfy" min="0" max="100" step="1" value="50" style="flex:1"><span id="pfyV" style="min-width:52px"></span>Height <select id="vx"><option value="1">True scale</option><option value="5">×5</option><option value="10" selected>×10</option><option value="25">×25</option></select><span>or click the map</span></div>
+<canvas id="pf" style="width:100%;height:180px;display:block;border-radius:var(--radius);background:var(--bg-neutral)"></canvas>
+<div class="list" id="pfs"></div>
+<div class="zm" id="isoctl" style="margin-top:10px;display:none">Turn <input type="range" id="rot" min="0" max="345" step="15" value="45" style="flex:1"><span id="rotV" style="min-width:40px"></span>Tilt <input type="range" id="tilt" min="15" max="75" step="5" value="35" style="width:110px"><span id="tiltV" style="min-width:30px"></span><span>or drag the view</span></div>
+<canvas id="isoc" style="width:100%;height:0;display:block;border-radius:var(--radius);cursor:ew-resize;touch-action:none"></canvas>
+<div class="cov" id="cov"></div>
+<div class="mg">
+<div class="m"><div class="l">Settlements placed</div><div class="n" id="mT"></div><div class="s" id="mTs"></div></div>
+<div class="m"><div class="l">Industry sites</div><div class="n" id="mI"></div><div class="s" id="mIs"></div></div>
+<div class="m"><div class="l">Supplier to customer</div><div class="n" id="mD"></div><div class="s" id="mDs"></div></div>
+<div class="m"><div class="l">Open country</div><div class="n" id="mO"></div><div class="s">over 1 km from any site</div></div>
+</div>
+<div class="list" id="list"></div>
+<div class="list" id="nofit2" style="color:var(--text-danger)"></div>
+<script>
+const $=id=>document.getElementById(id);
+const C={LC:['Logging Camp','LC',0,[],'Logs, Cordwood'],PS:['Pumping Station','PS',0,[],'Water'],SH:['Seed House','SH',0,[],'Seeds'],LQ:['Limestone Quarry','LQ',0,[],'Limestone'],OF:['Oil Field','OF',0,[],'Crude Oil'],
+CM:['Coal Mine','CM',0,['LC'],'Coal (props from the Logging Camp)'],IM:['Iron Mine','IM',0,['LC'],'Iron Ore (props: Logs)'],CU:['Copper Mine','CuM',0,['LC'],'Copper Ore (props: Logs)'],BY:['Brickyard','BY',0,[['LC','CM']],'Bricks'],
+SW:['Sawmill','SW',1,['LC'],'Lumber, Timber'],PM:['Paper Mill','PM',1,['LC'],'Paper'],PH:['Printing House','PH',1,['PM'],'Books'],CK:['Charcoal Kiln','CK',1,['LC'],'Charcoal'],
+SM:['Smelter','SM',1,['IM',['CM','CK'],'LQ'],'Pig Iron'],FD:['Foundry','FD',1,['SM','CM'],'Steel Billet, Steel Beams'],MW:['Metalworks','MW',1,['FD',['CM','CK'],'SW'],'Tools, Rails, Iron Pipes'],ST:['Stamp Mill','STM',1,['CU','PS',['CM','CK','LC']],'Raw Copper'],
+RF:['Refinery','RF',1,['OF','CM'],'Kerosene'],MS:['Machine Shop','MS',1,['FD','SM',['CM','CK']],'Machinery'],CN:['Cannery','CN',1,[['CR','HF','CF'],'PS'],'Canned Meat, Tallow (cattle only)'],BW:['Brewery','BW',1,['GF','PS'],'Beer'],
+SO:['Soap Works','SO',1,['CN','LC'],'Soap'],CW:['Coach Works','CW',1,['SW','SM'],'Stagecoaches'],AW:['Automobile Works','AW',1,['FD','SM'],'Automobiles'],
+GF:['Grain Farm','GF',2,['SH','PS'],'Grain, Hay Bales'],OR:['Orchard','OR',2,['SH','PS'],'Fruit'],CR:['Cattle Ranch','CR',2,['GF','PS'],'Cattle'],DY:['Dairy','DY',2,['GF','PS'],'Milk, Cheese'],CF:['Chicken Farm','CF',2,['GF','PS'],'Eggs, Chickens'],HF:['Hog Farm','HF',2,['GF','PS'],'Hogs']};
+const ENDS=[['SW','Lumber'],['CM','Coal'],['GF','Grain'],['BY','Bricks'],['PM','Paper'],['FD','Iron and steel'],['ST','Copper'],['DY','Milk and cheese'],['OR','Fruit'],['MW','Tools and rails'],['PH','Books'],['CN','Canned meat'],['BW','Beer'],['CF','Eggs'],['SO','Soap'],['RF','Kerosene'],['CW','Stagecoaches'],['AW','Automobiles'],['MS','Machinery']];
+const PRE=[['SW','CM','GF'],['SW','CM','GF','FD','ST','DY','PM','BY'],ENDS.map(e=>e[0])];
+const GROUPS=[['Building supplies',['SW','BY','FD','MW']],['Food',['DY','OR','CF','BW','CN']],['Fuel',['CM','RF']],['Store goods',['PH','SO']],['Transport',['CW','AW']],['Machinery',['MS']],['Other',['GF','PM','ST']]];
+const PREF={B:['SW','BY','FD','MW'],F:['DY','OR','CF','BW','CN'],U:['CM','CK','RF'],S:['PH','SO'],T:['CW','AW'],V:['CW'],A:['AW'],M:['MS']};
+const REL={PH:'in',BW:'in',CW:'in',SO:'edge',MS:'edge',FD:'edge',MW:'edge',CN:'edge',DY:'edge',BY:'edge',AW:'edge',PM:'edge',SW:'away',SM:'away',RF:'away',ST:'away',CK:'away',GF:'away',OR:'away',CR:'away',CF:'away',HF:'away'},XS=['LC','CK','PS','SH','PH','BW','CW'];
+const HEAVY=['SW','SM','FD','MW','MS','RF','ST','CN','AW','OF'],TR={in:[0.06,0.06,0.06],light:[0.1,0.16,0.22],mine:[0.12,0.18,0.24],heavy:[0.15,0.225,0.3]};
+const MINES=['CM','IM','CU','LQ'],FPW=[0.25,0.4,0.55],FPM=[0.2,0.275,0.35],STN=['Small','Medium','Large'];
+const GOODS={GF:{},SW:{B:['Lumber','Timber']},BY:{B:['Bricks']},FD:{B:['Steel Beams']},MW:{B:['Rails','Iron Pipes','Tools']},CN:{F:['Canned Meat']},OR:{F:['Fruit']},CF:{F:['Eggs']},DY:{F:['Milk','Cheese']},BW:{F:['Beer']},CM:{U:['Coal']},LC:{U:['Cordwood']},CK:{U:['Charcoal']},RF:{U:['Kerosene']},PH:{S:['Books']},SO:{S:['Soap']},CW:{V:['Stagecoaches'],T:['Stagecoaches']},AW:{A:['Automobiles'],T:['Automobiles']},MS:{M:['Machinery']}};
+const NEED0=[['B','Building supplies',4],['F','Food',4],['U','Fuel',2],['S','Store goods',2],['V','Stagecoaches',1],['A','Automobiles',1],['M','Machinery',1]];
+const NEED1=[['B','Building supplies',2],['F','Food',2],['U','Fuel',1],['S','Store goods',1],['T','Transport (either vehicle)',1],['M','Machinery',1]];
+function needs(){return +$('var').value&&size==4?NEED1:NEED0}
+const WET={ST:1,PS:1};
+const ZN6=['Water','River flats','Farmland','Rangeland','Forest','Coal measures','Ore-bearing hills'];
+const ZC6={1:[93,202,165],2:[239,159,39],3:[192,221,151],4:[39,80,10],5:[60,60,60],6:[153,60,29]};
+const M4={0:0,1:1,2:2,3:2,4:4,5:6,6:6},ZN4={1:'River flats',2:'Farmland and range',4:'Forest',6:'Highlands (coal and ore)'};
+const ZONE6={LC:[4],CK:[4],SW:[4,1],PM:[4,1],CM:[5],LQ:[5],OF:[5],BY:[1,5],IM:[6],CU:[6],ST:[6,1],PS:[1],SH:[2],GF:[2],OR:[2],DY:[2],CF:[2],HF:[2],CR:[3,2]};
+const SZ=[['Village',0.2],['Town',0.45],['City',1.0]],CORE=[0.08,0.16,0.3],HCAP=[1,3,6],BIN=[0.03,0.045,0.06],MANP=['CW','AW','MS','MW','FD','CN','PH','BW','SO'],TALL={4:400,16:750,32:1300},PLMT=[[0.5,0.1],[0.35,0.2],[0.2,0.35]];
+const COL=['#1D9E75','#D85A30','#BA7517'],DEF={4:[3,1,1,1],16:[7,2,2,2],32:[11,3,3,3]},RANGE={4:[40,100,200],16:[80,150,400],32:[100,200,600]};
+let SECS=[],BOX=[],fails=[],profY=null,tseed=1,pseed=1,size=4,sites=[],towns=[],ts=[],links=[],endSites=[],TER=null,terKey='',view={z:1,x:0,y:0},drag=null;
+const ch=$('chains'),ENAME=Object.fromEntries(ENDS);GROUPS.forEach(([gn,ks],gi)=>{const row=document.createElement('div');row.className='grp';const gl=document.createElement('label');gl.className='gh';gl.style.cssText='display:flex;align-items:center;gap:5px;cursor:pointer';gl.innerHTML='<input type="checkbox" data-g="'+gi+'"> '+gn;row.appendChild(gl);for(const k of ks){const l=document.createElement('label');l.innerHTML='<input type="checkbox" data-k="'+k+'"> '+ENAME[k];row.appendChild(l)}ch.appendChild(row)});
+function syncGroups(){document.querySelectorAll('#chains input[data-g]').forEach(g=>{const ks=GROUPS[+g.dataset.g][1],on=ks.filter(k=>document.querySelector('#chains input[data-k="'+k+'"]').checked).length;g.checked=on==ks.length;g.indeterminate=on>0&&on<ks.length})}
+function setPreset(i){document.querySelectorAll('#chains input[data-k]').forEach(b=>b.checked=PRE[i].includes(b.dataset.k));syncGroups()}
+setPreset(1);
+function hsh(i,j,s){let h=Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(s,982451653);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return(h>>>0)/4294967296}
+function vn(x,y,s){const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);const a=hsh(i,j,s),b=hsh(i+1,j,s),c=hsh(i,j+1,s),d=hsh(i+1,j+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y,s){let h=0,a=1,t=0,f=1;for(let o=0;o<3;o++){h+=a*vn(x*f,y*f,s+o*29);t+=a;a*=0.5;f*=2}return h/t}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function terrain(fm){
+const lvl=+$('lvl').value,nr=+$('riv').value,nl=+$('lak').value,mlay=+$('mlay').value,HR=+$('hr').value,PLs=+$('pl').value,MTs=+$('mt').value,LSZ=+$('lsz').value,key=[size,tseed,lvl,nr,nl,mlay,HR,PLs,MTs,LSZ,fm?fm.farm.toFixed(3)+'/'+fm.range.toFixed(3):0].join(',');if(terKey==key)return TER;terKey=key;
+const N=180,S=size,cell=S/N,r0=rng(tseed*131+size),sd=Math.floor(r0()*1e6),F={4:3,16:6,32:9}[S]*(lvl==0?0.8:1),Fp={4:1.3,16:2.2,32:3.0}[S];
+const ang=r0()*6.2832,tx=Math.cos(ang),ty=Math.sin(ang);
+const P=new Float32Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,u=i/N,v=j/N,b=fbm(u*Fp,v*Fp,sd+71);if(mlay==1){const e=Math.max(Math.abs(u-0.5),Math.abs(v-0.5))*2;let dth=Math.atan2(v-0.5,u-0.5)-ang;dth=Math.atan2(Math.sin(dth),Math.cos(dth));const gp=Math.exp(-((dth/0.32)**2));P[k]=0.45*b+0.9*Math.pow(e,1.6)*(1-0.85*gp)-0.3*gp*e}else if(mlay==2){const r2=1-Math.abs(2*fbm(u*Fp*1.3+3.1,v*Fp*0.7+1.7,sd+313)-1);P[k]=0.5*b+0.7*Math.pow(r2,2.2)+0.2*((u-0.5)*tx+(v-0.5)*ty)}else P[k]=b+0.35*((u-0.5)*tx+(v-0.5)*ty)}
+const srt=Array.from(P).sort((a,b)=>a-b),q=f=>srt[Math.min(N*N-1,Math.floor(f*N*N))];
+const PS=[PLs,Math.min(MTs,0.95-PLs)];if(fm){PS[0]=Math.max(PS[0],Math.min(0.8,(fm.farm+fm.range)*1.25));PS[1]=Math.min(PS[1],0.95-PS[0])}const qp=q(PS[0]),qm=q(1-PS[1]);
+const RG=new Float32Array(N*N),PN=new Float32Array(N*N);
+for(let k=0;k<N*N;k++){let x=(P[k]-qp)/(qm-qp);x=Math.max(0,Math.min(1,x));RG[k]=x*x*(3-2*x);PN[k]=(P[k]-srt[0])/(srt[N*N-1]-srt[0])}
+const bas=[];for(let b=0;b<nl;b++){for(let t=0;t<40;t++){const bx=0.15+r0()*0.7,by=0.15+r0()*0.7,k=Math.floor(by*N)*N+Math.floor(bx*N);if(RG[k]<0.6||t==39){bas.push([bx,by,(0.04+r0()*0.05)*Math.sqrt(LSZ)]);break}}}
+let H=new Float32Array(N*N),mn=1e9,mx=-1e9;
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,x=i/N*F,y=j/N*F;let h=0,a=1,f=1,t=0,rd=0;for(let o=0;o<5;o++){const n=vn(x*f,y*f,sd+o*17);h+=a*n;rd+=a*(1-Math.abs(2*n-1));t+=a;a*=0.5;f*=2}h/=t;rd/=t;
+const r=RG[k],amp=(fm?0.02:0.05)+0.95*Math.pow(r,1.4),det=h*(1-r)+rd*r;let v=0.55*PN[k]+0.6*amp*det+0.035*(fbm(x*2.3,y*2.3,sd+999)-0.5);
+for(const [bx,by,br] of bas){const d2=(i/N-bx)**2+(j/N-by)**2;v-=0.12*Math.exp(-d2/(2*br*br))}
+H[k]=v;if(v<mn)mn=v;if(v>mx)mx=v}
+const R=HR;for(let k=0;k<N*N;k++){let h=Math.max(0,Math.min(1,(H[k]-mn)/(mx-mn)));if(lvl==2)h=Math.pow(h,1.3);H[k]=h*R}
+const nb=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+const Fh=new Float32Array(N*N),dn=new Int32Array(N*N).fill(-1),seen=new Uint8Array(N*N),hp=[],hk=[];
+function push(h,k){hp.push(h);hk.push(k);let c=hp.length-1;while(c>0){const p=(c-1)>>1;if(hp[p]<=hp[c])break;[hp[p],hp[c]]=[hp[c],hp[p]];[hk[p],hk[c]]=[hk[c],hk[p]];c=p}}
+function pop(){const k=hk[0],lh=hp.pop(),lk=hk.pop();if(hp.length){hp[0]=lh;hk[0]=lk;let c=0;for(;;){const l=2*c+1,r=l+1;let m=c;if(l<hp.length&&hp[l]<hp[m])m=l;if(r<hp.length&&hp[r]<hp[m])m=r;if(m==c)break;[hp[m],hp[c]]=[hp[c],hp[m]];[hk[m],hk[c]]=[hk[c],hk[m]];c=m}}return k}
+for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(i==0||j==0||i==N-1||j==N-1){const k=j*N+i;Fh[k]=H[k];seen[k]=1;push(H[k],k)}
+while(hp.length){const k=pop(),ci=k%N,cj=(k/N)|0;for(const [a,b] of nb){const ii=ci+a,jj=cj+b;if(ii<0||jj<0||ii>=N||jj>=N)continue;const qk=jj*N+ii;if(seen[qk])continue;seen[qk]=1;Fh[qk]=Math.max(H[qk],Fh[k]+0.001);dn[qk]=k;push(Fh[qk],qk)}}
+for(let k=0;k<N*N;k++){const ci=k%N,cj=(k/N)|0;if(ci==0||cj==0||ci==N-1||cj==N-1){dn[k]=-1;continue}let best=dn[k],bh=Fh[best];for(const [a,b] of nb){const qk=(cj+b)*N+ci+a;const s=(Fh[k]-Fh[qk])/(a&&b?1.414:1);if(Fh[qk]<bh&&s>0&&s>(Fh[k]-bh)/((Math.abs(best%N-ci)+Math.abs(((best/N)|0)-cj))>1?1.414:1)){best=qk;bh=Fh[qk]}}dn[k]=best}
+const ord=Array.from({length:N*N},(_,k)=>k).sort((a,b)=>Fh[b]-Fh[a]),acc=new Float32Array(N*N).fill(1);
+for(const k of ord)if(dn[k]>=0)acc[dn[k]]+=acc[k];
+const out=new Int32Array(N*N);for(let n=ord.length-1;n>=0;n--){const k=ord[n];out[k]=dn[k]<0?k:out[dn[k]]}
+const W=new Uint8Array(N*N),dep=new Uint8Array(N*N);for(let k=0;k<N*N;k++)if(Fh[k]-H[k]>0.4)dep[k]=1;
+const comps=[],lab=new Int32Array(N*N).fill(-1);for(let k=0;k<N*N;k++){if(!dep[k]||lab[k]>=0)continue;const cmp=[k];lab[k]=comps.length;for(let p=0;p<cmp.length;p++){const c=cmp[p],ci=c%N,cj=(c/N)|0;for(const [a,b] of nb){const ii=ci+a,jj=cj+b;if(ii<0||jj<0||ii>=N||jj>=N)continue;const qk=jj*N+ii;if(dep[qk]&&lab[qk]<0){lab[qk]=lab[k];cmp.push(qk)}}}comps.push(cmp)}
+comps.sort((a,b)=>b.length-a.length);let lakes=0;const ff2=Math.min(1,LSZ);for(const cmp of comps){if(lakes>=nl||cmp.length<10)break;let lo2=1e9,hi2=-1e9;for(const k of cmp){lo2=Math.min(lo2,H[k]);hi2=Math.max(hi2,Fh[k])}const lev=lo2+ff2*(hi2-lo2);for(const k of cmp)if(H[k]<=lev){W[k]=2;H[k]=lev}lakes++}
+const thr=Math.max(40,0.005*N*N),outs=[...new Set(Array.from(out))].filter(k=>dn[k]<0).sort((a,b)=>acc[b]-acc[a]).slice(0,nr),sel=new Set(outs);
+const rivers=[];for(let k=0;k<N*N;k++)if(acc[k]>=thr&&sel.has(out[k])&&W[k]!=2){W[k]=1;rivers.push(k)}
+const FW=new Uint8Array(N*N);for(const k of rivers){let q2=k,st=0;while(st<3&&dn[q2]>=0){q2=dn[q2];st++}if(!st)continue;const g=(Fh[k]-Fh[q2])/(st*cell*1000*1.2)*100;if(g>=1&&acc[k]>=thr*1.5)FW[k]=1}
+function dist(src){const D=new Float32Array(N*N);for(let k=0;k<N*N;k++)D[k]=src(k)?0:1e9;
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(i>0)D[k]=Math.min(D[k],D[k-1]+1);if(j>0)D[k]=Math.min(D[k],D[k-N]+1);if(i>0&&j>0)D[k]=Math.min(D[k],D[k-N-1]+1.414);if(i<N-1&&j>0)D[k]=Math.min(D[k],D[k-N+1]+1.414)}
+for(let j=N-1;j>=0;j--)for(let i=N-1;i>=0;i--){const k=j*N+i;if(i<N-1)D[k]=Math.min(D[k],D[k+1]+1);if(j<N-1)D[k]=Math.min(D[k],D[k+N]+1);if(i<N-1&&j<N-1)D[k]=Math.min(D[k],D[k+N+1]+1.414);if(i>0&&j<N-1)D[k]=Math.min(D[k],D[k+N-1]+1.414)}
+for(let k=0;k<N*N;k++)D[k]*=cell;return D}
+const D=dist(k=>W[k]),DF=dist(k=>FW[k]),DM=dist(k=>W[k]==2||W[k]==1&&acc[k]>=thr*3);
+const SL=new Float32Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const i0=Math.max(0,i-1),i1=Math.min(N-1,i+1),j0=Math.max(0,j-1),j1=Math.min(N-1,j+1);const dx=(H[j*N+i1]-H[j*N+i0])/((i1-i0)*cell*1000),dy=(H[j1*N+i]-H[j0*N+i])/((j1-j0)*cell*1000);SL[j*N+i]=Math.hypot(dx,dy)*100}
+const zs=sd+5003,Fz={4:2,16:3.5,32:5}[S],nA=new Float32Array(N*N),nB=new Float32Array(N*N),nC=new Float32Array(N*N);
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,x=i/N*Fz+0.37,y=j/N*Fz+0.71;nA[k]=fbm(x,y,zs);nB[k]=fbm(x,y,zs+101);nC[k]=fbm(x,y,zs+211)}
+const Z=new Uint8Array(N*N).fill(255),fw={4:0.15,16:0.3,32:0.4}[S],share=[[0.10,0.08,0.30,0.12],[0.14,0.10,0.24,0.12],[0.20,0.10,0.16,0.10]][lvl].slice();if(fm){share[2]=Math.max(share[2],Math.min(0.6,fm.farm));share[3]=Math.max(share[3],Math.min(0.4,fm.range));const ex=share[0]+share[1]+share[2]+share[3]-0.92;if(ex>0){share[0]*=1-ex/(share[0]+share[1]);share[1]*=1-ex/(share[0]+share[1])}}
+for(let k=0;k<N*N;k++){if(W[k])Z[k]=0;else if(DM[k]<=fw&&SL[k]<6&&RG[k]<0.6)Z[k]=1}
+function take(code,frac,score){const idx=[];for(let k=0;k<N*N;k++)if(Z[k]==255)idx.push(k);const sc=new Float32Array(N*N);for(const k of idx)sc[k]=score(k);idx.sort((a,b)=>sc[b]-sc[a]);const n=Math.min(idx.length,Math.round(frac*N*N));for(let p=0;p<n;p++)Z[idx[p]]=code}
+take(6,share[0],k=>RG[k]+0.15*H[k]/R+0.45*(nB[k]-0.5));
+take(5,share[1],k=>nA[k]-1.0*Math.abs(RG[k]-0.4));
+take(2,share[2],k=>(1-RG[k])-SL[k]/12+0.3*(nC[k]-0.5));
+take(3,share[3],k=>0.5*Math.min(1,D[k]/(S*0.25))+0.4*(1-nC[k])-0.4*RG[k]);
+for(let k=0;k<N*N;k++)if(Z[k]==255)Z[k]=4;
+const Z2=Z.slice();for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(Z[k]<2)continue;const c=new Uint8Array(7);for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const qz=Z[k+b*N+a];if(qz)c[qz]++}let bz=Z[k],bn=c[bz];for(let qz=2;qz<7;qz++)if(c[qz]>bn+1){bn=c[qz];bz=qz}Z2[k]=bz}
+Z.set(Z2);
+const img=document.createElement('canvas');img.width=N;img.height=N;const ig=img.getContext('2d'),id=ig.createImageData(N,N);
+const ramp=[[0,[118,160,92]],[0.35,[156,178,106]],[0.6,[194,178,130]],[0.82,[166,152,134]],[1,[228,224,216]]];
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,h=H[k]/R;let c=ramp[0][1];for(let r=1;r<ramp.length;r++)if(h<=ramp[r][0]){const [p0,c0]=ramp[r-1],[p1,c1]=ramp[r],t=(h-p0)/(p1-p0);c=c0.map((v,qq)=>v+(c1[qq]-v)*t);break}
+const ii=Math.min(N-2,Math.max(1,i)),jj=Math.min(N-2,Math.max(1,j));const dx=H[jj*N+ii+1]-H[jj*N+ii-1],dy=H[(jj+1)*N+ii]-H[(jj-1)*N+ii];const sh=Math.max(0.6,Math.min(1.25,1+(-dx+dy)/(cell*1000)*4));
+let col=c.map(v=>v*sh);if(W[k]==2)col=[66,128,190];
+const o=((N-1-j)*N+i)*4;id.data[o]=col[0];id.data[o+1]=col[1];id.data[o+2]=col[2];id.data[o+3]=255}
+ig.putImageData(id,0,0);
+function zimg(map){const c=document.createElement('canvas');c.width=N;c.height=N;const g=c.getContext('2d'),d=g.createImageData(N,N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,z=map(Z[k]),o=((N-1-j)*N+i)*4;if(!z)continue;const col=ZC6[z];d.data[o]=col[0];d.data[o+1]=col[1];d.data[o+2]=col[2];d.data[o+3]=255}g.putImageData(d,0,0);return c}
+const zi6=zimg(z=>z),zi4=zimg(z=>M4[z]);
+const REG=new Int32Array(N*N).fill(-1);let nreg=0;for(let k0=0;k0<N*N;k0++){if(W[k0]||REG[k0]>=0)continue;const st=[k0];REG[k0]=nreg;while(st.length){const c=st.pop(),ci=c%N,cj=(c/N)|0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const ii=ci+a,jj=cj+b;if(ii<0||jj<0||ii>=N||jj>=N)continue;const qk=jj*N+ii;if(!W[qk]&&REG[qk]<0){REG[qk]=nreg;st.push(qk)}}}nreg++}
+let kmx=0,kmn=-1;for(let k=0;k<N*N;k++){if(H[k]>H[kmx])kmx=k;if(!W[k]&&(kmn<0||H[k]<H[kmn]))kmn=k}
+TER={N,cell,H,W,D,DF,FW,SL,Z,RG,REG,dn,acc,thr,img,zi6,zi4,R,rivers,lakes,kmx,kmn};return TER}
+function zoneOf(z){const s=+$('zs').value;return s==4?M4[z]:z}
+function zoneName(z){const s=+$('zs').value;return s==4?(ZN4[M4[z]]||'Water'):ZN6[z]}
+function allowed(ty){const s=+$('zs').value;if(!s||!ZONE6[ty])return null;return s==4?[...new Set(ZONE6[ty].map(z=>M4[z]))]:ZONE6[ty]}
+function zlabel(ty){const a=allowed(ty);if(!a)return '';return a.map(z=>+$('zs').value==4?ZN4[z]:ZN6[z]).join(' or ')}
+function readouts(){$('townsV').textContent=$('towns').value;$('setsV').textContent='×'+$('sets').value;$('ttV').textContent=(+$('tt').value).toFixed(1)+' km';$('tiV').textContent=$('ti').value+' m';$('iiV').textContent=$('ii').value+' m';$('loV').textContent=(+$('lo').value).toFixed(2)+'×';$('hiV').textContent=(+$('hi').value).toFixed(2)+'×';$('ffV').textContent=$('ff').value+' m';$('sameV').textContent=(+$('same').value).toFixed(2)+'× ('+(+$('same').value*size).toFixed(1)+' km)';$('pfyV').textContent=(+$('pfy').value/100*size).toFixed(1)+' km';$('rivV').textContent=$('riv').value;$('lakV').textContent=$('lak').value;$('lvlV').textContent='';$('hrV').textContent=$('hr').value+' m';$('plV').textContent=Math.round($('pl').value*100)+'%';$('mtV').textContent=Math.round($('mt').value*100)+'%';$('lszV').textContent=Math.round($('lsz').value*100)+'%';$('rotV').textContent=$('rot').value+'°';$('tiltV').textContent=$('tilt').value+'°'}
+function hdef(){const l=+$('lvl').value;$('hr').value=(+$('hset').value&&l==2)?TALL[size]:RANGE[size][l];$('pl').value=PLMT[l][0];$('mt').value=PLMT[l][1]}
+function at(t,x,y){const i=Math.max(0,Math.min(t.N-1,Math.floor(x/t.cell))),j=Math.max(0,Math.min(t.N-1,Math.floor(y/t.cell)));return j*t.N+i}
+function legend(){const t=TER,s=+$('zs').value,el=$('zleg');el.innerHTML='';if(!s){el.textContent='Zones off: producers and mines go anywhere the ground allows.';return}
+const cnt={};let land=0;for(let k=0;k<t.N*t.N;k++){const z=s==4?M4[t.Z[k]]:t.Z[k];if(!z)continue;land++;cnt[z]=(cnt[z]||0)+1}
+for(const z of (s==4?[1,2,4,6]:[1,2,3,4,5,6])){const sp=document.createElement('span'),sw=document.createElement('span');sw.className='sq';sw.style.background='rgb('+ZC6[z].join(',')+')';sp.appendChild(sw);sp.appendChild(document.createTextNode((s==4?ZN4[z]:ZN6[z])+' '+Math.round((cnt[z]||0)/land*100)+'%'));el.appendChild(sp)}}
+function deps(ty,full,soap){const out=[];for(const d of C[ty][3]){if(Array.isArray(d)){const alts=ty=='CN'&&soap?['CR']:d;out.push(full?alts.slice():alts)}else out.push(d)}return out}
+function reach(ends,full,soap){const seen=new Set(),st=[...ends];while(st.length){const t=st.pop();if(seen.has(t))continue;seen.add(t);for(const d of deps(t,full,soap)){if(Array.isArray(d)){const ex=d.find(a=>seen.has(a));if(full)st.push(...d);else st.push(ex||d[0])}else st.push(d)}}return seen}
+function goodsOf(types){const have={};for(const k of types)if(GOODS[k])for(const cat in GOODS[k]){have[cat]=have[cat]||new Set();GOODS[k][cat].forEach(g=>have[cat].add(g))}if(types.has('LC')){have.U=have.U||new Set();have.U.add('Cordwood')}return have}
+function inTown(ty){return $('trel').checked&&REL[ty]=='in'}
+function fpOf(ty,st){if(+$('fpm').value){if(inTown(ty))return TR.in[st];return (MINES.includes(ty)?TR.mine:HEAVY.includes(ty)?TR.heavy:TR.light)[st]}if(C[ty][2]==2)return +$('ff').value/1000;return (MINES.includes(ty)||$('xs').checked&&XS.includes(ty)?FPM:FPW)[st]}
+function gen(){
+readouts();
+const S=size,full=$('preset').value=='2',ist=+$('ist').value,resM=+$('res').value,nS=+$('sets').value,trel=$('trel').checked;
+let ends=[...document.querySelectorAll('#chains input[data-k]')].filter(b=>b.checked).map(b=>b.dataset.k);
+const soap0=()=>ends.includes('SO');
+if($('cover').checked){for(let guard=0;guard<20;guard++){const have=goodsOf(reach(ends,full,soap0()));const miss=needs().find(([c,,n])=>(have[c]?have[c].size:0)<n);if(!miss)break;const nx=PREF[miss[0]].find(k=>!ends.includes(k));if(!nx)break;ends.push(nx)}}
+const soap=soap0(),types=reach(ends,full,soap);
+let fm=null;if($('fshape').checked){const ff=+$('ff').value/1000,a=Math.PI*(ff/2)**2*1.6;let nf=0,nr=0;for(const t of types)if(C[t][2]==2){if(t=='CR')nr++;else nf++}fm={farm:nf*nS*a/(S*S),range:nr*nS*a/(S*S)}}
+const t=terrain(fm);legend();
+const R=rng(pseed*7919+S*31);
+const nT=+$('towns').value;
+const T=+$('tt').value,TI=+$('ti').value/1000,I=+$('ii').value/1000,SAME=+$('same').value*S,lo=+$('lo').value,hi=Math.max(+$('hi').value,lo+0.05),E=0.2,mix=+$('mix').value,K=$('spread').checked?8:1,zon=+$('zs').value;
+towns=[];sites=[];links=[];endSites=[];fails=[];
+const resOf=ty=>{if(inTown(ty))return 0.03;if(C[ty][2]==2&&!+$('fpm').value)return fpOf(ty,0)/2;const st=resM==0?ist:resM==1?Math.min(2,ist+1):2;return fpOf(ty,st)/2};
+function slopeOK(x,y,r,smax){const k=at(t,x,y);if(t.D[k]<Math.min(r,0.1)+0.05)return 'on water';if(r<=0.3)return t.SL[k]<=smax?'':'ground too steep';let sm=0,n=0;for(let a=0;a<8;a++){const xx=x+0.6*r*Math.cos(a*0.785),yy=y+0.6*r*Math.sin(a*0.785);sm+=t.SL[at(t,xx,yy)];n++}sm+=t.SL[k];n++;return sm/n<=smax-2?'':'ground too steep across the site'}
+const LIM=[8,5,3.5];
+function capAt(x,y){for(let st=2;st>=0;st--){const r=SZ[st][1]/2;if(x<r+0.2||y<r+0.2||x>S-r-0.2||y>S-r-0.2)continue;let sm=0,wet=0,n=0,mxs=0;for(let a=0;a<9;a++){const rr=a?0.7*r:0,k=at(t,x+rr*Math.cos(a*0.785),y+rr*Math.sin(a*0.785));if(t.W[k]){wet++;continue}sm+=t.SL[k];mxs=Math.max(mxs,t.SL[k]);n++}if(t.D[at(t,x,y)]>Math.min(r,0.15)&&wet<=1&&n&&sm/n<=LIM[st]&&mxs<=LIM[st]*2.2)return st}return -1}
+function stage(n){if(mix==0)return 0;if(mix==2&&n==0)return 2;return n%3==(mix==2?1:0)?1:0}
+function rsFor(st,cap){return resM==0?SZ[st][1]/2:resM==1?SZ[Math.min(cap,st+1)][1]/2:resM==2?SZ[cap][1]/2:0.5}
+function bestTown(c,want){let b=null,bs=-1e9;for(const p of c){let m=1e9;for(const q of towns)m=Math.min(m,Math.hypot(q.x-p.x,q.y-p.y));if(!towns.length)m=S/2;const sc=Math.min(m,S/2)+(p.cap>=want?S:p.cap*S/4);if(sc>bs){bs=sc;b=p}}return b}
+function leaves(x0,y0,s0,n,top){if((s0<=4&&!top)||n==0)return [[x0,y0,s0,n]];const h=s0/2,base=Math.floor(n/4),ex=n%4,ord=[0,1,2,3].sort(()=>R()-0.5);let o=[];for(let qi=0;qi<4;qi++)o=o.concat(leaves(x0+(qi%2)*h,y0+(qi>>1)*h,h,base+(ord.indexOf(qi)<ex?1:0),false));return o}
+const plan=+$('sect').value?leaves(0,0,S,nT,true):[[0,0,S,nT]];let tn=0;const secs=[];
+function flat9(x,y,r){let sm=0,n=0,wet=0;for(let a=0;a<9;a++){const rr=a?0.7*r:0,k=at(t,x+rr*Math.cos(a*0.785),y+rr*Math.sin(a*0.785));if(t.W[k])wet++;else{sm+=t.SL[k];n++}}return wet>1||!n?1e9:sm/n}
+for(const need of [2,1]){if(towns.length>=Math.min(2,nT)||nT<1)break;const want=stage(tn),c=[];for(let q=0;q<4000&&c.length<K;q++){const x=R()*S,y=R()*S,cap=capAt(x,y);if(cap<need)continue;const st=Math.min(want,cap),rs=rsFor(st,cap);if(x<E+rs||y<E+rs||x>S-E-rs||y>S-E-rs)continue;if(towns.some(p=>Math.hypot(p.x-x,p.y-y)<Math.max(T,p.rs+rs+0.1)))continue;c.push({x,y,cap,st,rs})}
+let pk=c.length?bestTown(c,want):null,graded=0;if(!pk){const r=SZ[need][1]/2;let bv=1e9;for(let q=0;q<1500;q++){const x=E+r+R()*(S-2*E-2*r),y=E+r+R()*(S-2*E-2*r);if(towns.some(p=>Math.hypot(p.x-x,p.y-y)<Math.max(T,p.rs+r+0.1)))continue;if(t.D[at(t,x,y)]<0.15)continue;const v=flat9(x,y,r);if(v<bv){bv=v;pk={x,y,cap:need,st:Math.min(want,need),rs:rsFor(Math.min(want,need),need)}}}graded=1}
+if(pk){towns.push({x:pk.x,y:pk.y,st:pk.st,want,cap:pk.cap,r:SZ[pk.st][1]/2,rs:pk.rs,os:0,graded,pre:1,name:SZ[pk.st][0]+' '+(towns.length+1),isTown:1,buys:[]});tn++;let lf=plan.find(([x0,y0,s0])=>pk.x>=x0&&pk.x<x0+s0&&pk.y>=y0&&pk.y<y0+s0);if(!lf||!lf[3])lf=plan.reduce((m,l)=>l[3]>m[3]?l:m,plan[0]);if(lf[3]>0)lf[3]--}}
+for(const [x0,y0,s0,n] of plan){if(s0<S)secs.push([x0,y0,s0]);for(let m=0;m<n;m++){const want=stage(tn);let pick=null,os=0;
+for(const [bx,by,bs,lim,o] of [[x0,y0,s0,1,0],[x0,y0,s0,0,0],[0,0,S,1,1],[0,0,S,0,1]]){const c=[];let good=0;for(let q=0;q<1500&&(c.length<K||good==0&&c.length<4*K);q++){const x=bx+R()*bs,y=by+R()*bs;if(x<E||y<E||x>S-E||y>S-E)continue;const cap=capAt(x,y);if(cap<0)continue;const st=Math.min(want,cap),rs=rsFor(st,cap);if(x<E+rs||y<E+rs||x>S-E-rs||y>S-E-rs)continue;if(towns.some(p=>Math.hypot(p.x-x,p.y-y)<Math.max(T,p.rs+rs+0.1)))continue;if(lim&&zon&&[4,6].includes(t.Z[at(t,x,y)]))continue;c.push({x,y,cap,st,rs});if(cap>=want)good++}if(c.length){pick=bestTown(c,want);os=o&&s0<S;break}}
+if(pick){towns.push({x:pick.x,y:pick.y,st:pick.st,want,cap:pick.cap,r:SZ[pick.st][1]/2,rs:pick.rs,os,name:SZ[pick.st][0]+' '+(towns.length+1),isTown:1,buys:[]})}tn++}}
+const coreMode=+$('sfp').value,mb=$('mbias').checked;for(const p of towns){p.core=CORE[p.st]/2;p.coreRs=resM==0?p.core:resM==1?CORE[Math.min(p.cap,p.st+1)]/2:resM==2?CORE[p.cap]/2:CORE[2]/2}
+BOX=[];if(nS>1){const h=S/2,q=[[0,0,h],[h,0,h],[0,h,h],[h,h,h]].sort(()=>R()-0.5);for(let k=0;k<nS;k++)BOX.push(q[k%4])}
+function ok(x,y,ty,w,zl,reg,host){const Rr=resOf(ty),rr=Math.min(Rr,0.5);if(x<E+rr||y<E+rr||x>S-E-rr||y>S-E-rr)return 'off the map edge';for(const p of towns){if(p===host)continue;if(Math.hypot(p.x-x,p.y-y)<p.rs+TI+Rr)return 'too close to a settlement'}const itn=inTown(ty)&&host;for(const s2 of sites){const d=Math.hypot(s2.x-x,s2.y-y);if(s2.ty==ty&&d<SAME)return 'too close to another '+C[ty][0];if(itn&&s2.host===host&&inTown(s2.ty)&&d<0.08)return 'no lot left in the town';if(itn||inTown(s2.ty)&&s2.host)continue;if(d<s2.res+Rr+I)return 'too close to another industry'}const g=slopeOK(x,y,REL[ty]=='in'&&host?0.05:Rr,C[ty][2]==2?6:8);if(g)return g;const k=at(t,x,y);if(w==2&&t.DF[k]>Math.min(Rr,0.15)+0.35)return 'no fast water close enough';if(w==1&&t.D[k]>Math.min(Rr,0.15)+0.35)return 'no water close enough';if(zl&&!zl.includes(zoneOf(t.Z[k])))return 'outside its zone';if(reg>=0&&t.REG[k]!=reg)return 'across water from its Logging Camp or Sawmill';return ''}
+function score(p,ty){let a=1e9,b=1e9,c2=1e9;for(const s2 of sites){const d=Math.hypot(s2.x-p.x,s2.y-p.y);a=Math.min(a,d);if(C[s2.ty][2]==C[ty][2])b=Math.min(b,d);if(s2.ty==ty)c2=Math.min(c2,d)}for(const q of towns)if(q!==p.host)a=Math.min(a,Math.hypot(q.x-p.x,q.y-p.y));return Math.min(a,S/3)+0.6*Math.min(b,S/3)+1.5*Math.min(c2,S/2)}
+const rmin=Math.max(1.2,lo*S),rmax=Math.max(rmin+0.1,hi*S);let out=0,shared=0,fail=0,offz=0;
+const hasW=t.W.some(v=>v);
+function spot(c,ty,inst){const wet=!!WET[ty]&&hasW,zl=allowed(ty),fast=ty=='ST'&&t.FW.some(v=>v);const reg=ty=='LC'&&c&&c.ty=='SW'?c.reg:ty=='SW'&&inst.LC?inst.LC.reg:-1;const why={},note=r=>why[r]=(why[r]||0)+1;const top=()=>Object.keys(why).sort((a,b)=>why[b]-why[a])[0]||'';
+const rel=trel?REL[ty]:'',box=!c&&BOX.length?BOX[inst.k-1]:null,Rr=resOf(ty);
+const inBox=p=>!box||(p.x>=box[0]&&p.x<box[0]+box[2]&&p.y>=box[1]&&p.y<box[1]+box[2]);
+let hosts=rel=='in'||rel=='edge'?towns.filter(p=>!(c&&c.host===p)&&!(c&&c.ty&&sites.some(z=>z.host===p&&(z.ins.includes(c)||c.ins.includes(z))))):[];if(mb&&hosts.length){const h0=hosts.length;hosts=hosts.filter(p=>sites.filter(z=>z.host===p).length<HCAP[p.cap]);if(hosts.length<h0)note('settlements in reach already have their share of industry')}
+let hostsOrd=[...hosts.filter(inBox).sort(()=>R()-0.5),...hosts.filter(p=>!inBox(p)).sort(()=>R()-0.5)];if(mb&&MANP.includes(ty))hostsOrd=hostsOrd.map((p,i)=>[p,i]).sort((a,b)=>b[0].cap-a[0].cap||a[1]-b[1]).map(x=>x[0]);
+const pick=cs=>cs.length>1?cs.reduce((m,p)=>score(p,ty)-(c&&Math.hypot(p.x-c.x,p.y-c.y)>rmax?S:0)>score(m,ty)-(c&&Math.hypot(m.x-c.x,m.y-c.y)>rmax?S:0)?p:m):cs[0];
+for(const zz of zl?[zl,null]:[null])for(const w of wet?(fast?[2,1,0]:[1,0]):[0]){const oz=zl&&!zz?1:0;
+if(hostsOrd.length){const cs=[];for(const h of hostsOrd){for(let q=0;q<30&&cs.length<K;q++){const a=R()*6.2832,d=rel=='in'?(coreMode?h.core*(0.2+0.55*R()):h.r*(0.35+0.65*R())):(coreMode?h.coreRs:h.rs)+Rr+0.05+R()*0.5,x=h.x+d*Math.cos(a),y=h.y+d*Math.sin(a);const e=ok(x,y,ty,w,zz,reg,h);if(e){note(e);continue}if(c&&Math.hypot(x-c.x,y-c.y)<rmin){note('too short a trip to its customer');continue}cs.push({x,y,host:h})}if(cs.length>=K)break}
+if(cs.length){const b=pick(cs);return{x:b.x,y:b.y,host:b.host,wet:w,oz,why:top()}}}
+const cs=[];if(c){for(let q=0;q<300&&cs.length<K;q++){const a=R()*6.2832,r=rmin+R()*(rmax-rmin),x=c.x+r*Math.cos(a),y=c.y+r*Math.sin(a);const e=ok(x,y,ty,w,zz,reg);if(e)note(e);else cs.push({x,y})}}
+if(cs.length){const b=pick(cs);return{x:b.x,y:b.y,wet:w,oz,why:top(),nt:rel&&rel!='away'?1:0}}
+if(box){for(let q=0;q<600&&cs.length<K;q++){const x=box[0]+R()*box[2],y=box[1]+R()*box[2];const e=ok(x,y,ty,w,zz,reg);if(e)note(e);else cs.push({x,y})}if(cs.length){const b=pick(cs);return{x:b.x,y:b.y,wet:w,oz,why:top(),nt:rel&&rel!='away'?1:0}}}
+const bandWhy=top();for(let q=0;q<900&&cs.length<K;q++){const x=R()*S,y=R()*S;const e=ok(x,y,ty,w,zz,reg);if(!e)cs.push({x,y});else if(!c)note(e)}
+if(cs.length){const b=pick(cs);return{x:b.x,y:b.y,o:c?1:0,ob:box?1:0,wet:w,oz,why:c?bandWhy:top(),nt:rel&&rel!='away'?1:0}}}return {fail:top()}}
+function link(s2,c){if(c.ins.includes(s2))return;c.ins.push(s2);s2.outs.push(c);links.push([s2,c])}
+function build(ty,c,inst){
+if(inst[ty]){if(c){link(inst[ty],c);shared++}return inst[ty]}
+if(inst[ty]===null)return null;
+const p=spot(c,ty,inst);if(p.fail!==undefined){fail++;fails.push([ty,inst.k,p.fail||'no spot passed',c?C[c.ty][0]:'']);inst[ty]=null;return null}
+const s2={x:p.x,y:p.y,o:p.o,oz:p.oz,ob:p.ob,nt:p.nt,host:p.host,wet:p.wet,why:p.why,ty,ins:[],outs:[],alts:[],set:inst.k,fp:fpOf(ty,ist),res:resOf(ty),reg:t.REG[at(t,p.x,p.y)]};if(p.o)out++;if(p.oz)offz++;sites.push(s2);inst[ty]=s2;
+if(c)link(s2,c);for(const d of deps(ty,full,soap)){if(Array.isArray(d)){if(full){for(const a of d)build(a,s2,inst)}else{const ex=d.find(a=>inst[a]);build(ex||d[0],s2,inst);s2.alts.push(d)}}else build(d,s2,inst)}return s2}
+const insts=[];for(let k=0;k<nS;k++){const inst={k:k+1};insts.push(inst);for(const e of ends){const s2=build(e,null,inst);if(s2)endSites.push(s2)}}
+endSites=[...new Set(endSites)];
+const gone=new Set();let changed=true;while(changed){changed=false;for(const s2 of sites){if(gone.has(s2))continue;let miss='';for(const d of deps(s2.ty,full,soap)){const okd=Array.isArray(d)?s2.ins.some(x=>!gone.has(x)&&d.includes(x.ty)):s2.ins.some(x=>!gone.has(x)&&x.ty==d);if(!okd){miss=Array.isArray(d)?d.map(x=>C[x][0]).join(' or '):C[d][0];break}}
+const used=endSites.includes(s2)||s2.outs.some(x=>!gone.has(x));if(miss||!used){gone.add(s2);changed=true;fails.push([s2.ty,s2.set,miss?'its '+miss+' is missing':'nothing left to supply','',1])}}}
+if(gone.size){sites=sites.filter(x=>!gone.has(x));links=links.filter(([a,b])=>!gone.has(a)&&!gone.has(b));endSites=endSites.filter(x=>!gone.has(x));for(const s2 of sites){s2.ins=s2.ins.filter(x=>!gone.has(x));s2.outs=s2.outs.filter(x=>!gone.has(x))}}
+for(const s2 of endSites){let bd=1e9;for(const p of towns){const d=Math.hypot(p.x-s2.x,p.y-s2.y);if(d<bd){bd=d;s2.sellTo=p}}if(s2.host)s2.sellTo=s2.host;if(s2.sellTo)s2.sellTo.buys.push(s2)}
+SECS=secs;
+ts=[];for(const ex of [0,S]){let b=null,bs=1e9;for(let q=0;q<80;q++){const y=E+R()*(S-2*E),k=at(t,ex==0?0.05:S-0.05,y);if(t.W[k])continue;if(t.SL[k]<bs){bs=t.SL[k];b={x:ex,y}}}if(b)ts.push(b)}
+const N=120,cs=S/N,mk=new Uint8Array(N*N);
+for(const p of towns.concat(sites)){const i0=Math.max(0,Math.floor((p.x-1)/cs)),i1=Math.min(N-1,Math.floor((p.x+1)/cs)),j0=Math.max(0,Math.floor((p.y-1)/cs)),j1=Math.min(N-1,Math.floor((p.y+1)/cs));for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const cx=(i+0.5)*cs,cy=(j+0.5)*cs;if((cx-p.x)**2+(cy-p.y)**2<=1)mk[i*N+j]=1}}
+let open=0;for(let i=0;i<N*N;i++)if(!mk[i])open++;
+const sc=[0,0,0];for(const p of towns)sc[p.st]++;const outS=towns.filter(p=>p.os).length,capd=towns.filter(p=>p.cap<p.want).length;
+$('mT').textContent=towns.length+' / '+nT;$('mTs').textContent=(towns.length<nT?'some did not fit. ':'')+sc.map((n,i)=>n?n+' '+SZ[i][0].toLowerCase()+(n>1?(i==2?'ies':'s'):''):'').filter(x=>x).join(', ').replace('citys','cities')+(capd?', '+capd+' smaller than asked (ground)':'')+(outS?', '+outS+' outside their sector':'');
+$('mI').textContent=sites.length;$('mIs').textContent=shared+' shared links'+(out?', '+out+' outside band':'')+(offz?', '+offz+' outside their zone':'')+(fails.length?', missing industries listed on the map':'');
+let sd=0;for(const [a,b] of links)sd+=Math.hypot(a.x-b.x,a.y-b.y);const d=links.length?sd/links.length:0;
+$('mD').textContent=d.toFixed(1)+' km';$('mDs').textContent='about '+Math.round(d*1.4/40.2*60)+'–'+Math.round(d*1.4/24.1*60)+' min a trip';
+$('mO').textContent=Math.round(open/(N*N)*100)+'%';
+const cnt={};for(const s2 of sites)cnt[s2.ty]=(cnt[s2.ty]||0)+1;
+$('list').textContent=sites.length?'On this map: '+Object.keys(C).filter(k=>cnt[k]).map(k=>C[k][0]+' ×'+cnt[k]).join(' · ')+(soap&&!full?'. Soap Works needs Tallow, which only cattle (and sheep) give, so the Cannery takes Cattle here.':''):'No chains selected.';
+const fmap={};for(const [ty,k,w,cu,cas] of fails)fmap[k+'|'+ty]=cas?'removed: '+w:'no spot passed, most often '+w;
+const chosen=new Set([...document.querySelectorAll('#chains input[data-k]')].filter(b=>b.checked).map(b=>b.dataset.k));
+const live=(k,ty)=>sites.some(z=>z.set==k&&z.ty==ty);const miss=[];
+for(let k=1;k<=nS;k++){const seen=new Set();for(const e of ends){const rows=[];const walk=(ty,dep,real)=>{if(seen.has(ty))return;seen.add(ty);const ok2=live(k,ty);if(!ok2)rows.push([dep,C[ty][0]+(dep==0?(chosen.has(e)?' (selected)':' (added for growth)'):''),fmap[k+'|'+ty]||(real?'not placed: its customer is missing':'not placed: its customer is missing')]);for(const d of deps(ty,full,soap)){if(Array.isArray(d)){const lv=d.find(a=>live(k,a));walk(lv||d[0],dep+1,ok2&&!!lv)}else walk(d,dep+1,ok2)}};walk(e,0,true);if(rows.length)miss.push([k,ENAME[e]||C[e][0],rows])}}
+const unmet=needs().filter(([cat,,need])=>{const hv=goodsOf(new Set(sites.map(z=>z.ty)));return (hv[cat]?hv[cat].size:0)<need});
+const nf=$('nofit');nf.innerHTML='';const nmiss=miss.reduce((a,m)=>a+m[2].length,0);nf.style.display=nmiss||unmet.length?'block':'none';
+$('nofit2').textContent='';if(nmiss||unmet.length){const h=document.createElement('div');h.style.fontWeight='500';h.textContent='Missing from this map ('+nmiss+')';nf.appendChild(h);let shown=0;const full=[];for(const [k,en,rows] of miss)full.push(en+(nS>1?' (set '+k+')':'')+': '+rows.map(r=>r[1]+' – '+r[2]).join('; '));$('nofit2').textContent=full.length?'Missing, in full: '+full.join(' | '):'';for(const [k,en,rows] of miss){if(shown>16){const mo=document.createElement('div');mo.style.marginTop='3px';mo.textContent='…more listed in full under the map';nf.appendChild(mo);break}shown+=rows.length+1;const d=document.createElement('div');d.style.marginTop='3px';d.style.fontWeight='500';d.textContent=en+(nS>1?', set '+k:'');nf.appendChild(d);for(const [dep,nm,why] of rows){const r=document.createElement('div');r.style.paddingLeft=(8+dep*10)+'px';r.textContent=nm+': '+why;nf.appendChild(r)}}
+if(unmet.length){const u=document.createElement('div');u.style.marginTop='3px';u.style.fontWeight='500';u.textContent='Growth needs not met: '+unmet.map(x=>x[1]).join(', ');nf.appendChild(u)}}
+const have=goodsOf(new Set(Object.keys(cnt)));
+$('cov').innerHTML='';for(const [cat,name,need] of needs()){const g=have[cat]?[...have[cat]]:[],okk=g.length>=need,dv=document.createElement('div');const s1=document.createElement('span');s1.className=okk?'ok':'no';s1.innerHTML='<i class="ti '+(okk?'ti-check':'ti-x')+'" aria-hidden="true"></i> ';s1.appendChild(document.createTextNode(name+' '+Math.min(g.length,need)+' / '+need));const s3=document.createElement('span');s3.style.cssText='font-size:12px;color:var(--text-secondary)';s3.textContent=g.join(', ')||'none';dv.appendChild(s1);dv.appendChild(s3);$('cov').appendChild(dv)}
+render();
+}
+function profile(){
+const t=TER,S=size,cv=$('pf'),W=cv.clientWidth||640,Hh=180,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=Hh*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,Hh);
+const vert=$('pdir').value=='v',py=profY!=null?profY:+$('pfy').value/100*S,pxm=W/(S*1000),top=20,bot=Hh-22,avail=bot-top;let vx=+$('vx').value;const capV=avail/(t.R*pxm);let capped=false;if(vx>capV){vx=capV;capped=true}
+const hs=[],zs=[],ws=[];for(let i=0;i<W;i++){const u=(i+0.5)/W*S,k=vert?at(t,py,u):at(t,u,py);hs.push(t.H[k]);zs.push(t.Z[k]);ws.push(t.W[k])}
+const Y=h=>bot-h*pxm*vx;const zsel=+$('zs').value;
+for(let i=0;i<W;i++){const z=zs[i];let col=ws[i]==2?[66,128,190]:zsel&&z?ZC6[zsel==4?M4[z]:z]:[150,150,140];g.fillStyle='rgba('+col.join(',')+','+(ws[i]==2?0.9:0.55)+')';g.fillRect(i,Y(hs[i]),1,bot-Y(hs[i]))}
+g.strokeStyle='#2c2c2a';g.lineWidth=1.2;g.beginPath();for(let i=0;i<W;i++){i?g.lineTo(i+0.5,Y(hs[i])):g.moveTo(0.5,Y(hs[0]))}g.stroke();
+g.fillStyle='#2F6FB5';for(let i=0;i<W;i++)if(ws[i]==1)g.fillRect(i-1,Y(hs[i])-3,3,6);
+g.strokeStyle='rgba(0,0,0,.25)';g.beginPath();g.moveTo(0,bot+0.5);g.lineTo(W,bot+0.5);g.stroke();
+g.font='11px sans-serif';g.fillStyle='#555';g.textAlign='center';g.textBaseline='top';const st=S==4?1:S==16?4:8;for(let v=0;v<=S;v+=st){const x=Math.min(W-18,Math.max(18,v/S*W));g.fillText(v+' km',x,bot+5)}
+const mk=(arr,col,lab2)=>{for(const p of arr){const pa=vert?p.x:p.y,pb=vert?p.y:p.x;if(Math.abs(pa-py)>0.3*(S/4))continue;const i=Math.max(0,Math.min(W-1,Math.round(pb/S*W)));g.fillStyle=col;g.beginPath();g.moveTo(i,Y(hs[i])-3);g.lineTo(i-4,Y(hs[i])-11);g.lineTo(i+4,Y(hs[i])-11);g.fill();if(lab2){g.textBaseline='bottom';g.fillStyle='#333';g.fillText(lab2(p),i,Y(hs[i])-12)}}};
+mk(sites,'#D85A30',p=>C[p.ty][1]);mk(towns,'#534AB7',p=>p.name);
+g.setLineDash([3,4]);g.lineWidth=1;for(const [kk,lb] of [[t.kmx,'Map peak '],[t.kmn,'Map low ']]){const yy=Y(t.H[kk]);g.strokeStyle='rgba(60,60,60,.6)';g.beginPath();g.moveTo(0,yy);g.lineTo(W,yy);g.stroke();g.fillStyle='#444';g.textAlign='right';g.textBaseline='bottom';g.fillText(lb+Math.round(t.H[kk])+' m',W-6,yy-2)}g.setLineDash([]);
+const wedge=(gr,x0)=>{const len=Math.min(90,W*0.13),dy=Math.min(60,len*gr/100*vx),y0=top+68;g.strokeStyle='#777';g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+len,y0);g.lineTo(x0+len,y0-dy);g.closePath();g.fill();g.stroke();g.fillStyle='#444';g.textAlign='left';g.textBaseline='middle';g.fillText(gr+'%',x0+len+4,y0-dy/2)};
+g.textAlign='left';g.textBaseline='top';g.fillStyle='#444';g.fillText('Height '+(capped?'×'+vx.toFixed(1)+' (largest that fits)':vx==1?'at true scale':'×'+vx)+'; wedges show grades at this scale',6,4);
+wedge(2,8);wedge(4,8+Math.min(90,W*0.13)+34);wedge(6,8+2*(Math.min(90,W*0.13)+34));
+const cell=S*1000/W;let mxh=-1e9,mnh=1e9,steep=0,over=[0,0,0];const step=Math.max(1,Math.round(100/cell));for(let i=0;i<W;i++){if(ws[i]!=2){mxh=Math.max(mxh,hs[i]);mnh=Math.min(mnh,hs[i])}}
+for(let i=0;i+step<W;i++){const gr=Math.abs(hs[i+step]-hs[i])/(step*cell)*100;steep=Math.max(steep,gr);if(gr>2)over[0]++;if(gr>4)over[1]++;if(gr>6)over[2]++}const n=W-step;
+$('pfs').textContent=(vert?'South to north at '+py.toFixed(1)+' km east. ':'West to east at '+py.toFixed(1)+' km north. ')+'Along this line: highest '+Math.round(mxh)+' m, lowest '+Math.round(mnh)+' m, steepest 100 m stretch '+steep.toFixed(1)+'%. Ground steeper than 2%: '+Math.round(over[0]/n*100)+'% of the line; than 4%: '+Math.round(over[1]/n*100)+'%; than 6%: '+Math.round(over[2]/n*100)+'%. Map height range '+t.R+' m.';
+}
+let isoRot=45,isoDrag=null;
+function drawIso(){
+const el=$('isoc');$('isoctl').style.display=$('iso').checked?'flex':'none';if(!$('iso').checked){el.style.height='0px';el.width=1;el.height=1;return}
+const t=TER,S=size,W=el.clientWidth||640,M=120,cs=S/M,vx=+$('vx').value,az=isoRot*Math.PI/180,tl=+$('tilt').value*Math.PI/180,ca=Math.cos(az),sa=Math.sin(az),se=Math.sin(tl),ce=Math.cos(tl),sc=0.9*W/(S*1.4142);
+const hh=new Float32Array((M+1)*(M+1));for(let j=0;j<=M;j++)for(let i=0;i<=M;i++)hh[j*(M+1)+i]=t.H[at(t,Math.min(S-1e-6,i*cs),Math.min(S-1e-6,j*cs))];
+const rx=(x,y)=>(x-S/2)*ca-(y-S/2)*sa,ry=(x,y)=>(x-S/2)*sa+(y-S/2)*ca,sy0=(x,y,h)=>-ry(x,y)*se*sc-h/1000*vx*ce*sc;
+let ymin=1e9,ymax=-1e9;for(let j=0;j<=M;j+=3)for(let i=0;i<=M;i+=3){const v=sy0(i*cs,j*cs,hh[j*(M+1)+i]);ymin=Math.min(ymin,v);ymax=Math.max(ymax,v)}
+const top=40-ymin,Hh=Math.round(ymax-ymin+70);el.style.height=Hh+'px';const dpr=window.devicePixelRatio||1;el.width=W*dpr;el.height=Hh*dpr;const g=el.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,Hh);
+const P=(x,y,h)=>[W/2+rx(x,y)*sc,top+sy0(x,y,h)];
+const src=t.img.getContext('2d').getImageData(0,0,t.N,t.N).data,zsel=+$('zs').value&&$('zshow').checked,zc=zsel?(+$('zs').value==4?t.zi4:t.zi6).getContext('2d').getImageData(0,0,t.N,t.N).data:null;
+const ordq=new Int32Array(M*M),dq=new Float32Array(M*M);for(let j=0;j<M;j++)for(let i=0;i<M;i++){const q=j*M+i;ordq[q]=q;dq[q]=ry((i+0.5)*cs,(j+0.5)*cs)}ordq.sort((a,b)=>dq[b]-dq[a]);
+for(const q of ordq){const i=q%M,j=(q/M)|0,x0=i*cs,y0=j*cs,h00=hh[j*(M+1)+i],h10=hh[j*(M+1)+i+1],h01=hh[(j+1)*(M+1)+i],h11=hh[(j+1)*(M+1)+i+1];
+const ti=Math.min(t.N-1,Math.floor((i+0.5)/M*t.N)),tj=Math.min(t.N-1,Math.floor((j+0.5)/M*t.N)),o=((t.N-1-tj)*t.N+ti)*4;let c=[src[o],src[o+1],src[o+2]];if(zc&&zc[o+3]){c=c.map((v,qq)=>v*0.6+zc[o+qq]*0.4)}
+const a=P(x0,y0,h00),b=P(x0+cs,y0,h10),e=P(x0+cs,y0+cs,h11),f=P(x0,y0+cs,h01);g.fillStyle='rgb('+c.map(v=>Math.round(Math.min(255,v))).join(',')+')';g.strokeStyle=g.fillStyle;g.lineWidth=0.8;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(e[0],e[1]);g.lineTo(f[0],f[1]);g.closePath();g.fill();g.stroke()}
+g.strokeStyle='rgba(50,110,180,.9)';g.lineWidth=1.5;for(const kq of t.rivers){const dd=t.dn[kq];if(dd<0||t.W[dd]==2)continue;const ax=(kq%t.N+0.5)*t.cell,ay=(((kq/t.N)|0)+0.5)*t.cell,bx=(dd%t.N+0.5)*t.cell,by=(((dd/t.N)|0)+0.5)*t.cell;const p1=P(ax,ay,t.H[kq]+1),p2=P(bx,by,t.H[dd]+1);g.beginPath();g.moveTo(p1[0],p1[1]);g.lineTo(p2[0],p2[1]);g.stroke()}
+const pin=(x,y,col,r,lab2)=>{const h=t.H[at(t,x,y)],p0=P(x,y,h);g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=1;g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p0[0],p0[1]-10);g.stroke();g.fillStyle=col;g.beginPath();g.arc(p0[0],p0[1]-10,r,0,6.2832);g.fill();g.stroke();if(lab2){g.font='500 11px sans-serif';g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.9)';g.strokeText(lab2,p0[0],p0[1]-17);g.fillStyle='#1f1f1f';g.fillText(lab2,p0[0],p0[1]-17)}};
+const ord=[...sites,...towns].sort((a,b)=>ry(b.x,b.y)-ry(a.x,a.y));for(const p of ord){if(p.isTown)pin(p.x,p.y,'#7F77DD',5,p.name);else pin(p.x,p.y,COL[C[p.ty][2]],3.5,'')}
+const nx=P(S/2+S*0.07*sa,S/2+S*0.07*ca,0);
+g.font='12px sans-serif';g.textAlign='left';g.fillStyle='#444';const dirs=['north','north-east','east','south-east','south','south-west','west','north-west'];g.fillText('3D still: looking '+dirs[Math.round(((isoRot%360)+360)%360/45)%8]+', tilt '+$('tilt').value+'°, height ×'+vx+'. Highest '+Math.round(t.H[t.kmx])+' m, lowest '+Math.round(t.H[t.kmn])+' m. Drag sideways to turn.',8,16);
+}
+function render(){
+const t=TER,S=size,T=+$('tt').value,I=+$('ii').value/1000,zsel=+$('zs').value;
+const cv=$('cv'),W=cv.clientWidth||640,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=W*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+const z=view.z,k=W/S*z,X=x=>(x-view.x)*k,Y=y=>(S-y-view.y)*k;
+const sw=t.N/z,sx=view.x/S*t.N,sy=view.y/S*t.N;g.imageSmoothingEnabled=true;g.drawImage(t.img,sx,sy,sw,sw,0,0,W,W);
+if(zsel&&$('zshow').checked){g.globalAlpha=0.42;g.imageSmoothingEnabled=false;g.drawImage(zsel==4?t.zi4:t.zi6,sx,sy,sw,sw,0,0,W,W);g.globalAlpha=1;g.imageSmoothingEnabled=true}
+g.lineCap='round';g.lineJoin='round';g.strokeStyle='rgba(50,110,180,.95)';
+for(const kq of t.rivers){const d=t.dn[kq];if(d<0||t.W[d]==2&&t.W[kq]==2)continue;const ax=(kq%t.N+0.5)*t.cell,ay=(((kq/t.N)|0)+0.5)*t.cell,bx=(d%t.N+0.5)*t.cell,by=(((d/t.N)|0)+0.5)*t.cell;g.strokeStyle=t.FW[kq]?'rgba(150,215,240,.98)':'rgba(50,110,180,.95)';g.lineWidth=Math.max(t.FW[kq]?2.2:1.5,Math.min(0.09,0.012*Math.sqrt(t.acc[kq]/t.thr))*k);g.beginPath();g.moveTo(X(ax),Y(ay));g.lineTo(X(bx),Y(by));g.stroke()}
+const step=S==4?1:(S==16?2:4);g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=1;
+for(let v=step;v<S;v+=step){g.beginPath();g.moveTo(X(v),0);g.lineTo(X(v),W);g.moveTo(0,Y(v));g.lineTo(W,Y(v));g.stroke()}
+if(BOX.length){g.setLineDash([2,6]);g.strokeStyle='rgba(216,90,48,.45)';g.lineWidth=1.5;for(const [x0,y0,s0] of BOX)g.strokeRect(X(x0)+2,Y(y0+s0)+2,s0*k-4,s0*k-4);g.setLineDash([])}
+if(SECS.length){g.setLineDash([8,6]);g.strokeStyle='rgba(83,74,183,.35)';g.lineWidth=1;for(const [x0,y0,s0] of SECS){g.strokeRect(X(x0),Y(y0+s0),s0*k,s0*k)}g.setLineDash([])}
+g.strokeStyle='rgba(40,40,40,.65)';g.lineWidth=1.2;for(const [a,b] of links){g.beginPath();g.moveTo(X(a.x),Y(a.y));g.lineTo(X(b.x),Y(b.y));g.stroke()}
+g.setLineDash([4,3]);g.strokeStyle='rgba(83,74,183,.95)';for(const s of endSites)if(s.sellTo){g.beginPath();g.moveTo(X(s.x),Y(s.y));g.lineTo(X(s.sellTo.x),Y(s.sellTo.y));g.stroke()}g.setLineDash([]);
+if($('rings').checked){g.setLineDash([3,3]);g.strokeStyle='rgba(83,74,183,.8)';for(const p of towns){g.beginPath();g.arc(X(p.x),Y(p.y),Math.max(T/2,p.rs)*k,0,6.2832);g.stroke()}g.strokeStyle='rgba(40,40,40,.6)';for(const p of sites){g.beginPath();g.arc(X(p.x),Y(p.y),(p.res+I/2)*k,0,6.2832);g.stroke()}g.setLineDash([])}
+g.textAlign='center';g.textBaseline='middle';
+function lab(txt,x,y){g.font='500 12px sans-serif';g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.9)';g.strokeText(txt,x,y);g.fillStyle='#1f1f1f';g.fillText(txt,x,y)}
+const maxv=$('maxv').checked,coreM=+$('sfp').value;for(const p of towns){const r=Math.max(3,(maxv?SZ[p.cap][1]/2:p.r)*k),rr=maxv?0:p.rs*k;p.pr=Math.max(r,rr);if(rr>r+1){g.setLineDash([5,4]);g.strokeStyle='#534AB7';g.lineWidth=1.2;g.beginPath();g.arc(X(p.x),Y(p.y),rr,0,6.2832);g.stroke();g.setLineDash([])}
+if(coreM){g.fillStyle='rgba(127,119,221,.28)';g.beginPath();g.arc(X(p.x),Y(p.y),r,0,6.2832);g.fill();g.strokeStyle='rgba(60,52,137,.5)';g.lineWidth=1;g.stroke();const cr=Math.max(3,(maxv?CORE[p.cap]:CORE[p.st])/2*k),ck=maxv?0:(p.coreRs||0)*k;if(ck>cr+1){g.setLineDash([3,3]);g.strokeStyle='#26215C';g.beginPath();g.arc(X(p.x),Y(p.y),ck,0,6.2832);g.stroke();g.setLineDash([])}g.fillStyle='rgba(83,74,183,.95)';g.beginPath();g.arc(X(p.x),Y(p.y),cr,0,6.2832);g.fill();g.strokeStyle='#26215C';g.stroke()}else{g.fillStyle='rgba(127,119,221,.9)';g.beginPath();g.arc(X(p.x),Y(p.y),r,0,6.2832);g.fill();g.strokeStyle='#3C3489';g.lineWidth=1;g.stroke()}if(p.pr>=8)lab(p.name,X(p.x),Y(p.y)-p.pr-9)}
+for(const p of sites){if(inTown(p.ty)&&p.host){const lot=Math.max(8,0.06*k),sz=Math.max(5,BIN[+$('ist').value]*k);g.setLineDash([2,2]);g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(X(p.x)-lot/2,Y(p.y)-lot/2,lot,lot);g.setLineDash([]);g.fillStyle=COL[1];g.strokeStyle='#fff';g.lineWidth=1.5;g.fillRect(X(p.x)-sz/2,Y(p.y)-sz/2,sz,sz);g.strokeRect(X(p.x)-sz/2,Y(p.y)-sz/2,sz,sz);p.r=lot/2+2;if(sz>=11){g.fillStyle='#fff';g.font='500 10px sans-serif';g.textAlign='center';g.fillText(C[p.ty][1],X(p.x),Y(p.y))}continue}
+const fland=+$('fpm').value&&C[p.ty][2]==2?+$('ff').value/1000:0;if(fland>p.fp){g.fillStyle='rgba(239,159,39,.18)';g.strokeStyle='rgba(133,79,11,.5)';g.setLineDash([2,3]);g.lineWidth=1;g.beginPath();g.arc(X(p.x),Y(p.y),fland/2*k,0,6.2832);g.fill();g.stroke();g.setLineDash([])}
+const big=C[p.ty][2]==2&&p.fp>0.3,r=Math.max(2.5,p.fp/2*k),rr=p.res*k;p.r=big?Math.max(4,0.08*k):r;if(rr>r+1){g.setLineDash([4,3]);g.strokeStyle='rgba(60,60,60,.7)';g.lineWidth=1;g.beginPath();g.arc(X(p.x),Y(p.y),rr,0,6.2832);g.stroke();g.setLineDash([])}
+if(big){g.fillStyle='rgba(186,117,23,.28)';g.beginPath();g.arc(X(p.x),Y(p.y),r,0,6.2832);g.fill();g.strokeStyle='rgba(133,79,11,.8)';g.lineWidth=1;g.stroke()}
+const rd=big?p.r:r;g.fillStyle=COL[C[p.ty][2]];g.beginPath();g.arc(X(p.x),Y(p.y),rd,0,6.2832);g.fill();g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=1;g.stroke();
+if(p.o||p.oz){g.strokeStyle=p.oz?'#A32D2D':'#D85A30';g.lineWidth=1.5;if(p.oz)g.setLineDash([2,2]);g.beginPath();g.arc(X(p.x),Y(p.y),rd+3,0,6.2832);g.stroke();g.setLineDash([]);g.lineWidth=1}
+if(rd>=11){g.fillStyle='#fff';g.font='500 11px sans-serif';g.fillText(C[p.ty][1],X(p.x),Y(p.y))}
+if(rd>=7||big&&r>=20)lab(C[p.ty][0],X(p.x),Y(p.y)+rd+9)}
+g.fillStyle='#444';for(const p of ts){const s=Math.max(6,0.15*k);g.fillRect(X(p.x)-(p.x>0?s:0),Y(p.y)-s/2,s,s)}
+const kmPx=k,cand=[0.1,0.25,0.5,1,2,4,8];let bar=cand.find(c=>c*kmPx>=60)||8;g.fillStyle='rgba(255,255,255,.85)';g.fillRect(6,W-26,bar*kmPx+64,20);g.strokeStyle='#222';g.fillStyle='#222';g.lineWidth=2;g.beginPath();g.moveTo(12,W-16);g.lineTo(12+bar*kmPx,W-16);g.stroke();g.textAlign='left';g.font='12px sans-serif';g.fillText((bar<1?bar*1000+' m':bar+' km'),16+bar*kmPx,W-16);g.lineWidth=1;
+const pyl=profY!=null?profY:+$('pfy').value/100*S,vert=$('pdir').value=='v';g.setLineDash([6,4]);g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2.5;g.beginPath();if(vert){g.moveTo(X(pyl),0);g.lineTo(X(pyl),W)}else{g.moveTo(0,Y(pyl));g.lineTo(W,Y(pyl))}g.stroke();g.strokeStyle='rgba(30,30,30,.8)';g.lineWidth=1;g.stroke();g.setLineDash([]);
+for(const [kk,up,lb] of [[t.kmx,1,'Peak '],[t.kmn,0,'Low ']]){const x=(kk%t.N+0.5)*t.cell,y=(((kk/t.N)|0)+0.5)*t.cell,px=X(x),py2=Y(y);g.fillStyle=up?'#412402':'#042C53';g.beginPath();if(up){g.moveTo(px,py2-7);g.lineTo(px-6,py2+4);g.lineTo(px+6,py2+4)}else{g.moveTo(px,py2+7);g.lineTo(px-6,py2-4);g.lineTo(px+6,py2-4)}g.closePath();g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();g.textAlign='center';lab(lb+Math.round(t.H[kk])+' m',Math.max(40,Math.min(W-40,px)),Math.max(10,Math.min(W-10,up?py2-15:py2+15)))}
+$('zv').textContent='×'+(Math.round(z*10)/10);profile();drawIso();
+}
+function clampV(){const S=size,span=S/view.z;view.x=Math.max(0,Math.min(S-span,view.x));view.y=Math.max(0,Math.min(S-span,view.y))}
+function zoomAt(f,px,py){const W=$('cv').clientWidth,S=size,k=W/S*view.z,wx=view.x+px/k,wy=view.y+py/k;view.z=Math.max(1,Math.min(16,view.z*f));const k2=W/S*view.z;view.x=wx-px/k2;view.y=wy-py/k2;clampV();render()}
+const cv=$('cv');
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.25:0.8,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:0};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4){const r=cv.getBoundingClientRect(),k=r.width/size*view.z;profY=$('pdir').value=='v'?Math.max(0,Math.min(size,view.x+(e.clientX-r.left)/k)):Math.max(0,Math.min(size,size-(view.y+(e.clientY-r.top)/k)));$('pfy').value=Math.round(profY/size*100);$('pfyV').textContent=profY.toFixed(1)+' km';render()}drag=null;cv.style.cursor='grab'});
+const HINT='Hover over the map for ground height, slope and zone, or over a site to see what it trades with.';
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),W=r.width,S=size,k=W/S*view.z;
+if(drag){view.x=drag.vx-(e.clientX-drag.x)/k;view.y=drag.vy-(e.clientY-drag.y)/k;clampV();render();return}
+if(!TER)return;const px=e.clientX-r.left,py=e.clientY-r.top;let best=null,bd=1e9;
+for(const p of sites){const d=Math.hypot((p.x-view.x)*k-px,(S-p.y-view.y)*k-py);const lim=Math.max(10,(p.r||4)+3);if(d<=lim&&d<bd){bd=d;best=p}}
+if(!best)for(const p of towns){const d=Math.hypot((p.x-view.x)*k-px,(S-p.y-view.y)*k-py);const lim=Math.max(10,(p.pr||4)+3);if(d<=lim&&d<bd){bd=d;best=p}}
+const gx=view.x+px/k,gy=S-(view.y+py/k),gk=at(TER,gx,gy),zt=+$('zs').value&&TER.Z[gk]?', '+zoneName(TER.Z[gk]):'',gtxt='Ground '+Math.round(TER.H[gk])+' m, slope '+TER.SL[gk].toFixed(1)+'%'+(TER.W[gk]==2?', lake':TER.W[gk]==1?(TER.FW[gk]?', fast river':', river'):'')+', '+(TER.RG[gk]<0.25?'plains':TER.RG[gk]>0.75?'mountains':'hills')+zt;
+if(!best){showInfo(gtxt+'.');return}
+if(best.isTown){showInfo(best.name+(best.pre?' (placed first so the map has a '+SZ[best.cap][0]+')':'')+(best.graded?'. No natural ground for a '+SZ[best.cap][0]+' on this map: the generator would grade a basin here (suggestion)':'')+(best.os?' (placed outside its sector: no room in it)':'')+'. The ground allows up to a '+SZ[best.cap][0]+(best.cap<2?' (too rough or wet for a '+SZ[best.cap+1][0]+')':'')+(best.want>best.st?'; asked to start as a '+SZ[best.want][0]:'')+' ('+Math.round(best.r*2000)+' m across'+(best.rs>best.r?', '+Math.round(best.rs*2000)+' m kept clear':'')+(+$('sfp').value?'; core buildings '+Math.round((best.core||0)*2000)+' m, '+Math.round((best.coreRs||0)*2000)+' m kept for them, houses outside the core move for track':'')+'; industries here '+sites.filter(z=>z.host===best).length+' of '+HCAP[best.cap]+'): buys '+(best.buys.length?best.buys.map(s=>C[s.ty][4]+' from the '+C[s.ty][0]).join('; '):'nothing from these chains yet')+'. '+gtxt+'.');return}
+const c=C[best.ty],ins=[...new Set(best.ins.map(s=>C[s.ty][0]))],outs=[...new Set(best.outs.map(s=>C[s.ty][0]))],ist=+$('ist').value,parts=[c[0]+' (set '+best.set+') makes '+c[4]];
+parts.push((C[best.ty][2]==2&&!+$('fpm').value?'farm or ranch, ':STN[ist]+', ')+Math.round(best.fp*1000)+' m across'+(best.res*2>best.fp+0.001?', '+Math.round(best.res*2000)+' m kept clear':''));
+const zl=zlabel(best.ty);if(zl)parts.push(best.oz?'belongs in '+zl+', but no spot there passed (most often: '+(best.why||'nothing in reach')+')':'sits in its zone ('+zl+')');
+if(ins.length)parts.push('supplied by '+ins.join(', '));for(const a of best.alts){const alt=a.map(x=>C[x][0]);parts.push('one of '+alt.join(' / ')+' is enough')}
+if(outs.length)parts.push('supplies '+outs.join(', '));if(best.sellTo)parts.push('sells to '+best.sellTo.name);if(best.host)parts.push(inTown(best.ty)?'in '+best.host.name+' on a fixed 60 m lot (building '+Math.round(BIN[ist]*1000)+' m at '+STN[ist]+'), no platform of its own: inputs and outputs go through the town\'s depots':'at the edge of '+best.host.name+', with its own platform, outside the town\'s growth ground');else if(best.nt)parts.push('meant to sit '+(REL[best.ty]=='in'?'in':'at the edge of')+' a settlement, but none had room that is not on a supplier or customer\'s doorstep');if(best.ob)parts.push('outside its set\'s quarter of the map');
+if(best.ty=='SW'||best.ty=='LC'){const o2=best.ty=='SW'?best.ins.find(x=>x.ty=='LC'):best.outs.find(x=>x.ty=='SW');if(o2)parts.push(o2.reg==best.reg?'same bank as the '+C[o2.ty][0]+', no bridge needed':'across water from the '+C[o2.ty][0]+' (a bridge would be needed)')}
+if(WET[best.ty])parts.push(best.wet==2?'by fast water':best.wet==1?(best.ty=='ST'?'by slow water (no fast water in reach)':'by water'):'no water spot found');
+if(best.o){const cu=best.outs[0];parts.push('placed outside the band'+(cu?' ('+(Math.max(1.2,+$('lo').value*size)).toFixed(1)+'–'+(Math.max(+$('hi').value,+$('lo').value+0.05)*size).toFixed(1)+' km from the '+C[cu.ty][0]+')':'')+': no spot in the band passed, most often '+(best.why||'unknown'))}
+parts.push(gtxt);
+showInfo(parts.join('. ')+'.')});
+cv.addEventListener('pointerleave',()=>{if(!drag)showInfo('')});
+$('zin').onclick=()=>{const W=cv.clientWidth;zoomAt(1.5,W/2,W/2)};$('zout').onclick=()=>{const W=cv.clientWidth;zoomAt(1/1.5,W/2,W/2)};$('zres').onclick=()=>{view={z:1,x:0,y:0};render()};
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');size=+b.dataset.s;const d=DEF[size];$('towns').value=d[0];$('sets').value=d[1];$('riv').value=d[2];$('lak').value=d[3];hdef();view={z:1,x:0,y:0};gen()});
+$('preset').onchange=()=>{const v=$('preset').value;if(v!='c')setPreset(+v);gen()};
+$('chains').addEventListener('change',e=>{const g=e.target.dataset.g;if(g!==undefined){for(const k of GROUPS[+g][1])document.querySelector('#chains input[data-k="'+k+'"]').checked=e.target.checked}syncGroups();$('preset').value='c';gen()});
+['rings','cover','zs','mix','res','var','sect','spread','ist','fshape','trel','xs','fpm','mlay','sfp','mbias'].forEach(i=>$(i).onchange=gen);['lvl','hset'].forEach(i=>$(i).onchange=()=>{hdef();gen()});['maxv','iso','pdir'].forEach(i=>$(i).onchange=render);$('rot').oninput=()=>{isoRot=+$('rot').value;readouts();drawIso()};$('tilt').oninput=()=>{readouts();drawIso()};
+const ic=$('isoc');ic.addEventListener('pointerdown',e=>{isoDrag={x:e.clientX,r:isoRot};ic.setPointerCapture(e.pointerId)});ic.addEventListener('pointermove',e=>{if(!isoDrag)return;isoRot=((isoDrag.r+(e.clientX-isoDrag.x)*0.6)%360+360)%360;$('rot').value=Math.round(isoRot/15)*15;$('rotV').textContent=Math.round(isoRot)+'°';drawIso()});ic.addEventListener('pointerup',()=>{isoDrag=null});$('vx').onchange=render;$('pfy').oninput=()=>{profY=null;readouts();render()};
+$('zshow').onchange=render;
+['towns','sets','tt','ti','ii','lo','hi','ff','riv','lak','same','hr','pl','mt','lsz'].forEach(i=>$(i).oninput=gen);
+$('rmap').onclick=()=>{tseed++;gen()};$('rlay').onclick=()=>{pseed++;gen()};$('rboth').onclick=()=>{tseed++;pseed++;gen()};
+window.addEventListener('resize',render);
+function showInfo(x){const e=$('info');e.textContent=x;e.style.display=x?'block':'none'}
+hdef();gen();
+</script>

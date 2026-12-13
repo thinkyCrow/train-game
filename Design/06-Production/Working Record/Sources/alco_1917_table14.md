@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-03
+---
+
 # ALCo Locomotive Hand-Book (1917), Table No. 14 – Speed factors (p. 24)
 
 Transcribed 2026-12-03 from the user-supplied Google Books scan (locomotivehandb00incgoog.pdf, PDF page 33). Heading: "Figures in tractive power tables are calculated for a piston speed of 250 feet per minute. For other speeds multiply by factors below."

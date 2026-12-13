@@ -1,8 +1,10 @@
 ---
 type: reference
 status: active
+stage: concept
+solo-essential: false
 tags: [gdd/reference]
-created:
+created: 2026-11-26
 ---
 
 # Examples and References
@@ -30,4 +32,4 @@ Links gathered from public search results. Pages move around, so if one is dead,
 - How they handle "not decided yet"
 - Which sections are really spreadsheets in disguise
 
-Back to [[Game Projects/Railroad Game/00-Index/00 Home|00 Home]].
+Back to [[00-Index/00 Home|00 Home]].

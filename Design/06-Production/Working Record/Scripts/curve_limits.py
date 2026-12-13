@@ -50,7 +50,7 @@ def rod(n,L,blind,lmd):
 def geared(adv,wb):
     if adv: return adv,adv/RATIO_GEARED,'e (Lima printed advised)'
     a=2.6*wb; return a,a/RATIO_GEARED,'e (2.6 × total wheelbase)'
-r5=lambda x:int(round(x))
+r5=lambda x:int(math.floor(round(x,6)+0.5))   # exact halves round up (decided 2026-12-09)
 def deg(r): return f"{5729.6/r:.0f}°"
 if __name__=='__main__':
     print("| Engine | Rule | Advised | Practicable |\n|---|---|---|---|")

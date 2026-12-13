@@ -1,4 +1,5 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
+// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
 
 using UnrealBuildTool;
 
@@ -24,20 +25,7 @@ public class RailroadGame : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 
 		PublicIncludePaths.AddRange(new string[] {
-			"RailroadGame",
-			"RailroadGame/Variant_Platforming",
-			"RailroadGame/Variant_Platforming/Animation",
-			"RailroadGame/Variant_Combat",
-			"RailroadGame/Variant_Combat/AI",
-			"RailroadGame/Variant_Combat/Animation",
-			"RailroadGame/Variant_Combat/Gameplay",
-			"RailroadGame/Variant_Combat/Interfaces",
-			"RailroadGame/Variant_Combat/UI",
-			"RailroadGame/Variant_SideScrolling",
-			"RailroadGame/Variant_SideScrolling/AI",
-			"RailroadGame/Variant_SideScrolling/Gameplay",
-			"RailroadGame/Variant_SideScrolling/Interfaces",
-			"RailroadGame/Variant_SideScrolling/UI"
+			"RailroadGame"
 		});
 
 		// Uncomment if you are using Slate UI

@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-05
+---
+
 # D&RGW Official Roster No. 11, 1 April 1923 (user's PDF, 162 pages, text layer usable)
 Narrow-gauge pages (PDF): locomotives 93-94; passenger cars 104-106; freight cars 110; work equipment 117-118; Rio Grande Southern locomotives 124, passenger 125, freight 126. READ SO FAR: freight p. 110 (text layer) and passenger pp. 104-105 (text layer, partly garbled). NOT YET READ: 93-94, 106, 117-118, 124-126. Weights are 1923 averages (after air brakes, rebuilds), not as-built.
 

@@ -14,6 +14,8 @@ Thumbs.db
 /Design/.copilot/
 /Design/.obsidian/.copilot/
 /Design/**/model-catalog-cache.json
+/Design/06-Production/Version History/*
+!/Design/06-Production/Version History/Version History.md
 
 # IDE files
 /Game/RailroadGame/.vs/
@@ -49,10 +51,6 @@ Thumbs.db
 /Game/RailroadGame/**/*.app
 /Game/RailroadGame/**/*.ipa
 
-# Source art (remove these two lines if you want source art backed up)
-/Game/RailroadGame/SourceArt/**/*.png
-/Game/RailroadGame/SourceArt/**/*.tga
-
 # Binaries
 /Game/RailroadGame/Binaries/*
 /Game/RailroadGame/Plugins/**/Binaries/*
@@ -70,3 +68,7 @@ Thumbs.db
 /Game/RailroadGame/Intermediate/*
 /Game/RailroadGame/Plugins/**/Intermediate/*
 /Game/RailroadGame/DerivedDataCache/*
+
+# Python cache files
+__pycache__/
+*.pyc

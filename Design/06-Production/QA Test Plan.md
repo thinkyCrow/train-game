@@ -4,10 +4,12 @@ status: draft
 stage: production
 solo-essential: false
 tags: [gdd/production, gdd/qa]
-created:
+created: 2026-11-26
 ---
 
 # QA Test Plan
+
+> **Not started** (marked 2026-12-09; Audit, T-05). The headings and prompts below are the vault's stock template and have not been filled in for this game.
 
 ## Test scope
 Platforms, builds, languages, input devices.
@@ -43,6 +45,6 @@ Run before every build that goes to testers.
 Where and how bugs are filed. Required fields: build, steps, expected, actual, evidence.
 
 ## Exit criteria for each milestone
-Tie to [[Game Projects/Railroad Game/06-Production/Scope and Roadmap|Scope and Roadmap]].
+Tie to [[06-Production/Scope and Roadmap|Scope and Roadmap]].
 
-Related: [[Game Projects/Railroad Game/06-Production/Release Checklist|Release Checklist]], [[Game Projects/Railroad Game/02-Design/Accessibility|Accessibility]]
+Related: [[06-Production/Release Checklist|Release Checklist]], [[02-Design/Accessibility|Accessibility]]

@@ -1,29 +1,40 @@
 ---
 type: experiment
 status: planned
-date: {{date}}
+stage: prototype
+solo-essential: true
+build:
 timebox:
-tags: [gdd/prototype]
+tags: [gdd/production, gdd/prototype]
+created: {{date}}
 ---
 
-# Experiment: {{title}}
+# {{title}}
+
+Saved in `06-Production/Experiments/` as `YYYY-MM-DD Subject`. Add a row for it to the [[06-Production/Prototype Log|Prototype Log]].
 
 ## Question
-One clear question. (Example: "Is the grapple fun without a cooldown?")
+One clear question, written before building.
 
-## Hypothesis
+## Passes when
+Decided before building.
 
-## Success criteria
-Decide *before* building.
+| Check | Passes when | Result |
+|---|---|---|
 
 ## Build plan
-Smallest thing that answers the question. Time-box:
+The smallest build that answers the question, what it leaves out, and the time box.
 
 ## Results
 What happened, with evidence (clips, numbers, tester quotes).
 
+## Where the docs and the build disagreed
+One line each: the note and heading, and what the build showed. Each one is flagged to the user, then the doc is updated or the feature is cut.
+
 ## Conclusion
-Keep / change / kill.
+Keep, change or cut.
 
 ## Follow-ups
-Link updates to [[Game Projects/Railroad Game/06-Production/Risk Register|Risk Register]], [[Game Projects/Railroad Game/06-Production/Decision Log|Decision Log]], [[Game Projects/Railroad Game/06-Production/Prototype Log|Prototype Log]].
+- Decisions: a row each in the [[06-Production/Decision Log|Decision Log]].
+- Risks: the [[06-Production/Risk Register|Risk Register]].
+- Result and decision: this experiment's row in the [[06-Production/Prototype Log|Prototype Log]].

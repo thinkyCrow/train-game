@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-03
+---
+
 # Lima Shay gear and speed data – "Gear/Speed Data for Standard Built Shay Locomotives"
 Source: https://www.shaylocomotives.com/ShayGears.htm (user-found, 2026-12-03). The page names no original document. Its tractive power figures match Lima's 1921 catalogue S-3 (e.g. 70-3: 30,350 lb), and the speed columns check against our dimensions (36-2 at 14 mph works out to 554 ft/min; the table gives 555). The speed columns cannot be checked against a Lima document we hold.
 Page notes: not all special gear sets are shown; "Max. Ps. RPM = Speed of Motor Pistons" (despite "RPM", the values are piston speed in ft/min: every row agrees with its own mph limit read that way); "Engine H.P. is based on maximum piston speed for Standard Gear Ratio"; "Boiler H.P. is based on steam consumption at maximum piston speed" (steam the cylinders use, not boiler capacity). No explanation of the speed limit column is given.

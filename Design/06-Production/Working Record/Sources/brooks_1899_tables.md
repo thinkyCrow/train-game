@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-02
+---
+
 # Brooks Locomotive Works, Dunkirk N.Y. – catalogue of simple and compound locomotives (1899)
 Source: user's 42-page PDF of page pictures (photo page followed by its specification page). Six 3 ft 0 in gauge engines transcribed; the other spec pages in the PDF are standard gauge and were not transcribed.
 "Tons fuel" taken as short tons (2,000 lb) – not stated. Tender weight is "average weight in working order" (loaded).

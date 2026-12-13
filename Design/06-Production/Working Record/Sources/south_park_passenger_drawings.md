@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-06
+---
+
 # South Park passenger car drawings and seating (references)
 
 Gathered 2026-12-06 (Freight cars chat). The drawings themselves could not be saved from here (the workspace cannot download from these sites); the user may save them into Sources. References:

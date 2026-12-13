@@ -4,16 +4,18 @@ status: draft
 stage: prototype
 solo-essential: false
 tags: [gdd/production, gdd/playtest]
-created:
+created: 2026-11-26
 ---
 
 # Playtest Plan and Log
+
+> **Not started** (marked 2026-12-09; Audit, T-05). The headings and prompts below are the vault's stock template and have not been filled in for this game.
 
 ## Goals
 What do we need to learn at this stage? (clarity, fun, difficulty, retention, bugs)
 
 ## Recruiting
-Who qualifies? Where to find them? See [[Game Projects/Railroad Game/01-Concept/Player Personas|Player Personas]].
+Who qualifies? Where to find them? See [[01-Concept/Player Personas|Player Personas]].
 
 ## Method
 Observed silent play, think-aloud, survey, telemetry, remote build.
@@ -25,7 +27,7 @@ Observed silent play, think-aloud, survey, telemetry, remote build.
 - Would you play again? Why?
 
 ## Session log
-Create entries with the [[Game Projects/Railroad Game/Templates/Playtest Session|Playtest Session]] template.
+Create entries with the [[Templates/Playtest Session|Playtest Session]] template.
 
 | Date | Tester | Build | Top finding | Link |
 |---|---|---|---|---|
@@ -37,4 +39,4 @@ Issues seen by 2+ testers, ranked.
 | Issue | Fix | Owner | Status |
 |---|---|---|---|
 
-Related: [[Game Projects/Railroad Game/02-Design/Balance Notes|Balance Notes]], [[Game Projects/Railroad Game/06-Production/QA Test Plan|QA Test Plan]]
+Related: [[02-Design/Balance Notes|Balance Notes]], [[06-Production/QA Test Plan|QA Test Plan]]

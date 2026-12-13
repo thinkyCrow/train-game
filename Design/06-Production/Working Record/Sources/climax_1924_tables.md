@@ -1,3 +1,12 @@
+---
+type: working-record
+status: active
+stage: pre-production
+solo-essential: false
+tags: [gdd/production, gdd/working-record]
+created: 2026-12-02
+---
+
 # Climax Manufacturing Co. catalogue (user-supplied page images, believed 1924; HathiTrust record 102851032) – transcribed 2026-12-02
 Identified by the user on 2026-12-03 as Climax **Catalogue L**; the same pages are in the vault's Sources folder as uiug-30112088589921-*.pdf (pp. 12, 14, 16, 20, 22). Rechecked 2026-12-03: figures agree; no speeds, gear ratios, curves or rail weights.
 "Tractive Power" is 440 lb per ton of weight in every column (a 22% adhesion rating). No gear ratios given.
